@@ -1,0 +1,881 @@
+# Artear Club — Escopo do Produto e Fundação Técnica
+
+> **Documento de escopo inicial (v0.1)**
+>
+> Data: 29/12/2026  
+> Status: proposta para validação e base de planejamento  
+> Repositório: https://github.com/PeresFelipe/Artear-Club
+
+---
+
+## 1. Visão do produto
+
+O **Artear Club** será uma plataforma web responsiva para divulgar, organizar e vender experiências presenciais de atividades manuais e artísticas promovidas pelo Artear.
+
+Exemplos de experiências: pintura em tela, pintura em taças, oficinas artesanais e outras atividades criativas. O catálogo deve permitir que novas modalidades sejam cadastradas sem exigir mudanças estruturais no sistema.
+
+A plataforma deve substituir processos hoje distribuídos entre conversas, planilhas, calendários, transferências e mensagens manuais por uma jornada centralizada, clara e rastreável.
+
+### 1.1 Problema que queremos resolver
+
+- O cliente precisa consultar informações em diferentes canais para descobrir uma experiência e concluir uma reserva.
+- A disponibilidade de vagas, os pagamentos e a lista de participantes podem ficar espalhados em controles separados.
+- Confirmações, comprovantes, endereços, lembretes e links de grupos são enviados manualmente.
+- O proprietário perde tempo conciliando informações e corre o risco de trabalhar com dados desatualizados.
+- O cliente não tem necessariamente um local único para consultar seus próximos eventos.
+
+### 1.2 Visão
+
+> Permitir que uma pessoa descubra uma experiência, escolha uma data, reserve e pague sua vaga e receba todas as orientações para participar — enquanto o Artear administra a operação em um único painel.
+
+### 1.3 Resultados esperados
+
+1. Reduzir o trabalho operacional repetitivo.
+2. Evitar reservas duplicadas e vendas acima da capacidade.
+3. Diminuir dúvidas e mensagens necessárias antes do evento.
+4. Dar visibilidade de agenda, ocupação, pagamentos e participantes.
+5. Criar uma experiência de compra simples em celular e computador.
+6. Manter histórico confiável de reservas, pagamentos e comunicações.
+
+---
+
+## 2. Objetivos, limites e princípios
+
+### 2.1 Objetivos do MVP
+
+- Ter uma área pública para conhecer o Artear e suas experiências.
+- Exibir calendário e lista de sessões com disponibilidade.
+- Permitir cadastro/login e identificação do cliente.
+- Permitir reservar uma ou mais vagas em uma sessão.
+- Gerar uma cobrança Pix por meio de um provedor de pagamento.
+- Preparar a arquitetura para cartão e outros meios disponibilizados pelo provedor.
+- Confirmar pagamentos por notificação confiável do provedor (webhook).
+- Exibir o estado da reserva e o histórico do cliente.
+- Enviar confirmação, comprovante/recibo operacional e instruções por e-mail e WhatsApp, conforme integrações e consentimentos disponíveis.
+- Permitir adicionar a sessão à agenda do cliente, começando por link de Google Agenda e/ou arquivo ICS.
+- Disponibilizar ao proprietário um painel para administrar experiências, sessões, vagas, reservas e pagamentos.
+- Permitir configurar endereço, instruções de chegada e link de grupo de WhatsApp por sessão.
+- Funcionar em telas pequenas, médias e grandes.
+
+### 2.2 Fora do MVP (planejado para fases futuras)
+
+- Aplicativo nativo Android/iOS.
+- Marketplace com vários organizadores independentes.
+- Planos de assinatura, clube de membros ou recorrência.
+- Programa de pontos, gamificação e indicação.
+- Cupons complexos, campanhas automatizadas e precificação dinâmica.
+- Lista de espera automatizada, transferência de titularidade e venda secundária de vagas.
+- Integração bidirecional completa com Google Calendar via OAuth.
+- Chat interno.
+- Emissão fiscal integrada. A necessidade de nota fiscal deve ser levantada com a contabilidade e tratada em escopo próprio.
+- Automação de inclusão de participantes em grupos de WhatsApp. O MVP pode fornecer um link de convite controlado pelo proprietário.
+
+Esses itens não estão descartados; apenas não devem atrasar a validação da jornada principal.
+
+### 2.3 Princípios de produto
+
+- **Mobile-first, não mobile-only:** a experiência deve ser excelente em celular e também aproveitar telas maiores.
+- **Uma fonte de verdade:** calendário, capacidade, reservas e pagamentos devem usar os mesmos dados centrais.
+- **Automatizar com rastreabilidade:** toda automação relevante deve registrar o que aconteceu e seu resultado.
+- **Falha segura:** falha de integração não pode criar pagamento aprovado ou reserva confirmada indevidamente.
+- **Simplicidade operacional:** telas administrativas devem priorizar tarefas frequentes, não apenas gráficos.
+- **Evolução gradual:** começar com um produto coeso, sem construir uma arquitetura distribuída desnecessária.
+- **Privacidade por padrão:** coletar somente os dados necessários para a operação.
+
+---
+
+## 3. Público-alvo e personas
+
+As personas abaixo são hipóteses iniciais de produto. Devem ser confirmadas com conversas com clientes atuais e observação do processo de venda.
+
+### 3.1 Cliente que busca uma atividade diferente
+
+- Quer sair da rotina e fazer algo manual, artístico ou criativo.
+- Descobre o evento por Instagram, indicação, WhatsApp ou busca.
+- Precisa entender rapidamente o que será feito, quanto custa, quando acontece, onde será e o que está incluso.
+- Valoriza fotos reais, linguagem acolhedora e instruções claras.
+- Pode não ter familiaridade com processos digitais complexos.
+
+**Necessidade principal:** reservar e pagar sem precisar negociar cada etapa por mensagem.
+
+### 3.2 Cliente que organiza uma saída em grupo
+
+- Quer comprar duas ou mais vagas para amigos, família ou casal.
+- Precisa visualizar a disponibilidade de uma sessão e entender como informar os participantes.
+- Quer compartilhar facilmente a página da experiência.
+
+**Necessidade principal:** conseguir reservar mais de uma vaga sem risco de separar o grupo em sessões diferentes.
+
+### 3.3 Proprietário/organizador do Artear
+
+- Cria experiências e define quando serão realizadas.
+- Precisa controlar capacidade, preço, endereço, materiais e orientações.
+- Acompanha pagamentos pendentes, confirmados, cancelamentos e lista de participantes.
+- Precisa enviar comunicados sem reconstruir manualmente listas de contatos.
+
+**Necessidade principal:** controlar a operação em um painel confiável e reduzir tarefas repetitivas.
+
+### 3.4 Colaborador operacional (possível perfil futuro)
+
+- Pode apoiar check-in, recepção e organização no dia do evento.
+- Não precisa necessariamente ter acesso a configurações, relatórios financeiros ou dados administrativos sensíveis.
+
+**Necessidade principal:** consultar apenas a lista e as informações necessárias para executar o evento.
+
+---
+
+## 4. Perfis, permissões e áreas do sistema
+
+A plataforma deve separar claramente a experiência pública/cliente da experiência administrativa. A separação deve ser feita por autorização no servidor, não apenas escondendo botões na interface.
+
+| Perfil | Permissões principais |
+|---|---|
+| Visitante | Ver páginas públicas, experiências, sessões, preços e disponibilidade aproximada. |
+| Cliente autenticado | Gerenciar seus dados, criar reservas, pagar, consultar reservas e acessar instruções liberadas para suas reservas. |
+| Proprietário/administrador | Acesso total à operação, configurações, catálogo, agenda, reservas, pagamentos, clientes e relatórios. |
+| Colaborador (futuro) | Acesso limitado por função, por exemplo, consultar sessões e realizar check-in. |
+
+Um usuário pode comprar como cliente e, se autorizado, também ter acesso administrativo. O sistema deve permitir múltiplos papéis sem confundir permissões.
+
+### 4.1 Área do cliente
+
+- Início e apresentação do Artear.
+- Catálogo de experiências.
+- Página de detalhes de uma experiência.
+- Calendário/listagem de sessões.
+- Detalhe da sessão e disponibilidade.
+- Cadastro, login, recuperação de acesso e perfil.
+- Checkout e pagamento.
+- Tela de confirmação/estado da reserva.
+- Minhas reservas.
+- Detalhe da reserva: data, horário, endereço, instruções, status e participantes.
+- Ações de adicionar à agenda, abrir rota, compartilhar e acessar grupo de WhatsApp quando liberado.
+- Central de avisos ou histórico de comunicações (pode ser simplificado no MVP).
+
+### 4.2 Área do proprietário
+
+- Visão geral da operação: próximas sessões, ocupação, pagamentos pendentes e alertas.
+- Calendário administrativo por dia/semana/mês.
+- Cadastro e edição de experiências.
+- Cadastro e edição de sessões.
+- Configuração de local, capacidade, preço, duração e orientações.
+- Lista de reservas por sessão.
+- Detalhes de clientes e participantes, com acesso mínimo necessário.
+- Consulta de pagamentos e conciliação de status.
+- Aprovação/rejeição de comprovantes manuais, caso esse meio seja habilitado.
+- Cancelamento de sessão, cancelamento individual e registro de reembolso.
+- Envio de avisos para uma sessão ou reserva.
+- Configuração de modelos e canais de comunicação.
+- Configuração de endereço e link de grupo de WhatsApp.
+- Relatórios básicos de vendas, ocupação e cancelamentos.
+- Auditoria de ações administrativas.
+
+---
+
+## 5. Conceitos centrais do domínio
+
+É importante separar **experiência** de **sessão**:
+
+- **Experiência:** o produto/oficina que o Artear oferece, por exemplo, “Pintura em taça”.
+- **Sessão:** uma ocorrência dessa experiência em uma data e horário específicos, com local, preço e capacidade definidos.
+
+Uma experiência pode ter várias sessões. Cada sessão pode ter capacidade, preço, local e instruções próprios. Essa separação permite abrir novas datas sem duplicar a descrição e as imagens da experiência.
+
+Outros conceitos:
+
+- **Reserva:** intenção confirmável de ocupar uma ou mais vagas em uma sessão.
+- **Participante:** pessoa que efetivamente comparecerá; pode ser diferente de quem pagou.
+- **Pagamento:** operação financeira vinculada à reserva.
+- **Comprovante:** documento/registro de pagamento; deve ser distinguido de uma captura enviada pelo cliente para análise manual.
+- **Aviso:** comunicação operacional enviada ao cliente ou a um grupo de clientes.
+- **Local:** endereço físico onde uma sessão acontecerá.
+
+---
+
+## 6. Fluxos principais
+
+### 6.1 Jornada do cliente — descobrir, reservar e participar
+
+1. Acessa o site por celular ou computador.
+2. Visualiza experiências em destaque e próximas datas.
+3. Filtra/consulta o calendário.
+4. Abre uma experiência e entende atividade, duração, preço, materiais, classificação indicativa (se aplicável), o que está incluso e o que precisa levar.
+5. Escolhe uma sessão com vagas disponíveis.
+6. Informa quantidade de vagas e dados necessários dos participantes.
+7. Faz login/cadastro ou se identifica antes de concluir a reserva.
+8. Confere resumo, política de cancelamento e valor total.
+9. Inicia pagamento.
+10. Acompanha o status sem precisar reenviar mensagens.
+11. Após confirmação, recebe os detalhes da reserva e instruções.
+12. Adiciona a sessão à agenda, consulta o endereço e acessa o link do grupo, caso exista.
+13. Recebe lembrete antes da sessão.
+14. Comparece; o proprietário pode realizar check-in.
+15. A reserva permanece no histórico.
+
+### 6.2 Fluxograma da jornada do cliente
+
+```mermaid
+flowchart TD
+    A[Entrar no site] --> B[Explorar experiências]
+    B --> C[Consultar calendário e sessões]
+    C --> D[Selecionar sessão]
+    D --> E{Há vagas disponíveis?}
+    E -- Não --> F[Exibir indisponibilidade]
+    F --> C
+    E -- Sim --> G[Escolher quantidade de vagas]
+    G --> H[Login ou cadastro]
+    H --> I[Conferir resumo e política]
+    I --> J[Criar reserva temporária]
+    J --> K[Iniciar pagamento]
+    K --> L{Pagamento confirmado?}
+    L -- Sim --> M[Confirmar reserva]
+    M --> N[Enviar confirmação e instruções]
+    N --> O[Adicionar à agenda e preparar participação]
+    O --> P[Check-in no evento]
+    L -- Não / expirado --> Q[Exibir status e opções de nova tentativa]
+    Q --> R[Expirar/liberar vagas conforme regra]
+```
+
+### 6.3 Jornada do proprietário
+
+1. Entra no painel administrativo.
+2. Consulta resumo de operação e alertas.
+3. Cadastra uma experiência ou reutiliza uma já existente.
+4. Cria uma ou várias sessões com data, hora, duração, local, preço e capacidade.
+5. Publica as sessões.
+6. Acompanha reservas e pagamentos.
+7. Trata exceções: comprovante pendente, pagamento não conciliado, cancelamento ou reembolso.
+8. Envia avisos sobre uma sessão.
+9. Consulta lista de participantes e realiza check-in.
+10. Finaliza a sessão e acompanha indicadores.
+
+### 6.4 Fluxograma da operação do proprietário
+
+```mermaid
+flowchart TD
+    A[Login administrativo] --> B[Painel de operação]
+    B --> C{O que precisa fazer?}
+    C --> D[Criar/editar experiência]
+    C --> E[Criar/editar sessão]
+    C --> F[Consultar reservas e pagamentos]
+    C --> G[Enviar aviso]
+    C --> H[Consultar participantes e check-in]
+    D --> I[Salvar rascunho]
+    E --> J[Validar data, local, preço e capacidade]
+    J --> K[Publicar sessão]
+    F --> L{Existe pendência?}
+    L -- Sim --> M[Analisar pagamento ou solicitação]
+    L -- Não --> B
+    M --> B
+    G --> B
+    H --> B
+    I --> B
+    K --> B
+```
+
+### 6.5 Fluxo de pagamento e confirmação
+
+O front-end nunca deve ser a autoridade final sobre o pagamento. A confirmação deve vir do provedor por webhook autenticado e validado. A consulta de status no servidor também pode ser usada como reconciliação, mas não se deve confiar apenas no retorno visual do navegador.
+
+```mermaid
+sequenceDiagram
+    actor Cliente
+    participant Web as Plataforma
+    participant DB as Banco de dados
+    participant PSP as Provedor de pagamento
+    participant Msg as Serviço de notificações
+
+    Cliente->>Web: Solicita reserva
+    Web->>DB: Cria reserva temporária e bloqueia vagas
+    Web->>PSP: Cria cobrança Pix
+    PSP-->>Web: Retorna cobrança/QR Code
+    Web-->>Cliente: Exibe QR Code e prazo
+    PSP->>Web: Webhook de pagamento
+    Web->>Web: Valida assinatura e idempotência
+    Web->>DB: Atualiza pagamento e reserva em transação
+    Web->>Msg: Solicita confirmação
+    Msg-->>Cliente: Envia e-mail/WhatsApp
+    Web-->>Cliente: Exibe reserva confirmada
+```
+
+### 6.6 Regras obrigatórias para pagamentos e vagas
+
+- O bloqueio de vagas deve ser atômico/transacional para impedir que duas compras ocupem a última vaga simultaneamente.
+- A reserva iniciada pode ficar em estado temporário durante um prazo configurável. O tempo exato será decidido após escolher o provedor e validar a experiência de checkout.
+- Ao expirar a cobrança sem pagamento, a reserva temporária deve ser expirada e as vagas liberadas.
+- Webhooks podem chegar repetidos ou fora de ordem: processar com idempotência e validar transições de estado.
+- A aplicação deve guardar o identificador externo da cobrança e o histórico dos eventos financeiros relevantes.
+- Um pagamento confirmado não deve ser revertido por um webhook atrasado de falha.
+- Reembolso é uma operação própria, rastreável e vinculada ao pagamento original.
+- O status de pagamento e o status da reserva são conceitos separados.
+- O sistema deve possuir rotina de reconciliação para cobranças que ficaram em estado desconhecido.
+- Nunca armazenar número completo de cartão, CVV ou dados equivalentes. Usar checkout/tokenização do provedor e avaliar o escopo PCI DSS com o fornecedor/adquirente.
+
+### 6.7 Comprovante enviado pelo cliente: dois cenários distintos
+
+**Cenário preferencial — pagamento integrado:** o provedor confirma a cobrança e a plataforma gera uma confirmação/recibo operacional. A mensagem pode ser enviada por e-mail e WhatsApp.
+
+**Cenário alternativo — pagamento manual:** o cliente envia um arquivo ou imagem do comprovante. A reserva fica como “aguardando análise”; o proprietário verifica o pagamento na conta financeira e aprova ou rejeita manualmente. O upload, sozinho, nunca comprova liquidação.
+
+O MVP deve priorizar pagamento integrado. O fluxo manual só será implementado se a operação confirmar que ainda é necessário aceitar transferências fora do provedor.
+
+---
+
+## 7. Requisitos funcionais
+
+Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar após o fluxo principal; **P2** = evolução.
+
+| ID | Requisito | Prioridade |
+|---|---|---|
+| RF-001 | Exibir página institucional e catálogo de experiências | P0 |
+| RF-002 | Exibir calendário/lista de sessões e disponibilidade | P0 |
+| RF-003 | Exibir página de detalhes da experiência e da sessão | P0 |
+| RF-004 | Permitir cadastro, login, logout e recuperação de acesso | P0 |
+| RF-005 | Permitir reservar uma ou mais vagas em uma sessão | P0 |
+| RF-006 | Bloquear vagas temporariamente durante o checkout | P0 |
+| RF-007 | Criar cobrança Pix com QR Code e código copia-e-cola pelo provedor | P0 |
+| RF-008 | Confirmar pagamento por webhook e atualizar a reserva | P0 |
+| RF-009 | Exibir status de reserva e histórico para o cliente | P0 |
+| RF-010 | Enviar confirmação transacional por e-mail | P0 |
+| RF-011 | Permitir ao proprietário cadastrar experiências e sessões | P0 |
+| RF-012 | Permitir ao proprietário consultar reservas, participantes e pagamentos | P0 |
+| RF-013 | Permitir configurar local e instruções da sessão | P0 |
+| RF-014 | Gerar link de Google Agenda e/ou arquivo ICS | P1 |
+| RF-015 | Enviar confirmação e lembretes por WhatsApp por provedor oficial | P1 |
+| RF-016 | Permitir configurar link do grupo de WhatsApp por sessão | P1 |
+| RF-017 | Permitir ao proprietário enviar avisos por sessão | P1 |
+| RF-018 | Permitir cancelamento conforme política configurada | P1 |
+| RF-019 | Registrar reembolsos e seus status | P1 |
+| RF-020 | Permitir upload/análise manual de comprovante, se necessário | P1 |
+| RF-021 | Relatório básico de vendas, ocupação e cancelamentos | P1 |
+| RF-022 | Check-in de participantes | P1 |
+| RF-023 | Lista de espera | P2 |
+| RF-024 | Integração OAuth bidirecional com Google Calendar | P2 |
+| RF-025 | Cupons, campanhas e automações avançadas | P2 |
+
+---
+
+## 8. Requisitos não funcionais e boas práticas
+
+### 8.1 Responsividade e experiência
+
+- Projetar mobile-first com layouts fluidos e pontos de quebra definidos pelo conteúdo, não por modelos específicos de aparelho.
+- Validar larguras pequenas, tablets, notebooks, monitores grandes e orientação horizontal.
+- Não permitir rolagem horizontal acidental em páginas comuns.
+- Usar imagens responsivas, dimensões reservadas e formatos otimizados.
+- Manter formulários curtos, com validação próxima ao campo e mensagens de erro compreensíveis.
+- No celular, priorizar ações principais acessíveis com uma mão.
+- Calendário deve ter alternativa em lista para telas estreitas e tecnologias assistivas.
+- Considerar estados de carregamento, vazio, erro, sucesso e conexão instável em todas as jornadas.
+- Evitar depender exclusivamente de cor para comunicar disponibilidade ou status.
+
+### 8.2 Acessibilidade
+
+Meta recomendada: **WCAG 2.2 nível AA**, sujeita a validação por testes automatizados e avaliação manual.
+
+- Contraste adequado e foco visível.
+- Navegação completa por teclado.
+- Campos com rótulos e instruções associados.
+- Mensagens de erro anunciáveis por leitores de tela.
+- Alvos de toque confortáveis.
+- Hierarquia semântica de títulos e regiões.
+- Respeitar preferência por movimento reduzido.
+- Testar zoom, leitores de tela e navegação sem mouse.
+
+### 8.3 Segurança
+
+- Autenticação segura, sessões protegidas e recuperação de conta sem revelar se um e-mail está cadastrado.
+- Autorização no servidor para cada recurso e ação administrativa.
+- Senhas com algoritmo moderno de hash quando a autenticação não for delegada a um provedor.
+- MFA recomendado para contas administrativas.
+- Segredos somente em ambiente seguro; nunca no front-end ou no repositório.
+- HTTPS em todos os ambientes públicos.
+- Validação de entrada no servidor e consultas parametrizadas.
+- Proteção contra CSRF, XSS, SQL injection, abuso de endpoint e tentativas automatizadas de login.
+- Rate limiting para login, checkout, geração de cobranças e endpoints públicos.
+- Uploads privados, limite de tamanho, validação de MIME/assinatura e análise de arquivos quando apropriado.
+- Logs sem senhas, tokens, dados completos de cartão ou dados pessoais desnecessários.
+- Auditoria de ações sensíveis: alteração de sessão, capacidade, preço, status de pagamento, cancelamento e reembolso.
+- Backups testados e política de restauração.
+- Dependências atualizadas, análise de vulnerabilidades e revisão de permissões.
+- Utilizar OWASP ASVS como checklist de verificação de segurança.
+
+### 8.4 Privacidade e LGPD
+
+O Artear deverá mapear os dados pessoais tratados e documentar finalidade, base legal, compartilhamentos, retenção e medidas de segurança. O enquadramento jurídico de cada tratamento precisa ser confirmado com orientação adequada; não presumir que consentimento seja sempre a base legal correta.
+
+- Coletar somente nome, contato e informações indispensáveis para a reserva e execução da experiência.
+- Separar mensagens transacionais (reserva, pagamento, instruções) de marketing.
+- Registrar preferências e consentimentos quando necessários.
+- Informar política de privacidade e canal para solicitações do titular.
+- Definir prazo de retenção para reservas, comprovantes, logs e dados financeiros de acordo com obrigações legais e operacionais.
+- Permitir correção e atendimento de solicitações aplicáveis aos dados pessoais.
+- Compartilhar dados com provedores apenas quando necessário, com avaliação contratual e de segurança.
+- Não expor lista de participantes ou dados pessoais por meio de links públicos.
+- Proteger arquivos de comprovantes com acesso restrito e prazo de retenção definido.
+
+### 8.5 Confiabilidade, desempenho e observabilidade
+
+- Operações financeiras e de reserva devem ser transacionais e idempotentes.
+- Integrar serviços externos por adaptadores para facilitar substituição de fornecedores.
+- Processos de e-mail, WhatsApp e lembretes devem usar fila/tarefa assíncrona, com retentativa controlada.
+- Falhas de envio não devem desfazer uma reserva paga.
+- Registrar logs estruturados, métricas e erros sem vazar informações sensíveis.
+- Ter alertas para falhas de webhook, falhas de fila, inconsistências de capacidade e pagamentos sem conciliação.
+- Definir metas de desempenho depois de escolher infraestrutura; páginas públicas devem priorizar carregamento rápido em conexão móvel.
+- Ter ambientes separados de desenvolvimento, homologação e produção.
+
+---
+
+## 9. Modelagem de dados inicial
+
+A modelagem abaixo é conceitual e deve ser refinada em um diagrama lógico e migrations após as decisões de tecnologia e pagamento.
+
+### 9.1 Entidades principais
+
+| Entidade | Responsabilidade | Campos principais sugeridos |
+|---|---|---|
+| `users` | Identidade e acesso | id, nome, e-mail, telefone, status, created_at, updated_at |
+| `roles` / `user_roles` | Papéis e permissões | user_id, role, escopo |
+| `experiences` | Catálogo de atividades | id, slug, título, descrição, duração padrão, mídia, status |
+| `venues` | Locais físicos | id, nome, endereço, CEP, complemento, referência, link de mapa |
+| `sessions` | Data/ocorrência da experiência | id, experience_id, venue_id, início, fim, capacidade, preço, status, instruções |
+| `bookings` | Reserva de vagas | id, código público aleatório, customer_id, session_id, quantidade, total, status, expires_at |
+| `booking_attendees` | Participantes da reserva | id, booking_id, nome (quando necessário), status de check-in |
+| `payment_attempts` | Tentativas/cobranças | id, booking_id, provedor, referência externa, método, valor, status, expiração, paid_at |
+| `payment_events` | Eventos recebidos do provedor | id, payment_attempt_id, referência do evento, tipo, recebido_em, processado_em |
+| `payment_evidence` | Comprovantes submetidos manualmente | id, booking_id, arquivo privado, status de análise, reviewed_by, reviewed_at |
+| `refunds` | Reembolsos | id, payment_attempt_id, referência externa, valor, status, motivo, datas |
+| `notifications` | Histórico de comunicações | id, user_id, booking_id/session_id, canal, template, status, provider_reference, sent_at |
+| `session_resources` | Informações compartilhadas com participantes | id, session_id, tipo, valor protegido, regra de liberação |
+| `audit_logs` | Ações administrativas relevantes | id, actor_user_id, ação, entidade, entity_id, dados mínimos da alteração, created_at |
+
+Observações:
+
+- A autenticação pode ser gerenciada por um serviço externo. Nesse caso, armazenar o identificador do provedor e os dados de perfil necessários, não reinventar armazenamento de credenciais.
+- Preços devem ser armazenados em centavos como inteiro, com moeda explícita (por exemplo, BRL); nunca usar ponto flutuante para cálculos monetários.
+- Datas devem ser armazenadas em formato temporal com fuso considerado. Para a operação inicial, o fuso de exibição/configuração padrão será `America/Sao_Paulo`.
+- O código público da reserva deve ser imprevisível; não expor IDs sequenciais.
+- Não armazenar dados sensíveis de cartão.
+- Arquivos de comprovante não devem ficar em diretório público nem ser acessíveis por URL permanente.
+- Link de grupo de WhatsApp pode ser configurado como recurso da sessão e liberado somente para reservas elegíveis.
+- Evitar armazenar contadores redundantes de vagas sem estratégia de consistência. A disponibilidade deve ser garantida por transação/lock ou mecanismo equivalente.
+
+### 9.2 Relacionamentos
+
+```mermaid
+erDiagram
+    USERS ||--o{ BOOKINGS : realiza
+    EXPERIENCES ||--o{ SESSIONS : possui
+    VENUES ||--o{ SESSIONS : recebe
+    SESSIONS ||--o{ BOOKINGS : recebe
+    BOOKINGS ||--o{ BOOKING_ATTENDEES : inclui
+    BOOKINGS ||--o{ PAYMENT_ATTEMPTS : possui
+    PAYMENT_ATTEMPTS ||--o{ PAYMENT_EVENTS : recebe
+    PAYMENT_ATTEMPTS ||--o{ REFUNDS : pode_gerar
+    BOOKINGS ||--o{ PAYMENT_EVIDENCE : pode_ter
+    USERS ||--o{ NOTIFICATIONS : recebe
+    BOOKINGS ||--o{ NOTIFICATIONS : referencia
+    SESSIONS ||--o{ SESSION_RESOURCES : disponibiliza
+    USERS ||--o{ AUDIT_LOGS : executa
+```
+
+### 9.3 Estados e transições
+
+**Sessão**
+- `draft`: ainda não publicada.
+- `published`: disponível para reservas.
+- `sold_out`: sem vagas disponíveis (pode ser calculado, não necessariamente persistido).
+- `cancelled`: cancelada pelo proprietário.
+- `completed`: realizada.
+
+**Reserva**
+- `pending_payment`: criada e aguardando pagamento.
+- `confirmed`: pagamento confirmado ou aprovação manual válida.
+- `expired`: prazo de pagamento encerrado sem confirmação.
+- `cancelled`: cancelada conforme regra.
+- `refunded`: reembolso concluído (ou considerar status financeiro separado se houver reembolso parcial).
+
+**Pagamento**
+- `created`: tentativa registrada.
+- `pending`: aguardando confirmação.
+- `paid`: confirmado pelo provedor.
+- `failed`: falhou.
+- `expired`: cobrança expirou.
+- `cancelled`: cancelado.
+- `partially_refunded`: parcialmente reembolsado.
+- `refunded`: reembolsado.
+
+As transições devem ser explícitas e validadas no domínio. Não permitir que uma requisição do navegador altere diretamente o pagamento para `paid`.
+
+---
+
+## 10. Integrações externas
+
+As integrações devem ficar atrás de interfaces/adaptadores próprios. Assim, trocar um provedor não exige reescrever o domínio de reservas.
+
+### 10.1 Pagamentos
+
+Recomendação: selecionar um provedor que ofereça Pix dinâmico, QR Code, código copia-e-cola, webhooks, consulta de cobrança, estorno e, idealmente, cartão.
+
+Critérios de avaliação:
+- Taxas e prazo de recebimento.
+- Qualidade e documentação da API.
+- Ambiente sandbox.
+- Webhooks assinados, retentativas e consulta de status.
+- Suporte a estorno e conciliação.
+- Métodos de pagamento necessários.
+- Requisitos de cadastro e operação comercial.
+
+O provedor específico ainda não foi escolhido. Não desenvolver a integração antes de comparar pelo menos duas opções adequadas à operação do Artear.
+
+### 10.2 WhatsApp
+
+Usar integração oficial compatível com WhatsApp Business Platform ou fornecedor autorizado. Não construir automação baseada em sessão pessoal, scraping ou biblioteca não oficial.
+
+Usos previstos:
+- Confirmação da reserva e do pagamento.
+- Lembrete antes do evento.
+- Aviso de alteração/cancelamento.
+- Envio de instruções e link de grupo, quando aplicável.
+
+Separar notificações transacionais de marketing. Considerar consentimento/preferência do cliente, regras de templates e políticas vigentes do canal. Manter e-mail como canal alternativo e histórico de entrega.
+
+### 10.3 E-mail
+
+Usar um serviço transacional com domínio autenticado (SPF, DKIM e DMARC), modelos versionados e registro do resultado do envio.
+
+Mensagens mínimas:
+- Confirmação de cadastro (se aplicável).
+- Reserva iniciada e pagamento pendente.
+- Pagamento confirmado.
+- Reserva cancelada/reembolsada.
+- Alteração de horário/local.
+- Lembrete do evento.
+- Instruções de participação.
+
+### 10.4 Google Agenda
+
+Estratégia inicial recomendada:
+1. Gerar um link para adicionar a sessão ao Google Calendar.
+2. Oferecer também arquivo `.ics` para calendários compatíveis.
+3. Incluir título, data, hora, fuso, endereço e link de detalhes.
+4. Não pedir acesso à agenda pessoal do cliente no MVP.
+
+Integração com OAuth para criar/editar eventos diretamente na conta do cliente pode ser avaliada depois, pois exige autorização, gestão de tokens e tratamento de revogação.
+
+### 10.5 Mapas e endereço
+
+- Guardar endereço estruturado e uma URL de mapa.
+- Exibir endereço e instruções conforme política definida pelo proprietário.
+- Recomendação inicial: liberar endereço completo após a reserva ser confirmada, mantendo informações gerais do local na página pública.
+- A política de visibilidade deve ser configurável por sessão.
+
+### 10.6 Grupos de WhatsApp
+
+- O proprietário cadastra o link de convite para cada sessão.
+- O link só aparece para clientes com reserva elegível.
+- O proprietário deve poder trocar ou desativar o link.
+- Não adicionar pessoas automaticamente a grupos.
+- Informar ao cliente que entrar no grupo pode tornar seu número visível aos demais participantes.
+
+---
+
+## 11. Arquitetura recomendada
+
+Como o repositório está vazio e o negócio começa com uma operação centralizada, recomenda-se iniciar com um **monólito modular**, bem separado por domínio. Microserviços aumentariam custo operacional sem benefício claro nesta fase.
+
+### 11.1 Blocos lógicos
+
+```mermaid
+flowchart TB
+    Browser[Cliente / Proprietário<br/>Navegador responsivo]
+    Frontend[Aplicação web]
+    API[API / Camada de aplicação]
+    Domain[Domínio<br/>experiências, sessões, reservas, pagamentos]
+    DB[(Banco relacional)]
+    Jobs[Fila e tarefas agendadas]
+    Payment[Provedor de pagamento]
+    Email[Provedor de e-mail]
+    WhatsApp[WhatsApp Business Platform]
+    Calendar[Google Agenda / ICS]
+    Storage[Armazenamento privado de arquivos]
+
+    Browser <--> Frontend
+    Frontend <--> API
+    API --> Domain
+    Domain <--> DB
+    API --> Jobs
+    Jobs --> Email
+    Jobs --> WhatsApp
+    API <--> Payment
+    Payment --> API
+    API --> Calendar
+    API --> Storage
+```
+
+### 11.2 Módulos de domínio sugeridos
+
+- **Identidade e acesso:** usuários, papéis e autorização.
+- **Catálogo:** experiências, imagens, descrições e regras.
+- **Agenda:** sessões, locais, capacidade e disponibilidade.
+- **Reservas:** checkout, bloqueio de vagas, cancelamentos e check-in.
+- **Pagamentos:** cobranças, webhooks, conciliação e reembolsos.
+- **Comunicações:** templates, preferências, filas e histórico.
+- **Administração:** painel, configurações e relatórios.
+- **Auditoria:** trilha de ações sensíveis.
+
+### 11.3 Princípios de implementação
+
+- Separar interface, aplicação, domínio e infraestrutura.
+- Regras de capacidade e transição de status pertencem ao domínio/servidor, nunca somente à interface.
+- Não duplicar regra de negócio em componentes visuais.
+- Usar migrations versionadas para o banco.
+- Validar contratos de API e tipar entradas/saídas.
+- Criar adaptadores para PSP, e-mail, WhatsApp e armazenamento.
+- Usar fila para tarefas que não precisam responder imediatamente ao navegador.
+- Versionar templates e manter compatibilidade de eventos/webhooks.
+- Manter documentação de decisões arquiteturais (ADRs) para escolhas importantes.
+- Evitar abstrações genéricas antes de haver necessidade real.
+
+A linguagem, framework, banco, hospedagem e provedor de autenticação ainda devem ser escolhidos em uma etapa técnica própria, após avaliar custo, experiência de desenvolvimento, manutenção e suporte.
+
+---
+
+## 12. Estrutura de telas sugerida
+
+### Área pública/cliente
+
+1. **Página inicial:** proposta do Artear, experiências em destaque e próximas sessões.
+2. **Experiências:** catálogo com filtros simples.
+3. **Detalhes da experiência:** fotos, descrição, duração, materiais, preço inicial e próximas datas.
+4. **Calendário:** visualização mensal e alternativa em lista.
+5. **Detalhe da sessão:** data, hora, vagas, preço, local geral e condições.
+6. **Autenticação:** login, cadastro e recuperação.
+7. **Checkout:** participantes, resumo, política e pagamento.
+8. **Resultado do pagamento:** aguardando, confirmado ou falhou.
+9. **Minhas reservas:** próximas e passadas.
+10. **Detalhe da reserva:** instruções, endereço, agenda, grupo e status.
+
+### Área administrativa
+
+1. **Visão geral:** próximos eventos e pendências.
+2. **Calendário administrativo:** sessões e ocupação.
+3. **Experiências:** criar, editar, publicar e arquivar.
+4. **Sessões:** criar, editar, cancelar e duplicar configuração.
+5. **Reservas:** lista, filtros e detalhe.
+6. **Pagamentos:** status, tentativas, conciliação e reembolsos.
+7. **Clientes:** consulta mínima necessária.
+8. **Comunicações:** avisos, modelos e histórico.
+9. **Check-in:** lista de participantes por sessão.
+10. **Relatórios:** vendas, ocupação e cancelamentos.
+11. **Configurações:** locais, políticas, integrações e dados do negócio.
+
+---
+
+## 13. Métricas de sucesso
+
+As métricas devem ajudar a responder se o produto reduz trabalho manual e melhora a conversão, não apenas medir acessos.
+
+- Conversão de visualização de sessão em reserva.
+- Conversão de reserva iniciada em pagamento confirmado.
+- Taxa de abandono no checkout.
+- Tempo médio entre início da reserva e confirmação do pagamento.
+- Ocupação média por sessão.
+- Quantidade de reservas e vagas vendidas.
+- Taxa de cancelamento e reembolso.
+- Percentual de mensagens enviadas automaticamente com sucesso.
+- Quantidade de intervenções manuais por reserva.
+- Volume de contatos de suporte por evento.
+- Comparecimento (check-in) em relação às vagas confirmadas.
+
+A linha de base deve ser levantada com a operação atual antes de definir metas numéricas.
+
+---
+
+## 14. Estratégia de testes e qualidade
+
+### Testes automatizados
+
+- Unitários para regras de preço, capacidade, status, expiração e cancelamento.
+- Integração para persistência, transações e autorização.
+- Contrato para APIs externas e webhooks.
+- Testes de idempotência e eventos repetidos.
+- Testes ponta a ponta das jornadas de cliente e proprietário.
+- Testes de acessibilidade automatizados como apoio, nunca como única validação.
+
+### Casos críticos obrigatórios
+
+1. Duas pessoas tentam comprar a última vaga ao mesmo tempo.
+2. O cliente fecha a página depois de gerar o Pix.
+3. O webhook é recebido mais de uma vez.
+4. O pagamento é confirmado após uma retentativa ou expiração.
+5. Um webhook antigo chega depois de um evento mais recente.
+6. A notificação falha, mas o pagamento foi confirmado.
+7. O proprietário cancela uma sessão com reservas existentes.
+8. O reembolso é parcial ou falha no provedor.
+9. Cliente tenta consultar reserva de outra pessoa.
+10. Usuário comum tenta acessar o painel administrativo.
+11. Sessão muda de horário ou endereço após a reserva.
+12. Aplicação é acessada em larguras pequenas e grandes, com teclado e leitor de tela.
+
+### Critérios de aceite do MVP
+
+- O cliente consegue completar a jornada de uma experiência até a confirmação.
+- A capacidade nunca ultrapassa o limite configurado.
+- O estado da reserva corresponde ao estado financeiro validado.
+- O proprietário consegue criar sessão e consultar seus participantes.
+- Mensagens essenciais são disparadas sem bloquear operações confirmadas.
+- O cliente consegue acessar local e instruções conforme a política de liberação.
+- Nenhuma rota ou dado administrativo fica acessível sem autorização.
+- As jornadas principais funcionam em celular, tablet e computador.
+- Os testes críticos e a revisão de segurança passam antes da publicação.
+
+---
+
+## 15. Plano de entrega por fases
+
+### Fase 0 — Descoberta e decisões
+
+- Conversar com clientes atuais e observar o processo real de reserva.
+- Mapear todas as etapas manuais, planilhas, mensagens e exceções.
+- Definir política de cancelamento, reembolso e prazo de pagamento.
+- Comparar provedores de pagamento.
+- Definir canais e regras de comunicação.
+- Confirmar dados obrigatórios do cliente e participante.
+- Escolher stack e infraestrutura.
+- Validar protótipos das jornadas principais.
+
+**Saída:** requisitos priorizados, decisões registradas, protótipo validado e arquitetura técnica aprovada.
+
+### Fase 1 — Fundação técnica
+
+- Configurar repositório, ambientes e integração contínua.
+- Implementar autenticação e autorização.
+- Criar banco, migrations e módulos centrais.
+- Implementar catálogo, locais, sessões e disponibilidade.
+- Implementar layout responsivo e estrutura visual.
+
+**Saída:** experiências publicáveis e sessões consultáveis.
+
+### Fase 2 — Reservas e pagamentos
+
+- Implementar reserva temporária e controle atômico de capacidade.
+- Integrar Pix e checkout do provedor.
+- Implementar webhooks, idempotência e conciliação.
+- Implementar status e histórico da reserva.
+- Construir painel administrativo de reservas e pagamentos.
+
+**Saída:** cliente consegue reservar e pagar com confirmação segura.
+
+### Fase 3 — Comunicação e participação
+
+- Integrar e-mail transacional.
+- Integrar WhatsApp oficial, conforme viabilidade e regras do canal.
+- Implementar lembretes e avisos.
+- Liberar endereço e instruções conforme status.
+- Adicionar Google Agenda/ICS.
+- Configurar link de grupo por sessão.
+- Implementar check-in básico.
+
+**Saída:** cliente recebe as orientações e o proprietário coordena a sessão.
+
+### Fase 4 — Homologação e lançamento
+
+- Testar fluxos críticos, segurança, acessibilidade e responsividade.
+- Simular pagamento aprovado, pendente, expirado, duplicado e reembolsado.
+- Testar restauração de backup.
+- Revisar textos, política de privacidade e termos.
+- Fazer piloto com poucas sessões reais.
+- Corrigir problemas observados antes de ampliar a operação.
+
+**Saída:** MVP em produção com monitoramento e processo de suporte.
+
+### Fase 5 — Evolução
+
+- Lista de espera.
+- Cupons e campanhas.
+- Relatórios e automações mais avançadas.
+- Integração OAuth com Google Calendar.
+- Check-in aprimorado e gestão de colaboradores.
+- Avaliação pós-evento e recursos de fidelização.
+
+---
+
+## 16. Decisões em aberto para fechar o escopo
+
+Estas perguntas impactam produto, regras e modelagem. Não devem ser resolvidas por suposição durante a implementação.
+
+| Tema | Decisão necessária |
+|---|---|
+| Operação | O Artear terá um único endereço ou vários locais? |
+| Experiências | Cada atividade terá preço fixo por sessão ou preço por participante/tipo de ingresso? |
+| Participantes | Quem compra pode reservar para outras pessoas? Quais dados dos convidados são obrigatórios? |
+| Capacidade | Existe limite mínimo para a sessão acontecer? |
+| Pagamento | Quais meios além do Pix são necessários no lançamento? |
+| Provedor | Qual PSP oferece melhor custo, suporte e integração? |
+| Prazo | Por quanto tempo uma vaga fica bloqueada enquanto o Pix aguarda pagamento? |
+| Confirmação | A vaga só é confirmada após webhook de pagamento? Há exceção de pagamento manual? |
+| Cancelamento | Até quando o cliente pode cancelar? Há reembolso, crédito ou taxa? |
+| Cancelamento pelo Artear | Como tratar reagendamento, crédito ou reembolso integral? |
+| Endereço | O endereço completo fica público ou só após confirmação? |
+| WhatsApp | O Artear já possui número/API Business e modelos aprovados? |
+| Grupo | Toda sessão terá grupo? O acesso será opcional? |
+| Comunicação | Quais avisos são obrigatórios e com quantos dias/horas de antecedência? |
+| Conta | O cliente precisa criar senha ou pode usar login por código/e-mail? |
+| Fiscal | É necessária emissão de nota fiscal integrada no MVP? |
+| Operação | Haverá colaboradores com permissões limitadas no lançamento? |
+
+---
+
+## 17. Riscos e decisões preventivas
+
+| Risco | Prevenção |
+|---|---|
+| Venda de mais vagas que a capacidade | Transação atômica, expiração de bloqueios e teste concorrente |
+| Pagamento aprovado sem reserva confirmada | Webhook idempotente, reconciliação e transição de estado transacional |
+| Reserva confirmada sem pagamento | Não confiar no front-end ou em imagem de comprovante |
+| Mensagem duplicada | Chave de idempotência por evento/canal e registro de notificações |
+| WhatsApp indisponível | E-mail alternativo e retentativa controlada |
+| Cliente não encontra endereço | Instruções claras, link de mapa e lembrete |
+| Exposição de dados dos participantes | Autorização por reserva, links protegidos e acesso mínimo |
+| Cancelamento sem regra definida | Política aprovada antes do checkout |
+| Dependência de um fornecedor | Adaptadores e contratos internos para integrações |
+| Escopo crescer antes de validar a jornada | Priorizar MVP e tratar melhorias como fases separadas |
+
+---
+
+## 18. Definição de pronto para cada funcionalidade
+
+Uma funcionalidade só será considerada concluída quando:
+
+- O comportamento estiver descrito e aceito.
+- A regra de negócio estiver implementada no servidor/domínio.
+- As permissões estiverem validadas no servidor.
+- Estados de erro, vazio, carregamento e sucesso estiverem tratados.
+- A interface estiver validada em celular, tablet e computador.
+- Os testes relevantes estiverem automatizados.
+- Logs e auditoria necessários estiverem disponíveis sem expor dados sensíveis.
+- A documentação correspondente estiver atualizada.
+- Não houver regressão nas jornadas já existentes.
+
+---
+
+## 19. Referências técnicas e normativas
+
+Fontes oficiais consultadas para orientar os princípios deste documento. A aplicabilidade deve ser confirmada durante o desenho técnico e jurídico do produto.
+
+- [W3C — Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) — recomendações de acessibilidade para conteúdo web em diferentes dispositivos.
+- [OWASP — Application Security Verification Standard (ASVS)](https://asvs.owasp.org/) — catálogo de requisitos para projetar, desenvolver e testar aplicações web seguras.
+- [ANPD — Guia de Segurança da Informação para Agentes de Tratamento de Pequeno Porte](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_seguranca_da_informacao_para_atpps___defeso_eleitoral.pdf) — medidas de segurança para tratamento de dados pessoais.
+- [Planalto — Lei nº 13.709/2018 (LGPD)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) — legislação de proteção de dados pessoais.
+- [PCI Security Standards Council — Document Library](https://www.pcisecuritystandards.org/document_library/) — padrões para proteção de dados de pagamento com cartão.
+- [Google for Developers — Calendar API: Events.insert](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert) — documentação para criação de eventos no Google Calendar.
+
+---
+
+## 20. Status deste documento
+
+Este documento registra uma **proposta inicial de escopo**, não uma especificação final aprovada. Ele deve evoluir com as respostas às decisões em aberto, entrevistas e validação do fluxo real do Artear.
+
+Próximo passo recomendado: concluir a Fase 0, decidir as regras comerciais e selecionar os provedores externos antes de iniciar a implementação do sistema.
