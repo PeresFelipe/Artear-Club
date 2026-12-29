@@ -350,3 +350,60 @@ Estas hipóteses não autorizam a escolha antecipada de gateway, API de WhatsApp
 
 O risco operacional mais crítico identificado até agora é a venda/inscrição acima da capacidade. A solução deverá tratar a disponibilidade como uma regra de negócio central, protegida no servidor e no banco de dados. Não basta ocultar um botão ou desativar visualmente uma página: o sistema precisa impedir que duas solicitações concorrentes ocupem a última vaga.
 
+
+
+## 14. Fluxo de pagamento atual — detalhamento informado
+
+**Origem:** relato do fornecedor durante a descoberta. O fluxo deve ser confirmado com as proprietárias e observado em um evento real.
+
+### 14.1 Sequência atual
+
+1. A chave Pix é apresentada dentro do Google Forms.
+2. O cliente efetua o pagamento.
+3. O cliente anexa o comprovante no próprio formulário.
+4. O cliente envia o formulário após anexar o comprovante.
+
+O cliente, portanto, paga antes de concluir o envio da inscrição. O comprovante é anexado ao formulário como parte da submissão.
+
+### 14.2 O que já sabemos e o que ainda não sabemos
+
+| Aspecto | Informação atual | Situação |
+|---|---|---|
+| Meio de pagamento | Pix | Informado |
+| Apresentação dos dados | Chave Pix no Google Forms | Informado |
+| Momento do pagamento | Antes do envio do formulário | Informado |
+| Comprovante | Cliente anexa ao formulário | Informado |
+| Conferência do pagamento | Não foi descrita | Em aberto |
+| Momento em que a vaga é considerada confirmada | Ainda não foi esclarecido | Em aberto |
+| Prazo para conferir/confirmar | Não foi descrito | Em aberto |
+| Tratamento de comprovante inválido ou pagamento divergente | Não foi descrito | Em aberto |
+| Tratamento de pagamento após esgotamento | Não foi descrito | Em aberto |
+| Reembolso em caso de falta de vaga ou cancelamento | Não foi descrito | Em aberto |
+
+### 14.3 Riscos e perguntas técnicas
+
+O fluxo atual merece atenção porque o pagamento ocorre antes de o cliente concluir a inscrição. A chave Pix pode continuar disponível mesmo quando a capacidade do evento estiver próxima do limite ou já esgotada.
+
+Ainda não sabemos se isso já gerou pagamentos sem vaga, mas a solução precisa evitar que o cliente seja induzido a pagar sem que exista disponibilidade real.
+
+Um fluxo digital futuro pode avaliar:
+1. cliente escolhe experiência e sessão;
+2. sistema verifica disponibilidade e inicia uma reserva temporária;
+3. sistema apresenta instruções de pagamento associadas àquela reserva;
+4. o pagamento é identificado por integração ou, se necessário, conferido manualmente em uma área administrativa;
+5. a reserva é confirmada apenas quando a regra acordada for satisfeita;
+6. a reserva temporária expira caso o pagamento não seja concluído dentro do prazo definido.
+
+Esta é uma alternativa de desenho a validar, não uma decisão de implementação. A possibilidade de gerar Pix dinâmico, identificar automaticamente a transação, definir prazo de reserva ou conciliar o recebimento depende do provedor escolhido, das taxas e da aprovação das proprietárias.
+
+### 14.4 Próxima investigação sobre pagamento
+
+Antes de especificar gateway ou automatização, descobrir:
+- quem verifica os comprovantes recebidos hoje;
+- onde o dinheiro é consultado (aplicativo bancário, extrato, plataforma);
+- se a conferência é feita comparando valor, horário, nome e identificador da transação;
+- como a pessoa recebe a confirmação de que a vaga está garantida;
+- qual é o intervalo médio entre o envio do formulário e a confirmação;
+- o que acontece quando o comprovante é inválido, incompleto ou não corresponde ao valor;
+- como é resolvida uma inscrição paga quando as vagas acabam durante o processo.
+
