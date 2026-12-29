@@ -572,3 +572,40 @@ Uma área administrativa própria pode centralizar:
 
 A necessidade de relatórios financeiros, controle de materiais, presença, check-in e gestão de relacionamento deve ser confirmada separadamente. Não presumir que tudo isso pertence à primeira versão.
 
+
+
+## 18. Cadastro duplicado: transcrição manual para a planilha
+
+**Origem:** confirmação do fornecedor durante a descoberta inicial.
+
+Foi esclarecido que as informações das inscrições são alimentadas manualmente na planilha compartilhada. Portanto, além de receber os dados pelo Google Forms, as proprietárias precisam registrar novamente essas informações na planilha.
+
+### 18.1 Problema confirmado
+
+- A mesma informação é inserida em mais de um lugar.
+- O controle depende de trabalho manual após o recebimento da inscrição.
+- Há risco de divergência, omissão, atraso ou erro de digitação entre o formulário e a planilha.
+- A visão de vagas e participantes pode depender de a planilha estar atualizada.
+- A equipe precisa manter um processo administrativo separado da entrada de dados do cliente.
+
+### 18.2 Resultado desejado
+
+A inscrição deve ser registrada uma única vez na plataforma. Os dados devem alimentar automaticamente:
+- lista de participantes da sessão;
+- painel de reservas;
+- controle de capacidade e disponibilidade;
+- acompanhamento de pagamento e confirmação;
+- histórico e pesquisa administrativa;
+- relatórios e exportações, quando necessários.
+
+A planilha poderá continuar sendo usada para análises pontuais ou exportações, mas não deverá ser exigida para manter o estado operacional atualizado.
+
+### 18.3 Critérios iniciais de aceite a validar
+
+- Uma inscrição concluída aparece no painel sem redigitação.
+- A inscrição fica vinculada à sessão correta.
+- Alterações de estado são refletidas em todas as visões administrativas relevantes.
+- A mesma inscrição não é criada duas vezes por reenvio, atualização de página ou evento repetido.
+- A equipe consegue filtrar e exportar dados sem manter uma planilha paralela como fonte principal.
+- O histórico permite identificar alterações administrativas relevantes.
+
