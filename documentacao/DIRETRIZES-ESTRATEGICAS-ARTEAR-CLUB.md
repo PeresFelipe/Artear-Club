@@ -177,3 +177,27 @@ A automação do pagamento depende de entender o método atualmente utilizado, o
 
 Esses itens são direções de investigação e desenho. O escopo final deve depender das regras confirmadas pelas proprietárias.
 
+
+
+## 11. Detalhamento do fluxo atual de pagamento
+
+**Origem:** relato do fornecedor a partir da descrição do processo atual.
+
+O fluxo informado é:
+1. O Google Forms apresenta uma chave Pix.
+2. O cliente realiza o pagamento por Pix.
+3. O cliente anexa o comprovante de pagamento ao formulário.
+4. Somente depois de anexar o comprovante, o cliente envia o formulário.
+
+Portanto, o envio do formulário ocorre depois do pagamento, e o comprovante é coletado junto com os dados da inscrição.
+
+### 11.1 Consequências para a descoberta
+
+- O formulário não está apenas coletando interesse: ele recebe dados de inscrição e um comprovante de uma transação que já ocorreu.
+- É necessário entender como as proprietárias conferem o comprovante e associam o pagamento à pessoa e ao evento.
+- A chave Pix estática, por si só, não comprova automaticamente que o pagamento recebido corresponde àquela inscrição.
+- Como o pagamento acontece antes do envio do formulário, precisamos investigar como são tratadas vagas que se esgotam enquanto uma pessoa está realizando o pagamento.
+- A solução futura deve separar claramente intenção de reserva, pagamento identificado, pagamento confirmado e vaga confirmada. Os estados e a regra de confirmação precisam ser acordados com as proprietárias.
+
+Ainda não foi confirmado se existe conciliação bancária, conferência exclusivamente visual, prazo para análise ou comunicação automática de confirmação.
+
