@@ -609,3 +609,64 @@ A planilha poderá continuar sendo usada para análises pontuais ou exportaçõe
 - A equipe consegue filtrar e exportar dados sem manter uma planilha paralela como fonte principal.
 - O histórico permite identificar alterações administrativas relevantes.
 
+
+
+## 19. Evento independente, personalização e marcas parceiras
+
+**Origem:** orientação do fornecedor durante a descoberta.
+
+Foi informado que cada evento possui atividade específica, preço, data e formato próprios. O planejamento também inclui várias parcerias, de modo que alguns eventos precisarão apresentar o logotipo de um parceiro.
+
+As proprietárias desejam autonomia para criar e apresentar cada evento, inserindo logotipos, emojis e outros elementos visuais conforme a necessidade, sem solicitar alterações ao desenvolvedor para cada publicação.
+
+### 19.1 Hipótese de estrutura do evento
+
+Cada evento deve poder ser cadastrado como uma unidade comercial e de comunicação independente, contendo sua própria configuração:
+- identificação, título e atividade;
+- descrição e conteúdo editorial;
+- preço e condições da oferta;
+- data, horário e duração;
+- capacidade e disponibilidade;
+- formato da atividade;
+- imagens e elementos de apresentação;
+- local e instruções;
+- parceiro(s) e logotipos, quando aplicável;
+- status de rascunho, publicação, inscrições encerradas ou cancelamento.
+
+A modelagem técnica deverá respeitar esse funcionamento real. Não impor a divisão experiência reutilizável + múltiplas sessões se as proprietárias trabalham com eventos singulares e independentes. Ainda será necessário verificar se existem exceções, como uma mesma experiência repetida em várias datas.
+
+### 19.2 Editor administrativo a investigar
+
+Investigar uma interface de criação de evento que permita às proprietárias:
+- criar um novo evento do zero;
+- inserir e editar textos, imagens e logotipos;
+- selecionar emojis e elementos visuais disponíveis;
+- organizar e destacar informações relevantes;
+- visualizar uma prévia da página antes de publicar;
+- salvar como rascunho e editar posteriormente;
+- publicar, pausar inscrições ou encerrar inscrições;
+- reutilizar uma composição anterior como ponto de partida, se isso for útil, sem transformar todos os eventos em cópias padronizadas.
+
+A autonomia desejada deve ser validada com exemplos concretos. Pode ser atendida por blocos configuráveis, temas e opções visuais sem exigir edição livre de código. A decisão de interface não está fechada.
+
+### 19.3 Co-branding e parceiros
+
+Para eventos com parceiros, avaliar:
+- upload do logotipo e regras de formato, tamanho e proporção;
+- posição e hierarquia entre a marca Artear e a marca parceira;
+- identificação do papel do parceiro (apoio, espaço anfitrião, realização conjunta ou outro);
+- texto de crédito e links, caso necessários;
+- autorização de uso da marca e materiais.
+
+Exibir um logotipo não deve conceder automaticamente acesso administrativo ao parceiro. Permissões e responsabilidades precisam ser definidas separadamente.
+
+### 19.4 Critérios iniciais de aceite a validar
+
+- As proprietárias conseguem cadastrar e publicar um evento sem intervenção técnica do fornecedor.
+- Cada evento pode ter conteúdo, preço, data, formato e elementos visuais próprios.
+- É possível adicionar ou remover logotipo de parceiro em eventos específicos.
+- Uma prévia representa a página pública antes da publicação.
+- A página continua legível, acessível e responsiva em telas pequenas.
+- Alterações no cadastro de um evento não modificam indevidamente outros eventos.
+- Rascunho, publicação, pausa e encerramento de inscrições são estados distintos.
+
