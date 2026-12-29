@@ -269,3 +269,19 @@ Investigar uma área administrativa única em que as informações da operação
 
 A planilha atual deve ser estudada antes de definir o modelo de dados. Ela pode revelar campos, rotinas, filtros e relatórios que as proprietárias realmente utilizam. Não devemos reproduzir automaticamente todas as colunas sem entender sua finalidade.
 
+
+
+## 15. Registro manual e duplicação de dados
+
+**Origem:** confirmação do fornecedor durante a descoberta.
+
+Foi esclarecido que o controle das inscrições na planilha compartilhada é alimentado manualmente. As informações coletadas no Google Forms precisam ser registradas novamente pelas proprietárias na planilha.
+
+Isso caracteriza retrabalho de cadastro e mantém os dados da inscrição, do pagamento e do controle de vagas distribuídos entre ferramentas diferentes.
+
+### 15.1 Diretriz para a solução
+
+A plataforma deve ser investigada como fonte operacional única. Quando o cliente concluir uma inscrição, os dados deverão ser registrados uma vez e ficar disponíveis no painel administrativo, relacionados à experiência/sessão e ao estado de pagamento e reserva.
+
+A equipe não deverá precisar transcrever cada inscrição para uma segunda planilha para manter o controle operacional. Exportações para planilha podem continuar disponíveis como recurso auxiliar, mas não devem ser o mecanismo principal de atualização da operação.
+
