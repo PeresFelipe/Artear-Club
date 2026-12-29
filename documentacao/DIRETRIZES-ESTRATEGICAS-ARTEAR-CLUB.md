@@ -201,3 +201,25 @@ Portanto, o envio do formulário ocorre depois do pagamento, e o comprovante é 
 
 Ainda não foi confirmado se existe conciliação bancária, conferência exclusivamente visual, prazo para análise ou comunicação automática de confirmação.
 
+
+
+## 12. Confirmação e comunicação após o pagamento
+
+**Origem:** relato do fornecedor com base no processo informado.
+
+Depois que o cliente envia o formulário com o comprovante, as proprietárias conferem o pagamento manualmente. As informações complementares do evento — incluindo o local/endereço e o convite — são compartilhadas apenas perto da data. Até esse momento, o cliente pode ficar sem uma confirmação e sem informações claras sobre o andamento da inscrição.
+
+Foi apontada como melhoria desejável uma experiência em que, após a conferência e confirmação do pagamento, o cliente:
+- receba uma confirmação de pagamento e de reserva;
+- tenha acesso a um comprovante/recibo digital da operação realizada, conforme o documento que as proprietárias desejarem fornecer;
+- consiga adicionar a experiência à agenda pessoal, por exemplo por meio de um arquivo de calendário ou integração compatível;
+- receba informações claras sobre o que já está confirmado e o que será enviado posteriormente.
+
+### 12.1 Direção de experiência
+
+A jornada não deve deixar o cliente em dúvida se sua inscrição foi recebida, se o pagamento foi reconhecido ou se a vaga está garantida. A interface deve apresentar o estado da reserva e explicar os próximos passos.
+
+A confirmação de pagamento gerada pelo sistema não deve ser confundida automaticamente com nota fiscal ou documento fiscal. A natureza do documento, o emissor e as obrigações aplicáveis precisam ser definidos pelas proprietárias com orientação contábil.
+
+Ainda precisa ser decidido quando o endereço completo será revelado: no momento da reserva, após a confirmação do pagamento ou em uma comunicação programada antes do evento. A solução deve permitir comunicar essa regra sem deixar o participante sem informações essenciais, como região, horário, duração, o que levar e canal de contato.
+
