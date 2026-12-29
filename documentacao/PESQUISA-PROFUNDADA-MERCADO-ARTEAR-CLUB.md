@@ -687,7 +687,7 @@ A pesquisa **não comprova ainda** público prioritário, preço ideal, margem, 
 - Clube Offline / Off: https://www.gooffline.com.br/clubeoffline
 - Off — agenda de experiências: https://www.gooffline.com.br/
 - ESTARTE: https://estarte.art.br/
-- Fever — Ateliê Cerâmica & Vinho / Pullman Ibirapuera: https://feverup.com/m/
+- Fever — Ateliê Cerâmica & Vinho / Pullman Ibirapuera: https://feverup.com/m/592987
 
 ### Internacional
 - Paint Nite: https://www.paintnite.com/
