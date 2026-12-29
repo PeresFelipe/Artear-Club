@@ -519,3 +519,56 @@ Quando as proprietárias aprovarem o pagamento (ou quando o provedor confirmar a
 
 A redação final das mensagens e o momento exato da confirmação dependem das regras que as proprietárias definirem.
 
+
+
+## 17. Controle administrativo atual — planilha compartilhada
+
+**Origem:** relato do fornecedor durante a descoberta inicial.
+
+As proprietárias utilizam uma planilha compartilhada entre elas para registrar e acompanhar as inscrições. O fluxo conhecido, portanto, utiliza:
+- Google Forms para coleta de inscrições e comprovantes;
+- planilha compartilhada para registrar/acompanhá-las;
+- WhatsApp para comunicação com os participantes.
+
+Ainda não foi informado se os dados do Forms alimentam automaticamente a planilha ou se existe cópia, atualização ou conciliação manual entre esses recursos. Isso precisa ser confirmado.
+
+### 17.1 Problema a investigar
+
+A existência de uma planilha não é, isoladamente, uma falha. O risco está em manter o registro operacional separado das regras de capacidade, do pagamento e da comunicação, exigindo que as responsáveis atualizem ou confiram manualmente informações em diferentes ferramentas.
+
+A solução deve investigar se uma área administrativa própria pode se tornar a fonte operacional única, com informações atualizadas a partir das ações do sistema, reduzindo:
+- registros duplicados;
+- divergência entre formulários e planilha;
+- atualizações manuais de status;
+- conferência manual de vagas;
+- dificuldade de localizar o histórico de uma inscrição;
+- dependência de arquivos compartilhados para tarefas do dia a dia.
+
+### 17.2 Levantamento da planilha existente
+
+Antes de desenhar o painel administrativo, solicitar às proprietárias uma cópia ou capturas da planilha, com dados pessoais anonimizados, e mapear:
+- nome de cada aba;
+- colunas e significado;
+- campos preenchidos automaticamente;
+- campos preenchidos manualmente;
+- fórmulas, filtros e validações;
+- quem atualiza cada informação;
+- quais visões e relatórios são consultados;
+- quais dados são redundantes ou não utilizados;
+- como o registro é associado ao evento e ao comprovante.
+
+A planilha será tratada como evidência do processo real e fonte para descobrir regras, não como especificação que precisa ser copiada integralmente.
+
+### 17.3 Hipótese de capacidade administrativa
+
+Uma área administrativa própria pode centralizar:
+- cadastro de experiências e sessões;
+- lista de participantes por sessão;
+- estado de inscrição, pagamento e reserva;
+- capacidade e disponibilidade;
+- pesquisa, filtros e exportação dos registros;
+- histórico de alterações;
+- situação das comunicações.
+
+A necessidade de relatórios financeiros, controle de materiais, presença, check-in e gestão de relacionamento deve ser confirmada separadamente. Não presumir que tudo isso pertence à primeira versão.
+
