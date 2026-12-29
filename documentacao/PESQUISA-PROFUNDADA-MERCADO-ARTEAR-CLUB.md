@@ -22,7 +22,7 @@ A concorrência, porém, é heterogênea. Há quatro grupos distintos:
 ### Principais conclusões
 
 - **Existe concorrência direta e adjacente em Campinas.** (entre) Casa Criativa e Casa Ghaia oferecem experiências que se aproximam muito da proposta de lazer criativo social. Outros ateliês e escolas disputam o mesmo interesse por atividades manuais.
-- **O preço depende muito do formato e da entrega.** Nas ofertas públicas consultadas, foram observados exemplos de R$ 78 para pintura de peça sem queima, R$ 108–118 para oficinas curtas de porcelana fria/massa de secagem ao ar, R$ 188 para paint & sip com alimentos e vinho, R$ 260–350 para experiências de cerâmica com vinho e etapas de acabamento/queima. Esses valores não formam uma faixa única de mercado: são ofertas com escopos diferentes e datas específicas.
+- **O preço depende muito do formato e da entrega.** Nas ofertas públicas consultadas, foram observados exemplos de R$ 68 para pintura de peça com brunch (sessão de 50 minutos), R$ 78 para pintura em terracota sem queima (1h30), R$ 188 para paint & sip com alimentos e vinho, R$ 260–350 para experiências de cerâmica com vinho e etapas de acabamento/queima. Em Valinhos, uma edição separava o valor gastronômico (R$ 60) do preço da peça (R$ 99–269). Esses valores não formam uma faixa única de mercado: são ofertas com escopos diferentes e datas específicas.
 - **Os concorrentes mais próximos vendem uma ocasião, não somente uma técnica.** O apelo combina pausa da rotina, atividade guiada, possibilidade de ir sem experiência, convivência, ambiente e resultado tangível.
 - **A operação digital varia bastante.** Alguns negócios usam páginas de evento com data, preço, inclusões e checkout; outros dependem de WhatsApp, direct ou consulta de agenda. Isso cria espaço para o Artear combinar personalidade e atendimento humano com disponibilidade, regras e reserva claras.
 - **Recorrência é possível, mas não está comprovada para o Artear.** Existem eventos repetidos, clubes com mensalidade e ateliês com aulas contínuas. Isso prova que esses formatos são ofertados; não prova taxa de recompra, rentabilidade nem preferência do público local.
@@ -80,7 +80,7 @@ Avaliações públicas, agenda recorrente e repetição de eventos são sinais c
 | Negócio / referência | Região | Oferta observada | Classificação | Leitura para o Artear |
 |---|---|---|---|---|
 | (entre) Casa Criativa | Cambuí, Campinas | Pintura em cerâmica/taças, modelagem, oficinas manuais, café, eventos com vinho e eventos privados | Direto | Referência local muito próxima: atmosfera, experiência guiada, público iniciante e evento social |
-| Casa Ghaia | Cambuí, Campinas | Paint & sip, pintura em peças, oficinas de porcelana fria/massa de secagem ao ar e encontros com alimentos/bebidas | Direto | Mostra diferentes níveis de preço e complexidade, de atividade curta a evento social mais completo |
+| Casa Ghaia | Cambuí, Campinas | OpenStudio de pintura livre, pintura em terracota, brunch criativo e Paint & Sip | Direto | Apresenta modelos de entrada, sessão aberta com peça paga à parte e evento social completo |
 | Ateliê de Porcelana e Oficinas Criativas Paula Pittia | Jardim Chapadão, Campinas | Porcelana, oficinas criativas e atividades para iniciantes, conforme perfil público | Direto / adjacente | Referência local relevante, mas com pouca informação pública comparável de preço e checkout |
 | ArtClay Ateliê | Campinas | Workshops e prática de cerâmica, modelagem manual, torno e pintura de alta temperatura | Adjacente | Benchmark de orientação, especialização e experiência de oficina; foco mais técnico |
 | Casa da Arte | Cambuí e outras unidades | Cursos regulares e workshops de pintura, aquarela, mosaico, crochê, tricô e artesanato | Adjacente | Concorrência por tempo e orçamento de lazer criativo; formato mais educacional |
@@ -90,7 +90,7 @@ Avaliações públicas, agenda recorrente e repetição de eventos são sinais c
 | Finaterra Cerâmica | Campinas | Ateliê/escola de cerâmica | Adjacente | Alternativa de prática e comunidade; preços/formatos avulsos pouco claros nas fontes consultadas |
 | Espaço Cerâmica Ateliê | Nova Campinas | Aulas e oficinas de pintura/cerâmica | Adjacente | Disputa atividades e orçamento, com proposta de aula/ateliê |
 | Laura Camargo Cerâmica | Vinhedo, Valinhos e outros espaços parceiros | Aulas semanais e experiências de cerâmica em espaços da região | Adjacente / parceiro potencial | Referência de preço de prática continuada e de colaboração com espaços culturais |
-| Hora de Pintar — Quintal Vila Criativa | Valinhos | Evento noturno de pintura em cerâmica, com escolha de peça e mesa de finger food | Direto / evento adjacente | Mostra que o formato de oficina social também aparece fora de Campinas |
+| Hora de Pintar — Quintal Vila Criativa | Valinhos | Evento noturno com pintura em cerâmica, finger foods e peças pagas separadamente | Direto / evento adjacente | Mostra a decomposição do preço entre experiência gastronômica e peça, além de acabamento posterior |
 
 **Observação de correção geográfica:** Pintando o 7 Ateliê, citado no material exploratório anterior como referência a reconfirmar, tem unidades identificadas em Moema e Tatuapé, na cidade de São Paulo. Neste estudo ele é tratado como benchmark paulistano, não como concorrente localizado em Campinas.
 
@@ -125,14 +125,14 @@ A programação consultada mostra edições em diferentes meses de 2026 e uma no
 
 #### Casa Ghaia — concorrente direto prioritário
 
-As páginas públicas localizadas mostram uma variedade de experiências de complexidade e preço diferentes:
+As páginas públicas localizadas mostram diferentes modelos de oferta e estruturas de preço:
 
-- Paint & sip com pintura de vela e bandeja, alimentos/charcutaria, vinho e materiais, anunciado por R$ 188 em uma edição de julho de 2026.
-- Pintura em peça de cerâmica/terracota, com escolha de objeto e orientação, anunciada por R$ 78 em uma edição de agosto de 2026; a peça era decorativa e não passava por queima, portanto não indicada para contato com alimentos.
-- Oficina de porcelana fria/massa de secagem ao ar, anunciada por R$ 108 em uma edição de agosto de 2026.
-- Encontros de massa de secagem ao ar em mais de uma data de dezembro de 2026, anunciados por R$ 118.
+- OpenStudio com pintura livre e brunch em 4 e 5 de julho de 2026: sessão de aproximadamente 50 minutos, com peça, materiais e brunch incluídos, anunciada por R$ 68 por pessoa.
+- Pintura em peça de terracota em 5 de agosto de 2026: oficina de 1h30 com peça, materiais e orientação por R$ 78. A página esclarecia que não havia queima e que a peça era decorativa, não indicada para alimentos ou líquidos.
+- OpenStudio de pintura livre em agosto de 2026: reserva de R$ 28, abatida do valor da peça escolhida no local; as peças listadas variavam de R$ 28 a R$ 78. O formato permitia pintar livremente, sem aula estruturada.
+- Paint & Sip em 10 de julho de 2026: duas horas, pintura de vela aromática e bandeja, materiais, mesa de queijos/charcutaria e vinho por R$ 188; a turma anunciada era limitada a 10 participantes.
 
-Esses exemplos ajudam a separar uma experiência breve e de menor custo de um evento com alimentos, bebida e maior produção. São valores históricos de páginas de eventos; não devem ser apresentados como tabela de preços atual da empresa.
+A variedade permite observar uma escada de envolvimento: brunch com pintura breve, open studio com peça escolhida e evento social com consumo. São valores históricos de páginas de eventos encerrados, não uma tabela de preços vigente da empresa.
 
 **Pontos fortes observáveis**
 - Portfólio de formatos variados.
@@ -201,11 +201,11 @@ Essa oferta não é comparável a um evento de lazer de uma única noite: é uma
 
 #### Hora de Pintar — Quintal Vila Criativa, Valinhos
 
-Foi localizada uma edição noturna em novembro de 2026, no Quintal Vila Criativa, com seleção de peça de cerâmica, pintura livre e mesa de finger food. A data já passou, e o preço não ficou confirmado na página consultada.
+Foi localizada uma edição noturna em 18 de dezembro de 2026, das 19h às 21h, no Quintal Vila Criativa. O valor de R$ 60 cobria a experiência gastronômica/finger foods, enquanto a peça de cerâmica era escolhida e paga à parte no local, com opções anunciadas de R$ 99, R$ 129, R$ 159, R$ 199 e R$ 269. Bebidas também eram vendidas separadamente. Após a pintura, as peças passariam por queima e ficariam disponíveis para retirada em até 20 dias. A edição indicava 24 vagas.
 
 **Leitura:** é uma evidência de que o formato de pintura criativa com componente social não está restrito ao Cambuí e pode ser produzido em espaço parceiro na região.
 
-**Fonte:** https://www.sympla.com.br/evento/hora-de-pintar-edicao-noturna/ (página da edição consultada).
+**Fontes:** https://www.sympla.com.br/evento/hora-de-pintar-edicao-noturna/3664578 e https://www.sympla.com.br/evento/lgc/3564299 (edição de pré-lançamento).
 
 ---
 
@@ -236,19 +236,19 @@ A Mansarda apresenta oficinas em grupo como Sip & Paint, pintura texturizada, pa
 - O formato itinerante amplia alcance, mas exige transporte, montagem e controle de materiais.
 
 **Fontes:**  
-- https://mansardaarte.com.br/  
-- https://mansardaarte.com.br/workshops/
+- https://www.mansarda.art.br/  
+- https://www.mansarda.art.br/mansarda.html
 
 ### 4.3 São Paulo: Clube OFF / Clube Offline
 
-O Clube OFF apresenta uma proposta de encontros mensais de descoberta criativa, oficinas surpresa, experiências sensoriais e conversa em pequenos grupos, com uma lógica de clube/comunidade. O site comunica encontros guiados e acessíveis a iniciantes. A página consultada não forneceu uma referência de preço suficientemente clara para comparação.
+O Clube Offline, da Off, apresenta encontros mensais presenciais nas últimas quartas-feiras ou quintas-feiras do mês, com oficina surpresa, experiências sensoriais e rodas de conversa em pequenos grupos. O clube é vendido por mensalidade e propõe criar um ritual de encontros e vínculos; o preço não estava publicado de forma clara na página consultada. A Off também mantém um calendário próprio para aulas e oficinas avulsas, com agendamento online e preços exibidos por atividade.
 
 **O que importa**
 - A recorrência é construída pela curadoria e pela expectativa da próxima experiência, não apenas por desconto.
 - Um clube pode vender acesso a uma programação, comunidade e surpresa temática.
 - Antes de copiar o formato, o Artear precisa medir quantas vezes o público quer participar por mês e quanto valoriza a previsibilidade do calendário.
 
-**Fonte:** https://clubeoff.com.br/ (página pública consultada).
+**Fontes:** https://www.gooffline.com.br/clubeoffline e https://www.gooffline.com.br/ (site e agenda pública da Off).
 
 ### 4.4 São Paulo: ESTARTE
 
@@ -299,10 +299,11 @@ Valores abaixo são exemplos publicados nas páginas consultadas, não recomenda
 
 | Marca / oferta | Local | Preço anunciado | Duração / frequência | O que inclui / observação | Comparabilidade |
 |---|---|---:|---|---|---|
-| Casa Ghaia — pintura em peça de terracota | Campinas | R$ 78 | Cerca de 1h30 | Peça e materiais de pintura, orientação; sem queima, item decorativo | Baixa complexidade / entrada |
-| Casa Ghaia — porcelana fria | Campinas | R$ 108 | Cerca de 1h30 | Massa, ferramentas e orientação, conforme edição | Oficina curta |
-| Casa Ghaia — massa de secagem ao ar | Campinas | R$ 118 | Edições em mais de uma data | Massa, ferramentas e pintura/acabamento simples | Oficina curta |
+| Casa Ghaia — OpenStudio com brunch | Campinas | R$ 68 | Cerca de 50 min | Peça, materiais e brunch incluídos | Experiência de entrada, sessão curta |
+| Casa Ghaia — pintura em terracota | Campinas | R$ 78 | Cerca de 1h30 | Peça e materiais de pintura, orientação; sem queima, item decorativo | Baixa complexidade / entrada |
+| Casa Ghaia — OpenStudio livre | Campinas | Reserva de R$ 28, abatida da peça | Janela de horário / pintura livre | Peças listadas entre R$ 28 e R$ 78; compra final varia conforme escolha | Modelo de entrada com preço variável |
 | Casa Ghaia — Paint & Sip | Campinas | R$ 188 | Cerca de 2h | Pintura de vela e bandeja, materiais, vinho e alimentos | Experiência social com consumo |
+| Quintal Vila Criativa — Hora de Pintar | Valinhos | R$ 60 pela mesa gastronômica + peça de R$ 99 a R$ 269 | 2h | Finger foods; bebidas à parte; peça escolhida no local, com queima e retirada posterior | Evento com preço dividido por componentes |
 | (entre) — pintura em taça de cristal | Campinas | R$ 260 + taxa | Cerca de 2h30 | Taça, materiais, orientação, vinho e instrução/etapa de acabamento | Experiência premium |
 | (entre) — modelagem em cerâmica + vinho | Campinas | R$ 350 + taxa | Cerca de 2h30 | Materiais, orientação, vinho e queima posterior; acabamento adicional pode ser separado | Premium com operação pós-evento |
 | Laura Camargo — aula avulsa de cerâmica | Região Campinas/Valinhos/Vinhedo | R$ 185 | Aula semanal de cerca de 2h30 | Argila e queima biscoito incluídas segundo oferta consultada | Prática continuada, não evento social |
@@ -316,7 +317,7 @@ Valores abaixo são exemplos publicados nas páginas consultadas, não recomenda
 
 Os exemplos indicam três patamares de proposta, não três faixas comprovadamente ótimas:
 
-- **Entrada e experimentação:** aproximadamente R$ 78–120 nos exemplos consultados. Geralmente envolve atividade curta, materiais mais simples ou peça sem acabamento complexo.
+- **Entrada e experimentação:** R$ 68–78 nos exemplos da Casa Ghaia, com atividade curta, peça/materiais e, em uma edição, brunch. No OpenStudio livre, o valor era dividido entre reserva e peça escolhida.
 - **Experiência social intermediária:** exemplo de R$ 180–188 quando há mais tempo, alimentos/bebidas e ambiente de encontro.
 - **Experiência premium:** aproximadamente R$ 260–350 nos exemplos de cerâmica com vinho, materiais específicos e trabalho posterior de queima/acabamento.
 
@@ -658,7 +659,10 @@ A pesquisa **não comprova ainda** público prioritário, preço ideal, margem, 
 - (entre) Entre Taças e Vinhos: https://www.sympla.com.br/evento/entre-tacas-e-vinhos/3683752
 - (entre) Modelagem em Cerâmica e Vinho: https://www.sympla.com.br/evento/oficina-de-modelagem-em-ceramica-e-vinho/3683766
 - (entre) outros eventos: https://www.sympla.com.br/evento/lgc/3653268
-- Casa Ghaia — experiências e eventos: https://www.sympla.com.br/
+- Casa Ghaia — Paint & Sip de julho: https://www.sympla.com.br/evento/paint-sip-10-07/3492544
+- Casa Ghaia — OpenStudio terracota: https://www.sympla.com.br/evento/openstudio-pintura-livre-em-pecas-de-ceramica-e-arte/3526116
+- Casa Ghaia — OpenStudio livre: https://www.sympla.com.br/evento/lgc/3536490
+- Casa Ghaia — OpenStudio com brunch: https://www.sympla.com.br/evento/openstudio-4-e-5-de-julho/3483400
 - ArtClay: https://artclay.com.br/
 - ArtClay workshops: https://artclay.com.br/workshop/
 - Casa da Arte — cursos e workshops: https://casadaarte.com.br/cursos-e-workshops1/
@@ -666,12 +670,14 @@ A pesquisa **não comprova ainda** público prioritário, preço ideal, margem, 
 - Cerâmica Ninsei — aula experimental: https://www.ceramicaninsei.net/aula-experimental
 - Ventre da Terra: https://souceramica.com/atelie/ventre-da-terra-escola-de-ceramica/
 - Laura Camargo Cerâmica: https://www.lauracamargoceramica.com.br/
-- Quintal Vila Criativa / Hora de Pintar: https://www.sympla.com.br/
+- Quintal Vila Criativa — Hora de Pintar (18 dez. 2026): https://www.sympla.com.br/evento/hora-de-pintar-edicao-noturna/3664578
+- Quintal Vila Criativa — pré-lançamento (11 nov. 2026): https://www.sympla.com.br/evento/lgc/3564299
 
 ### Brasil
 - Pintando o 7 Ateliê: https://pintando7atelie.com.br/
 - Mansarda Arte: https://mansardaarte.com.br/
-- Clube OFF: https://clubeoff.com.br/
+- Clube Offline / Off: https://www.gooffline.com.br/clubeoffline
+- Off — agenda de experiências: https://www.gooffline.com.br/
 - ESTARTE: https://estarte.art.br/
 - Fever — Ateliê Cerâmica & Vinho / Pullman Ibirapuera: https://feverup.com/m/
 
