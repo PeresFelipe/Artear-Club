@@ -285,3 +285,39 @@ A plataforma deve ser investigada como fonte operacional única. Quando o client
 
 A equipe não deverá precisar transcrever cada inscrição para uma segunda planilha para manter o controle operacional. Exportações para planilha podem continuar disponíveis como recurso auxiliar, mas não devem ser o mecanismo principal de atualização da operação.
 
+
+
+## 16. Eventos como criações independentes e personalizáveis
+
+**Origem:** orientação do fornecedor a partir do entendimento compartilhado sobre a operação desejada.
+
+Cada evento é uma criação própria, com uma atividade específica, preço, data e formato próprios. Não se deve pressupor que o Artear oferecerá sempre um catálogo de experiências padronizadas com várias sessões repetidas. Um novo evento pode exigir uma combinação própria de conteúdo, configuração comercial, informações e identidade visual.
+
+### 16.1 Autonomia das proprietárias
+
+As proprietárias desejam ter controle direto sobre a criação e apresentação de cada evento, sem depender do fornecedor do software para publicar ou personalizar cada nova experiência.
+
+A solução deverá investigar um editor/cadastro administrativo que permita configurar, conforme os recursos aprovados:
+- título, atividade, descrição e informações do evento;
+- preço, data, horário, duração, capacidade e formato;
+- imagens e elementos visuais;
+- emojis e recursos gráficos disponíveis;
+- identidade do Artear e inclusão de logotipos de parceiros, quando houver;
+- local e orientações, incluindo regras de publicação/divulgação;
+- ordem e composição dos conteúdos apresentados ao público.
+
+### 16.2 Liberdade visual com consistência
+
+A personalização deve ser ampla o suficiente para cada evento ter personalidade própria, mas guiada por componentes e opções seguras para manter:
+- leitura clara e hierarquia de informações;
+- boa experiência em celular;
+- acessibilidade, contraste e legibilidade;
+- identidade visual reconhecível do Artear;
+- desempenho e segurança.
+
+A expressão “total controle” representa autonomia para administrar conteúdo e identidade de cada evento no painel. Não implica necessariamente um editor irrestrito de HTML/CSS ou acesso a código. O grau de liberdade deverá ser validado com as proprietárias por meio de exemplos de eventos reais.
+
+### 16.3 Parceiros e co-branding
+
+A possibilidade de exibir o logotipo de parceiros deve ser contemplada no levantamento. A presença da marca de um parceiro em um evento não significa, por si só, que ele será organizador, vendedor, administrador ou terá acesso ao sistema. Esses papéis ainda precisam ser esclarecidos.
+
