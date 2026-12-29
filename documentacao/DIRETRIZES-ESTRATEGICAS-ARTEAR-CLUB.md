@@ -223,3 +223,26 @@ A confirmação de pagamento gerada pelo sistema não deve ser confundida automa
 
 Ainda precisa ser decidido quando o endereço completo será revelado: no momento da reserva, após a confirmação do pagamento ou em uma comunicação programada antes do evento. A solução deve permitir comunicar essa regra sem deixar o participante sem informações essenciais, como região, horário, duração, o que levar e canal de contato.
 
+
+
+## 13. Ausência de retorno ao cliente após a conferência
+
+**Origem:** confirmação do fornecedor durante a descoberta.
+
+Mesmo depois de as proprietárias conferirem manualmente o pagamento, o cliente não recebe retorno naquele momento. Ele permanece sem uma confirmação até receber, perto da data do evento, o convite e as orientações de localização.
+
+Isso significa que a conferência interna do pagamento não se transforma em uma comunicação imediata ao participante. A pessoa não sabe, por meio de uma confirmação enviada pelo Artear, se o comprovante foi aceito e se a vaga está garantida.
+
+### 13.1 Princípio para a jornada futura
+
+A solução deve manter estados internos distintos e comunicar cada etapa com transparência:
+- inscrição/formulário recebido;
+- pagamento aguardando conferência, quando aplicável;
+- pagamento aprovado ou identificado;
+- reserva/vaga confirmada;
+- orientações complementares pendentes ou enviadas.
+
+A confirmação enviada ao cliente deve acompanhar a situação real registrada no sistema. Não deve afirmar que a vaga está confirmada antes de a regra de negócio acordada ser atendida.
+
+A ausência atual de retorno deve ser tratada como um problema de comunicação e confiança a resolver, sem pressupor que o envio de um recibo fiscal faça parte da solução.
+
