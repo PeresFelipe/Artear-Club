@@ -476,3 +476,46 @@ A opção de adicionar à agenda deve contemplar:
 - Alterações relevantes de data, horário ou local geram comunicação aos participantes afetados.
 - O tipo de comprovante emitido é definido pelas proprietárias e não é apresentado como documento fiscal sem que isso seja verdadeiro.
 
+
+
+## 16. Falta de confirmação ao participante após a conferência
+
+**Origem:** confirmação do fornecedor durante a descoberta inicial.
+
+Foi esclarecido que, depois que as proprietárias conferem manualmente o pagamento, o cliente continua sem receber retorno. Ele só recebe o convite e as informações do local perto da data do evento.
+
+### 16.1 Consequência para a experiência
+
+Entre o envio do formulário com comprovante e o convite próximo ao evento, o cliente não tem uma resposta do Artear que confirme que:
+- o formulário foi recebido e considerado válido;
+- o pagamento foi conferido e aprovado;
+- a vaga está garantida.
+
+A equipe pode ter conferido o pagamento internamente, mas essa informação não chega ao participante. Isso cria incerteza e pode gerar dúvidas e contatos adicionais.
+
+### 16.2 Requisito de comunicação a validar
+
+Quando a inscrição for recebida, o sistema deve informar o recebimento do pedido, sem antecipar a aprovação do pagamento.
+
+Quando as proprietárias aprovarem o pagamento (ou quando o provedor confirmar a transação, se houver integração), o sistema deve:
+- atualizar o estado da reserva;
+- comunicar o resultado ao participante;
+- deixar claro se a vaga está efetivamente confirmada;
+- apresentar os dados essenciais do evento;
+- disponibilizar comprovante/recibo apropriado, conforme decisão comercial e contábil;
+- permitir adicionar o compromisso à agenda, conforme a política de divulgação do local;
+- indicar quando as instruções complementares serão encaminhadas.
+
+### 16.3 Estados que não devem ser confundidos
+
+| Estado | Significado | Comunicação possível |
+|---|---|---|
+| Inscrição recebida | O sistema recebeu os dados do participante | “Recebemos sua inscrição; pagamento em conferência” |
+| Pagamento pendente de conferência | Ainda não há aprovação interna ou confirmação do provedor | Explicar que a vaga ainda não está confirmada, se essa for a regra escolhida |
+| Pagamento aprovado | O recebimento foi identificado e aprovado | Informar a aprovação |
+| Reserva confirmada | A regra de capacidade e pagamento foi satisfeita | Confirmar explicitamente a vaga |
+| Orientações complementares pendentes | A reserva está confirmada, mas há informações a enviar antes do evento | Informar quando e como serão enviadas |
+| Orientações enviadas | O cliente recebeu endereço e instruções | Disponibilizar as informações atualizadas |
+
+A redação final das mensagens e o momento exato da confirmação dependem das regras que as proprietárias definirem.
+
