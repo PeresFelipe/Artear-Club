@@ -142,3 +142,38 @@ As perguntas serão respondidas progressivamente em conversas com o fornecedor e
 - [Pesquisa aprofundada de mercado](PESQUISA-PROFUNDADA-MERCADO-ARTEAR-CLUB.md): reúne evidências secundárias e referências externas.
 
 Este documento deve ser atualizado sempre que uma resposta ou decisão alterar o entendimento do negócio, a relação entre as partes ou os princípios da solução.
+
+
+## 10. Primeiras dores operacionais identificadas
+
+**Origem:** relato compartilhado pelo fornecedor durante a descoberta inicial, com base no funcionamento atual informado. Deve ser confirmado e detalhado com as proprietárias antes de se tornar especificação final.
+
+O processo atual utiliza Google Forms para receber inscrições. Foram relatadas as seguintes dificuldades:
+
+1. **Limite de vagas dependente de ação manual:** quando as vagas acabam, é necessário lembrar de desativar o formulário. Se isso não acontece, novas pessoas continuam enviando inscrições e podem acreditar que conseguiram uma vaga.
+2. **Comprovantes de pagamento manuais:** o cliente envia o comprovante e há uma etapa manual de recebimento/conferência.
+3. **Orientações enviadas manualmente:** o endereço e as informações do evento são encaminhados pelo WhatsApp de forma manual.
+4. **Formulário novo para cada evento:** cada evento exige criar e configurar um formulário separado, repetindo trabalho e dificultando a gestão centralizada.
+5. **Experiência digital pouco alinhada à marca desejada:** o fluxo atual é percebido como pouco moderno, pouco acolhedor e visualmente pouco interativo. A solução deverá considerar uma experiência de marca com linguagem visual cozy, criativa e consistente com o Artear.
+
+### 10.1 Leitura estratégica
+
+As dores apontam para três dimensões distintas da solução:
+
+- **Confiabilidade operacional:** disponibilidade e capacidade precisam ser controladas pelo sistema, e não por alguém lembrar de fechar um formulário.
+- **Redução de tarefas repetitivas:** recebimento e conferência de pagamentos, envio de orientações e preparação de novos eventos devem ser avaliados para automação.
+- **Experiência de marca:** a jornada de descoberta e inscrição precisa ter identidade visual própria e transmitir o caráter criativo e acolhedor do Artear.
+
+A automação do pagamento depende de entender o método atualmente utilizado, os critérios de confirmação e a viabilidade de integração com um provedor. O envio automatizado pelo WhatsApp depende de definir canal, consentimento, templates, custos e regras da plataforma. Nenhuma integração específica está escolhida neste momento.
+
+### 10.2 Implicações para a solução — ainda não especificações fechadas
+
+- Cadastro centralizado de experiências e sessões/eventos, com possibilidade de reutilizar informações e configurações.
+- Controle confiável de capacidade por sessão, com bloqueio de novas reservas quando não houver disponibilidade.
+- Fluxo de reserva e pagamento que diferencie claramente inscrição iniciada, pagamento pendente, pagamento confirmado, cancelamento e lista de espera, se aplicável.
+- Avaliação de integração para confirmação financeira, reduzindo a dependência de comprovantes enviados manualmente.
+- Comunicação transacional com informações de local e orientações, respeitando preferências e permissões do cliente.
+- Interface responsiva com identidade visual própria, linguagem cozy e interações úteis, sem sacrificar clareza, acessibilidade e desempenho.
+
+Esses itens são direções de investigação e desenho. O escopo final deve depender das regras confirmadas pelas proprietárias.
+
