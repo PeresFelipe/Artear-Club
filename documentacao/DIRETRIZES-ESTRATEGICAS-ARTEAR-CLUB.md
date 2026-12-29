@@ -246,3 +246,26 @@ A confirmação enviada ao cliente deve acompanhar a situação real registrada 
 
 A ausência atual de retorno deve ser tratada como um problema de comunicação e confiança a resolver, sem pressupor que o envio de um recibo fiscal faça parte da solução.
 
+
+
+## 14. Controle interno das inscrições
+
+**Origem:** relato do fornecedor durante a descoberta inicial.
+
+Além do Google Forms, as proprietárias utilizam uma planilha compartilhada entre elas para registrar e acompanhar as inscrições. O conjunto de ferramentas informado até aqui é composto principalmente por serviços Google (Forms e planilha) e WhatsApp para comunicação.
+
+A percepção do fornecedor é que esse modelo de registro é antigo e pouco moderno. Essa avaliação é uma percepção sobre a experiência atual; não significa que planilhas sejam inadequadas por natureza. O problema a investigar é se a planilha exige atualização, conferência e conciliação manual de dados que já deveriam estar ligados às inscrições e aos pagamentos.
+
+### 14.1 Direção para a solução
+
+Investigar uma área administrativa única em que as informações da operação sejam registradas uma vez e possam ser consultadas conforme as permissões das responsáveis, incluindo:
+- participantes e dados da inscrição;
+- experiência e sessão relacionadas;
+- estado de pagamento e confirmação;
+- quantidade de vagas ocupadas e disponíveis;
+- histórico de alterações e ações administrativas;
+- situação das comunicações enviadas;
+- observações operacionais necessárias.
+
+A planilha atual deve ser estudada antes de definir o modelo de dados. Ela pode revelar campos, rotinas, filtros e relatórios que as proprietárias realmente utilizam. Não devemos reproduzir automaticamente todas as colunas sem entender sua finalidade.
+
