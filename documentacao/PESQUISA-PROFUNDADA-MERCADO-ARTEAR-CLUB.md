@@ -147,10 +147,12 @@ A variedade permite observar uma escada de envolvimento: brunch com pintura brev
 - Usar o mesmo espaço para formatos distintos sem perder clareza de posicionamento.
 
 **Fontes:**  
-- https://www.sympla.com.br/evento/paint-sip-casa-ghaia/  
-- https://www.sympla.com.br/evento/openstudio-de-pintura-em-ceramica-casa-ghaia/  
-- https://www.sympla.com.br/evento/oficina-de-porcelana-fria-casa-ghaia/  
-- https://www.sympla.com.br/evento/modelagem-em-massa-de-secar-ao-ar-casa-ghaia/
+- Paint & Sip | 10/07: https://www.sympla.com.br/evento/paint-sip-10-07/3492544  
+- OpenStudio | pintura em terracota: https://www.sympla.com.br/evento/openstudio-pintura-livre-em-pecas-de-ceramica-e-arte/3526116  
+- OpenStudio | pintura livre com reserva abatida da peça: https://www.sympla.com.br/evento/lgc/3536490  
+- Aula de Cerâmica Fria | 06/08: https://www.sympla.com.br/evento/aula-de-ceramica-fria-06-08/3526122  
+- Especial de Feriado | Cerâmica Fria 09/07: https://www.sympla.com.br/evento/especial-de-feriado-ceramica-09-07/3495190  
+- OpenStudio com brunch | 04 e 05/07: https://www.sympla.com.br/evento/openstudio-4-e-5-de-julho/3483400
 
 *Nota: os links acima identificam as páginas de eventos encontradas na busca; as páginas de algumas edições encerradas podem mudar ou deixar de exibir preço/disponibilidade.*
 
@@ -274,7 +276,7 @@ Foi localizada uma experiência de cerâmica e vinho no Pullman Ibirapuera com d
 - A etapa pós-evento precisa ser parte da operação, com prazos e comunicação.
 - Hotel, restaurante ou venue pode ser canal e espaço de distribuição da experiência.
 
-**Fonte:** https://feverup.com/m/ (página de “Ateliê Cerâmica & Vinho | Pullman Ibirapuera” consultada).
+**Fonte:** https://feverup.com/m/592987 (página de “Ateliê Cerâmica & Vinho | Pullman Ibirapuera” consultada).
 
 ### 4.6 Referência internacional: Paint Nite
 
