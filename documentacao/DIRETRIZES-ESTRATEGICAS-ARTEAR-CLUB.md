@@ -1,0 +1,144 @@
+# Diretrizes estratégicas — Artear Club
+
+> **Documento vivo de descoberta e alinhamento.**
+>
+> Versão: 0.1  
+> Data de início: 29/12/2026  
+> Status: em construção; não representa um plano de negócio aprovado.  
+> Responsáveis pelas decisões do negócio: proprietárias do Artear Club.  
+> Responsável pela solução tecnológica: fornecedor do software.
+
+## 1. Objetivo deste documento
+
+Consolidar o entendimento do negócio Artear Club para orientar a descoberta, o desenho e a evolução da solução de software fornecida ao empreendimento.
+
+Este documento deve ajudar a separar:
+- fatos observados e confirmados pelas proprietárias;
+- decisões de negócio tomadas pelas proprietárias;
+- hipóteses estratégicas ainda não validadas;
+- necessidades operacionais;
+- requisitos e decisões técnicas da solução.
+
+A finalidade não é assumir a gestão do Artear Club nem definir unilateralmente seu modelo comercial. A finalidade é compreender o negócio o suficiente para fornecer uma solução que resolva problemas reais e possa evoluir com segurança.
+
+## 2. Papéis e limites de responsabilidade
+
+### 2.1 Proprietárias do Artear Club
+
+São responsáveis pelas decisões do negócio, incluindo:
+- posicionamento, identidade e proposta de valor;
+- experiências oferecidas, formatos e calendário;
+- público prioritário e relacionamento com clientes;
+- preços, descontos, política comercial e formas de pagamento aceitas;
+- fornecedores, espaços, parceiros e equipe;
+- capacidade, materiais, custos, execução e qualidade das experiências;
+- cancelamentos, reembolsos e regras operacionais;
+- decisões de investimento e prioridades comerciais.
+
+### 2.2 Fornecedor da solução de software
+
+O fornecedor é responsável por:
+- levantar e organizar necessidades com as proprietárias;
+- propor fluxos e alternativas tecnológicas;
+- definir arquitetura, implementação e qualidade técnica;
+- desenvolver, testar, documentar e entregar o software conforme o escopo acordado;
+- explicitar limitações, dependências, riscos, custos técnicos e decisões pendentes;
+- propor melhorias com base em evidências de uso e necessidades operacionais;
+- estabelecer, em contrato ou acordo separado, responsabilidades de hospedagem, suporte, manutenção, segurança, propriedade intelectual e evolução.
+
+O fornecedor não deve assumir decisões comerciais em nome das proprietárias nem presumir que será sócio, operador, organizador de eventos ou responsável pelo atendimento ao consumidor.
+
+### 2.3 Decisões compartilhadas
+
+Algumas decisões exigem alinhamento entre as partes:
+- prioridades e limites do escopo;
+- critérios de aceite;
+- integrações e fornecedores externos;
+- tratamento de dados pessoais e permissões de acesso;
+- disponibilidade, suporte, manutenção e continuidade;
+- custos recorrentes de infraestrutura e serviços de terceiros;
+- mudanças que alterem significativamente prazo, preço ou escopo.
+
+## 3. Entendimento inicial do negócio
+
+Com base na pesquisa secundária já realizada, o Artear Club está associado a experiências criativas presenciais, como atividades artísticas e manuais realizadas em formato de lazer, encontro ou oficina.
+
+A pesquisa identificou ofertas comparáveis em Campinas e região, mas não comprova, por si só:
+- qual público compra do Artear;
+- quais experiências têm melhor procura ou margem;
+- qual é a frequência de recompra;
+- qual modelo de receita será adotado;
+- se existe demanda por assinatura ou associação;
+- quais canais trazem clientes com melhor custo-benefício.
+
+Esses pontos precisam ser confirmados com as proprietárias e, quando necessário, com dados de operação e clientes.
+
+## 4. Hipóteses de posicionamento — ainda não aprovadas
+
+As seguintes ideias podem orientar perguntas, mas não devem ser tratadas como decisões:
+- o Artear pode se posicionar como uma marca curadora de experiências criativas presenciais;
+- a experiência pode combinar criação manual, lazer e convivência;
+- a facilidade para iniciantes pode ser um atributo relevante;
+- a recorrência e o sentimento de comunidade podem ser caminhos futuros;
+- a plataforma própria pode centralizar descoberta, reservas e gestão das experiências.
+
+As proprietárias devem confirmar, corrigir ou rejeitar essas hipóteses.
+
+## 5. Princípios para a solução tecnológica
+
+1. **Resolver necessidades reais:** cada funcionalidade deve estar ligada a um problema confirmado ou a uma hipótese explicitamente priorizada para teste.
+2. **Não confundir negócio com software:** a plataforma deve apoiar a operação escolhida pelas proprietárias, não impor um modelo de negócio.
+3. **Começar pelo fluxo principal:** priorizar divulgação, consulta de experiências, reservas, pagamentos e gestão operacional somente na medida em que esses fluxos forem confirmados.
+4. **Evitar complexidade prematura:** marketplace, múltiplos organizadores, assinatura, programa de fidelidade e automações avançadas não são requisitos presumidos.
+5. **Manter rastreabilidade:** decisões, requisitos, critérios de aceite e mudanças de escopo devem ser documentados.
+6. **Projetar para evolução:** preferir estrutura extensível sem implementar antecipadamente cenários ainda não validados.
+7. **Proteger clientes e operação:** privacidade, segurança, integridade das reservas e confiabilidade dos pagamentos são requisitos de qualidade, não diferenciais opcionais.
+
+## 6. Modelo de fornecimento do software — decisões pendentes
+
+O papel do fornecedor foi esclarecido: ele desenvolverá e fornecerá a solução tecnológica ao Artear Club. Ainda precisam ser acordados:
+- software sob encomenda exclusivo ou produto reutilizável pelo fornecedor;
+- titularidade do código-fonte e direitos de uso;
+- titularidade e acesso aos dados;
+- domínio, hospedagem e contas de serviços;
+- cobrança pelo desenvolvimento, implantação e evolução;
+- mensalidade ou cobrança recorrente, se houver;
+- suporte, manutenção, correções e níveis de serviço;
+- custos de gateways, mensagens, e-mail, mapas e demais terceiros;
+- plano de continuidade, exportação de dados e encerramento da prestação.
+
+Nenhuma dessas condições deve ser presumida neste documento.
+
+## 7. Registro de decisões e evidências
+
+| Tema | Entendimento atual | Classificação | Próxima ação |
+|---|---|---|---|
+| Papel do fornecedor | Desenvolver e fornecer a solução de software; não é operador nem sócio por definição | Confirmado pelo fornecedor | Documentar modelo de fornecimento e responsabilidades |
+| Responsáveis pelo negócio | As decisões comerciais e operacionais pertencem às proprietárias | Decorrência do papel informado | Confirmar interlocutoras e processo de decisão |
+| Segmento | Experiências criativas presenciais | Indício da pesquisa secundária | Validar a oferta real e o foco atual com as proprietárias |
+| Posicionamento | Marca curadora de experiências criativas | Hipótese | Conversar com as proprietárias |
+| Assinatura/club membership | Não assumir como requisito inicial | Diretriz provisória de prudência | Confirmar intenção e evidências |
+| Marketplace | Não presumir múltiplos organizadores | Diretriz provisória de escopo | Confirmar se haverá apenas experiências próprias ou de terceiros |
+
+## 8. Perguntas em aberto
+
+As perguntas serão respondidas progressivamente em conversas com o fornecedor e, quando necessário, com as proprietárias.
+
+- Qual problema levou as proprietárias a considerar uma solução de software?
+- Como a operação funciona atualmente, da divulgação ao pós-evento?
+- Quais atividades consomem mais tempo ou causam mais erros?
+- Quais canais e ferramentas já são utilizados?
+- Quais são os tipos de experiência, formatos de venda e regras de capacidade?
+- Quem administra agenda, reservas, pagamentos, comunicação e presença?
+- Como são tratados cancelamentos, reembolsos e reagendamentos?
+- Há parceiros que apenas cedem espaço ou também organizam/vendem experiências?
+- Qual é o modelo de fornecimento esperado para o software?
+- Quais são as condições de suporte, manutenção e propriedade intelectual?
+
+## 9. Relação com os demais documentos
+
+- [Escopo do Produto](ESCOPO-PRODUTO.md): define o que a solução deverá fazer após validação.
+- [Plano de Validação Comercial](PLANO-VALIDACAO-COMERCIAL.md): organiza a validação do negócio e das hipóteses comerciais pelas proprietárias.
+- [Pesquisa aprofundada de mercado](PESQUISA-PROFUNDADA-MERCADO-ARTEAR-CLUB.md): reúne evidências secundárias e referências externas.
+
+Este documento deve ser atualizado sempre que uma resposta ou decisão alterar o entendimento do negócio, a relação entre as partes ou os princípios da solução.
