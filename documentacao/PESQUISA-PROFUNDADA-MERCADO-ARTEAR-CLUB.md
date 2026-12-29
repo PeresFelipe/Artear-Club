@@ -22,11 +22,11 @@ A concorrência, porém, é heterogênea. Há quatro grupos distintos:
 ### Principais conclusões
 
 - **Existe concorrência direta e adjacente em Campinas.** (entre) Casa Criativa e Casa Ghaia oferecem experiências que se aproximam muito da proposta de lazer criativo social. Outros ateliês e escolas disputam o mesmo interesse por atividades manuais.
-- **O preço depende muito do formato e da entrega.** Nas ofertas públicas consultadas, foram observados exemplos de R$ 68 para pintura de peça com brunch (sessão de 50 minutos), R$ 78 para pintura em terracota sem queima (1h30), R$ 188 para paint & sip com alimentos e vinho, R$ 260–350 para experiências de cerâmica com vinho e etapas de acabamento/queima. Em Valinhos, uma edição separava o valor gastronômico (R$ 60) do preço da peça (R$ 99–269). Esses valores não formam uma faixa única de mercado: são ofertas com escopos diferentes e datas específicas.
+- **O preço depende muito do formato e da entrega.** Nas ofertas públicas consultadas, foram observados exemplos de R$ 68 para pintura de peça com brunch (sessão de 50 minutos), R$ 78 para pintura em terracota sem queima (1h30), R$ 108 para oficina de cerâmica fria (1h30), R$ 188 para paint & sip com alimentos e vinho, R$ 260–350 para experiências de cerâmica com vinho e etapas de acabamento/queima. Em Valinhos, uma edição separava o valor gastronômico (R$ 60) do preço da peça (R$ 99–269). Esses valores não formam uma faixa única de mercado: são ofertas com escopos diferentes e datas específicas.
 - **Os concorrentes mais próximos vendem uma ocasião, não somente uma técnica.** O apelo combina pausa da rotina, atividade guiada, possibilidade de ir sem experiência, convivência, ambiente e resultado tangível.
 - **A operação digital varia bastante.** Alguns negócios usam páginas de evento com data, preço, inclusões e checkout; outros dependem de WhatsApp, direct ou consulta de agenda. Isso cria espaço para o Artear combinar personalidade e atendimento humano com disponibilidade, regras e reserva claras.
 - **Recorrência é possível, mas não está comprovada para o Artear.** Existem eventos repetidos, clubes com mensalidade e ateliês com aulas contínuas. Isso prova que esses formatos são ofertados; não prova taxa de recompra, rentabilidade nem preferência do público local.
-- **A oportunidade não é simplesmente “criar um clube por assinatura”.** É construir uma marca curadora de experiências criativas acessíveis a iniciantes, com ótima execução presencial, calendário previsível e uma relação que convide a voltar. A assinatura deve ser testada somente depois de validar frequência, valor percebido e margem.
+- **A oportunidade não é simplesmente “criar um clube por assinatura”.** Já existe em Campinas um Clube de Cerâmica orientado à prática técnica de alunos experientes; o espaço a validar para o Artear é diferente: experiências sociais e temáticas acessíveis a iniciantes, com curadoria, calendário previsível e uma relação que convide a voltar. A assinatura deve ser testada somente depois de validar frequência, valor percebido e margem.
 
 ### Tese estratégica a validar
 
@@ -84,7 +84,7 @@ Avaliações públicas, agenda recorrente e repetição de eventos são sinais c
 | Ateliê de Porcelana e Oficinas Criativas Paula Pittia | Jardim Chapadão, Campinas | Porcelana, oficinas criativas e atividades para iniciantes, conforme perfil público | Direto / adjacente | Referência local relevante, mas com pouca informação pública comparável de preço e checkout |
 | ArtClay Ateliê | Campinas | Workshops e prática de cerâmica, modelagem manual, torno e pintura de alta temperatura | Adjacente | Benchmark de orientação, especialização e experiência de oficina; foco mais técnico |
 | Casa da Arte | Cambuí e outras unidades | Cursos regulares e workshops de pintura, aquarela, mosaico, crochê, tricô e artesanato | Adjacente | Concorrência por tempo e orçamento de lazer criativo; formato mais educacional |
-| Cerâmica Ninsei | Cambuí, Campinas | Escola/ateliê de cerâmica, aula experimental e prática continuada | Adjacente | Mostra jornada de entrada por aula experimental e possível continuidade |
+| Cerâmica Ninsei | Cambuí, Campinas | Escola/ateliê, aula experimental e Clube de Cerâmica com acesso a Open Studio | Adjacente / benchmark de clube | A aula experimental é uma porta de entrada; o clube atende alunos com prática prévia, não um público iniciante de lazer |
 | Ventre da Terra | Barão Geraldo, Campinas | Cursos, oficinas, intensivos, modelagem e torno | Adjacente | Concorrência por interesse em cerâmica e aprendizado, não necessariamente por evento social avulso |
 | Ateliê Linguagens do Barro | Campinas | Aulas e oficinas de cerâmica | Adjacente | Oferta de prática manual contínua; valores públicos limitados |
 | Finaterra Cerâmica | Campinas | Ateliê/escola de cerâmica | Adjacente | Alternativa de prática e comunidade; preços/formatos avulsos pouco claros nas fontes consultadas |
@@ -180,7 +180,9 @@ A Casa da Arte divulga cursos regulares e workshops em diferentes técnicas, inc
 
 #### Cerâmica Ninsei e Ventre da Terra — formação e continuidade
 
-A Cerâmica Ninsei comunica aula experimental e prática de cerâmica em Cambuí. A página consultada anteriormente anunciava aula experimental de aproximadamente 2h30 e valores próprios para a aula e queima opcional, que devem ser confirmados antes de qualquer comparação atual.
+A Cerâmica Ninsei comunica aula experimental presencial de 2h30, com modelagem manual ou torno, acompanhada por profissional. A página oficial consultada anuncia R$ 250 pela aula e R$ 60 adicionais pela queima opcional; se o participante ingressar no curso, o valor da aula experimental é abatido da primeira mensalidade.
+
+A Ninsei também tem um produto chamado Clube de Cerâmica: acesso ao ateliê de modelagem em horários de Open Studio, benefícios em esmaltes e queimas e uso das ferramentas. A página informa que a composição da mensalidade é apresentada como Clube de Cerâmica (R$ 390) + módulo de curso (R$ 230). Quem quer contratar somente o clube precisa ter pelo menos um ano de experiência; o acesso descrito ocorre em horários liberados, entre 9h e 16h, mediante consulta à unidade. É um benchmark importante de recorrência em Campinas, mas não é equivalente ao conceito de clube social do Artear: trata-se de estrutura para praticar cerâmica com autonomia e experiência prévia.
 
 A Ventre da Terra, em Barão Geraldo, divulga cursos e workshops de cerâmica, com foco em prática e formação. Ambas são referências adjacentes: podem capturar pessoas que desejam desenvolver habilidade e retornar com frequência.
 
@@ -302,10 +304,13 @@ Valores abaixo são exemplos publicados nas páginas consultadas, não recomenda
 | Casa Ghaia — OpenStudio com brunch | Campinas | R$ 68 | Cerca de 50 min | Peça, materiais e brunch incluídos | Experiência de entrada, sessão curta |
 | Casa Ghaia — pintura em terracota | Campinas | R$ 78 | Cerca de 1h30 | Peça e materiais de pintura, orientação; sem queima, item decorativo | Baixa complexidade / entrada |
 | Casa Ghaia — OpenStudio livre | Campinas | Reserva de R$ 28, abatida da peça | Janela de horário / pintura livre | Peças listadas entre R$ 28 e R$ 78; compra final varia conforme escolha | Modelo de entrada com preço variável |
+| Casa Ghaia — cerâmica fria | Campinas | R$ 108 | Cerca de 1h30 | Modelagem guiada, materiais e peça para levar; sem necessidade de experiência | Oficina curta de criação do zero |
 | Casa Ghaia — Paint & Sip | Campinas | R$ 188 | Cerca de 2h | Pintura de vela e bandeja, materiais, vinho e alimentos | Experiência social com consumo |
 | Quintal Vila Criativa — Hora de Pintar | Valinhos | R$ 60 pela mesa gastronômica + peça de R$ 99 a R$ 269 | 2h | Finger foods; bebidas à parte; peça escolhida no local, com queima e retirada posterior | Evento com preço dividido por componentes |
 | (entre) — pintura em taça de cristal | Campinas | R$ 260 + taxa | Cerca de 2h30 | Taça, materiais, orientação, vinho e instrução/etapa de acabamento | Experiência premium |
 | (entre) — modelagem em cerâmica + vinho | Campinas | R$ 350 + taxa | Cerca de 2h30 | Materiais, orientação, vinho e queima posterior; acabamento adicional pode ser separado | Premium com operação pós-evento |
+| Cerâmica Ninsei — aula experimental | Campinas | R$ 250 + R$ 60 de queima opcional | 2h30 | Modelagem manual ou torno com orientação; valor da aula é abatido da primeira mensalidade se seguir para o curso | Porta de entrada para formação |
+| Cerâmica Ninsei — Clube de Cerâmica | Campinas | Composição informada: R$ 390 de clube + R$ 230 de módulo de curso | Acesso ao Open Studio em horários liberados | Uso do ateliê e ferramentas, descontos em esmaltes/queimas; clube avulso exige ao menos 1 ano de experiência | Clube de prática técnica, não clube recreativo |
 | Laura Camargo — aula avulsa de cerâmica | Região Campinas/Valinhos/Vinhedo | R$ 185 | Aula semanal de cerca de 2h30 | Argila e queima biscoito incluídas segundo oferta consultada | Prática continuada, não evento social |
 | Laura Camargo — mensalidade | Região Campinas/Valinhos/Vinhedo | R$ 420/mês | Semanal | Aula recorrente; condições da oferta consultada | Curso/continuidade |
 | Pintando o 7 — experiência | São Paulo | R$ 120 | Sessão em ateliê | Peça para pintar e orientação; acabamento conforme modalidade | Benchmark de experiência avulsa |
@@ -663,11 +668,14 @@ A pesquisa **não comprova ainda** público prioritário, preço ideal, margem, 
 - Casa Ghaia — OpenStudio terracota: https://www.sympla.com.br/evento/openstudio-pintura-livre-em-pecas-de-ceramica-e-arte/3526116
 - Casa Ghaia — OpenStudio livre: https://www.sympla.com.br/evento/lgc/3536490
 - Casa Ghaia — OpenStudio com brunch: https://www.sympla.com.br/evento/openstudio-4-e-5-de-julho/3483400
+- Casa Ghaia — Cerâmica Fria 06/08: https://www.sympla.com.br/evento/aula-de-ceramica-fria-06-08/3526122
+- Casa Ghaia — Cerâmica Fria 09/07: https://www.sympla.com.br/evento/especial-de-feriado-ceramica-09-07/3495190
 - ArtClay: https://artclay.com.br/
 - ArtClay workshops: https://artclay.com.br/workshop/
 - Casa da Arte — cursos e workshops: https://casadaarte.com.br/cursos-e-workshops1/
 - Cerâmica Ninsei: https://www.ceramicaninsei.net/
 - Cerâmica Ninsei — aula experimental: https://www.ceramicaninsei.net/aula-experimental
+- Cerâmica Ninsei — Clube de Cerâmica: https://www.ceramicaninsei.net/clube-de-ceramica
 - Ventre da Terra: https://souceramica.com/atelie/ventre-da-terra-escola-de-ceramica/
 - Laura Camargo Cerâmica: https://www.lauracamargoceramica.com.br/
 - Quintal Vila Criativa — Hora de Pintar (18 dez. 2026): https://www.sympla.com.br/evento/hora-de-pintar-edicao-noturna/3664578
