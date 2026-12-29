@@ -267,3 +267,86 @@ Considerar uma necessidade pronta para especificação quando:
 - [Diretrizes Estratégicas](DIRETRIZES-ESTRATEGICAS-ARTEAR-CLUB.md): contexto do negócio, papéis e limites de responsabilidade.
 - [Escopo do Produto](ESCOPO-PRODUTO.md): requisitos funcionais e técnicos acordados.
 - [Pesquisa aprofundada de mercado](PESQUISA-PROFUNDADA-MERCADO-ARTEAR-CLUB.md): evidências secundárias e referências externas.
+
+
+## 13. Primeira descoberta operacional registrada
+
+**Origem:** relato compartilhado pelo fornecedor durante a descoberta inicial. Conteúdo sujeito à confirmação e ao detalhamento com as proprietárias.
+
+### 13.1 Processo atual informado
+
+O Artear utiliza Google Forms para receber inscrições. O processo apresenta estes pontos de atrito:
+
+| Etapa | Situação atual relatada | Problema observado |
+|---|---|---|
+| Encerramento de inscrições | É necessário desativar o formulário manualmente quando as vagas terminam | Esquecimento pode permitir novas inscrições além da capacidade |
+| Pagamento | O cliente envia comprovante manualmente | Exige recebimento e conferência manual |
+| Informações do evento | Endereço e orientações são enviados pelo WhatsApp manualmente | Repetição de tarefas e risco de atraso ou esquecimento |
+| Criação de evento | É criado um formulário diferente para cada evento | Retrabalho e falta de cadastro centralizado |
+| Experiência digital | O fluxo é percebido como pouco moderno, pouco cozy e pouco interativo | A jornada não expressa a identidade desejada para a marca |
+
+### 13.2 Problemas a validar e resultados desejados
+
+| Problema | Resultado desejado | Possível capacidade do software | Prioridade provisória |
+|---|---|---|---|
+| Inscrições além da capacidade | Encerramento confiável ao atingir o limite | Controle de vagas por sessão e bloqueio de novas reservas | Crítica |
+| Conferência manual de comprovantes | Pagamentos identificados e estado da reserva atualizado com segurança | Integração com meio/provedor de pagamento, após escolha e análise | Alta |
+| Envio manual de endereço e orientações | Cliente recebe as informações corretas no momento adequado | Mensagens transacionais automatizadas por canal escolhido | Alta |
+| Recriação de formulário para cada evento | Criar novos eventos sem repetir cadastro e configuração inteira | Cadastro reutilizável de experiências e sessões | Alta |
+| Jornada sem identidade visual própria | Experiência acolhedora, clara e memorável | Interface própria com direção visual cozy e interações úteis | Alta |
+
+As prioridades acima são uma hipótese inicial baseada na gravidade do problema relatado. Devem ser confirmadas com as proprietárias e confrontadas com frequência, impacto, custo e dependências.
+
+### 13.3 Regras e cenários que precisam ser esclarecidos
+
+**Capacidade e vagas**
+- O limite é sempre por evento/sessão?
+- Uma reserva pode incluir mais de um participante?
+- A vaga fica ocupada quando o cliente inicia a reserva, quando envia comprovante ou somente quando o pagamento é confirmado?
+- Existe prazo para pagamento? O que acontece quando vence?
+- Há lista de espera ou possibilidade de abrir vagas extras?
+- Como a equipe trata inscrições excepcionais ou cortesia?
+
+**Pagamento**
+- Qual meio é usado hoje (Pix, transferência, cartão ou combinação)?
+- O pagamento é feito para uma chave Pix, conta ou link?
+- Quem confere o comprovante e como identifica o valor e o pagador?
+- O pagamento confirma automaticamente a vaga ou depende de aprovação?
+- Como são tratados pagamentos duplicados, incompletos, incorretos ou feitos após o limite de vagas?
+- Há necessidade de reembolso e como ele é executado?
+
+**Comunicação**
+- Quais dados e orientações são enviados depois da inscrição?
+- Em qual momento o endereço é enviado?
+- O endereço pode mudar por evento?
+- São enviados lembretes antes da experiência?
+- O WhatsApp é o canal obrigatório ou o e-mail também deve ser utilizado?
+- Como o cliente autoriza e pode deixar de receber mensagens?
+
+**Cadastro de eventos**
+- Existem formatos de experiência que se repetem?
+- Quais campos são iguais entre eventos e quais mudam?
+- O mesmo tipo de experiência pode ter várias datas e locais?
+- Preço, capacidade, duração e materiais são configurados por experiência ou por sessão?
+
+**Experiência visual**
+- Quais elementos visuais e referências representam o cozy desejado?
+- O que precisa ser interativo na prática: descoberta, seleção de data, reserva, pagamento ou toda a jornada?
+- A experiência deve priorizar celular?
+- Há identidade visual, paleta, tipografia, fotografias e materiais de marca existentes?
+
+### 13.4 Hipóteses de solução a investigar
+
+1. Um catálogo único de experiências pode substituir a criação de formulários isolados.
+2. Cada experiência pode ter uma ou mais sessões, cada uma com data, local, preço, capacidade e disponibilidade próprios.
+3. O sistema pode bloquear novas reservas quando a capacidade for atingida, com proteção contra solicitações simultâneas.
+4. A integração com um provedor de pagamento pode eliminar a dependência de comprovantes enviados pelos clientes, desde que o modelo financeiro e as taxas sejam viáveis.
+5. Mensagens transacionais podem enviar confirmação, endereço e orientações automaticamente após os eventos corretos do fluxo.
+6. Uma identidade visual consistente pode tornar a jornada mais acolhedora e expressar a proposta do Artear.
+
+Estas hipóteses não autorizam a escolha antecipada de gateway, API de WhatsApp, arquitetura ou fornecedor externo.
+
+### 13.5 Risco prioritário
+
+O risco operacional mais crítico identificado até agora é a venda/inscrição acima da capacidade. A solução deverá tratar a disponibilidade como uma regra de negócio central, protegida no servidor e no banco de dados. Não basta ocultar um botão ou desativar visualmente uma página: o sistema precisa impedir que duas solicitações concorrentes ocupem a última vaga.
+
