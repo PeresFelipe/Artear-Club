@@ -407,3 +407,72 @@ Antes de especificar gateway ou automatização, descobrir:
 - o que acontece quando o comprovante é inválido, incompleto ou não corresponde ao valor;
 - como é resolvida uma inscrição paga quando as vagas acabam durante o processo.
 
+
+
+## 15. Pós-pagamento, confirmação e preparação para o evento
+
+**Origem:** relato do fornecedor durante a descoberta inicial. A rotina deve ser confirmada com as proprietárias.
+
+### 15.1 Processo atual informado
+
+1. O cliente paga via Pix e anexa o comprovante ao Google Forms.
+2. As proprietárias conferem manualmente o pagamento.
+3. As informações complementares e o convite com o local/endereço são enviados pelo WhatsApp apenas perto da data do evento.
+4. Até receber essa comunicação, o cliente pode permanecer sem clareza sobre a confirmação e os próximos passos.
+
+### 15.2 Necessidade percebida
+
+Foi sugerido que, após a confirmação do pagamento, o participante receba imediatamente uma comunicação clara contendo:
+- confirmação de que o pagamento foi reconhecido;
+- confirmação de que a reserva/vaga está garantida;
+- identificação da experiência e da sessão;
+- data, horário e duração, conforme cadastrados;
+- valor pago e dados de referência, quando disponíveis;
+- um comprovante ou recibo digital apropriado;
+- uma opção de adicionar a experiência à agenda pessoal;
+- indicação de quando e por qual canal receberá as orientações restantes.
+
+A confirmação transacional e o comprovante de pagamento são conceitos próximos, mas não necessariamente o mesmo documento. Precisamos confirmar se a necessidade é um comprovante de reserva/pagamento gerado pelo sistema, um recibo comercial emitido pelo Artear ou um documento fiscal. Não presumir emissão de nota fiscal pela plataforma.
+
+### 15.3 Possíveis capacidades do software
+
+| Necessidade | Capacidade a avaliar | Observação |
+|---|---|---|
+| Saber que a inscrição foi aceita | Página/área da reserva com status claro | Exibir somente como confirmada após a regra de validação aprovada |
+| Comprovar a reserva e o pagamento | Confirmação digital ou recibo com identificador da reserva | Definir conteúdo, emissor e natureza do documento |
+| Lembrar o compromisso | Ação “Adicionar à agenda” | Pode ser arquivo de calendário (.ics) e/ou integração com serviços de agenda; avaliar fusos, atualizações e cancelamentos |
+| Reduzir ansiedade e dúvidas | Comunicação imediata de confirmação e próximos passos | Enviar pelo canal escolhido e autorizado |
+| Orientar o participante | Mensagens posteriores programadas | Endereço completo e demais instruções dependem da política definida pelas proprietárias |
+
+### 15.4 Política de informações do evento
+
+Hoje, local/endereço e convite são enviados perto do evento. Precisamos esclarecer:
+- O endereço completo é mantido reservado por segurança ou apenas por processo manual?
+- Antes da compra, o cliente recebe pelo menos bairro/região ou referência de localização?
+- Após pagar, quais informações devem estar disponíveis imediatamente?
+- Existe um prazo padrão para receber endereço e orientações finais?
+- O endereço pode mudar? Como o participante seria avisado?
+- Quais instruções são essenciais para planejar a participação (estacionamento, transporte, acessibilidade, roupa, materiais, alimentação, acompanhante)?
+- Existe canal para tirar dúvidas antes do evento?
+
+### 15.5 Agenda e alterações
+
+A opção de adicionar à agenda deve contemplar:
+- título da experiência;
+- data e horários corretos;
+- fuso horário;
+- local ou informação provisória de local, se o endereço completo ainda não for divulgado;
+- descrição com orientações iniciais e link de referência, se houver;
+- atualização/cancelamento quando o evento mudar, conforme as capacidades do serviço de agenda utilizado.
+
+É preciso deixar claro que adicionar à agenda não substitui a confirmação da reserva. A reserva é confirmada pelo status do sistema; a agenda é uma conveniência para o participante.
+
+### 15.6 Critérios iniciais de aceite a validar
+
+- Após a aprovação do pagamento, o cliente recebe uma confirmação identificável da reserva.
+- A confirmação informa claramente o estado do pagamento e da vaga, sem declarar sucesso antes da conferência ou confirmação pelo meio de pagamento.
+- O participante consegue adicionar o compromisso ao calendário com data e horário corretos.
+- A comunicação informa quando as orientações complementares serão enviadas.
+- Alterações relevantes de data, horário ou local geram comunicação aos participantes afetados.
+- O tipo de comprovante emitido é definido pelas proprietárias e não é apresentado como documento fiscal sem que isso seja verdadeiro.
+
