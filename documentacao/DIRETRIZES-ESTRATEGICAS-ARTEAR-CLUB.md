@@ -399,3 +399,29 @@ Foi confirmado que o portfólio deve contemplar **fotografias e vídeos** das ex
 
 As proprietárias devem conseguir selecionar e publicar ambos os formatos sem intervenção técnica. A solução deverá considerar carregamento otimizado, miniaturas/pré-visualização e boa experiência em dispositivos móveis. A estratégia de armazenamento e hospedagem de vídeos ainda será definida considerando custos, desempenho e facilidade de gestão.
 
+
+
+## 19. Uma vaga por participante e proteção contra reservas abusivas
+
+**Origem:** orientação do fornecedor durante a descoberta.
+
+A experiência é destinada a uma pessoa por ingresso/vaga. Quando uma pessoa comprar para terceiros, será necessário informar os dados obrigatórios de cada participante, e não apenas a quantidade de ingressos. Os campos obrigatórios ainda precisam ser definidos com as proprietárias conforme a operação e a necessidade real de cada evento.
+
+A solução deve associar cada vaga a um participante identificado e manter separado quem realizou a compra/pagamento de quem efetivamente participará, quando forem pessoas diferentes.
+
+Também foi levantada uma preocupação com pessoas mal-intencionadas que possam criar pedidos falsos para ocupar ou bloquear vagas/agenda sem intenção real de concluir a compra.
+
+### 19.1 Diretrizes de proteção
+
+A solução deverá investigar mecanismos proporcionais para reduzir reservas falsas e abuso, sem criar atrito excessivo para clientes legítimos. Entre as medidas a avaliar estão:
+- validação de dados obrigatórios e consistência básica dos campos;
+- confirmação de e-mail ou telefone, conforme canal escolhido;
+- limitação de tentativas e de reservas pendentes por contato/sessão em períodos definidos;
+- proteção automatizada contra tráfego abusivo e envios repetitivos;
+- retenção temporária de vaga somente durante uma etapa de pagamento controlada e com prazo de expiração;
+- liberação automática de vagas quando o prazo expirar ou a tentativa for cancelada;
+- prevenção de reservas duplicadas e idempotência das operações;
+- monitoramento de padrões anormais e ferramentas administrativas para revisar ocorrências.
+
+Não estão definidos os limites, tempos de retenção, ferramentas anti-bot ou critérios para bloqueio. Essas medidas precisam equilibrar prevenção de abuso, acessibilidade, privacidade e conversão.
+
