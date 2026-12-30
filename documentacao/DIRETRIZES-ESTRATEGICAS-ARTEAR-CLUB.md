@@ -506,15 +506,15 @@ Menores de 18 anos poderão participar das experiências, mas **não poderão co
 - A data de nascimento obrigatória permite identificar se o participante é menor de 18 anos na data do evento.
 - A inscrição de menor deve sinalizar claramente a exigência de acompanhamento dos pais antes da finalização.
 - O fluxo deve identificar o adulto que acompanhará o menor e registrar os dados necessários para contato e conferência operacional.
-- Se o responsável também for participante da atividade, deverá ter sua própria vaga e cadastro de participante.
-- Se o adulto apenas acompanhar e não participar, a regra de acesso, capacidade do espaço e necessidade (ou não) de ingresso ainda precisa ser definida com as proprietárias.
+- Se o pai ou a mãe também participar da atividade, deverá comprar seu próprio ingresso, ter cadastro individual e ocupar uma vaga de participante. A quantidade de materiais é planejada conforme o número de participantes inscritos.
+- Se o adulto apenas acompanhar e não participar, a regra de acesso, permanência no local e eventual necessidade de ingresso ainda precisa ser definida com as proprietárias.
 - O sistema não deve permitir concluir uma inscrição de menor sem que o procedimento de acompanhamento exigido esteja atendido.
 
 ### 21.2 Pontos operacionais e de proteção a definir
 
 - Se basta a presença de um dos pais ou se há situações específicas que exigem ambos.
 - Se será aceito responsável legal diferente dos pais e como comprovar essa condição.
-- Se o adulto acompanhante precisa comprar ingresso quando não participar da oficina.
+- Se o adulto acompanhante que não participar da oficina poderá permanecer no local e se haverá alguma condição de acesso ou cobrança.
 - Como registrar a relação entre menor e acompanhante e quais dados mínimos do adulto serão coletados.
 - Como a equipe verificará a presença do acompanhante no dia do evento.
 - Se haverá idade mínima específica para algumas atividades, definida individualmente no cadastro do evento.
@@ -522,3 +522,10 @@ Menores de 18 anos poderão participar das experiências, mas **não poderão co
 
 A exigência geral de acompanhamento pelos pais está definida; os detalhes de cadastro, ingresso, verificação e eventuais exceções permanecem pendentes de decisão das proprietárias.
 
+
+
+### 21.3 Regra definida para acompanhante participante
+
+Quando o pai ou a mãe decidir participar da atividade junto com o menor, deverá comprar um ingresso próprio e ser registrado como participante independente. Essa vaga entra na capacidade do evento e na quantidade de materiais que as organizadoras precisam preparar, pois os materiais são dimensionados pelo número de pessoas que efetivamente farão a atividade.
+
+Acompanhamento sem participação continua sendo um caso operacional distinto e ainda precisa de regra específica.
