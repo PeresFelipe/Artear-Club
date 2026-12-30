@@ -329,7 +329,7 @@ A possibilidade de exibir o logotipo de parceiros deve ser contemplada no levant
 
 As parcerias descritas até aqui têm o seguinte formato:
 - o parceiro cede ou disponibiliza o espaço para a realização da experiência;
-- a compra do ingresso pode incluir um valor de consumação no estabelecimento, com exemplos mencionados de R$ 10 ou R$ 20;
+- em algumas parcerias, o participante recebe um crédito de consumação no estabelecimento durante o evento, fornecido pelo próprio parceiro; exemplos mencionados: R$ 10 ou R$ 20;
 - o parceiro recebe visibilidade da marca no site do Artear;
 - não há, até o momento, indicação de que o parceiro precise cadastrar eventos, gerenciar inscrições, conferir pagamentos ou acessar o painel administrativo.
 
@@ -353,17 +353,12 @@ A vitrine pode incluir, conforme decisão de marca:
 
 A presença e a ordem dos parceiros na vitrine devem ser administráveis pelas proprietárias. É necessário validar com elas quais parceiros podem aparecer publicamente e quais elementos de marca têm autorização de uso.
 
-### 17.3 Benefício de consumação
+### 17.3 Benefício opcional de consumação
 
-A consumação de R$ 10 ou R$ 20 foi citada como parte da oferta associada ao ingresso, mas ainda não se sabe:
-- se o valor é crédito pré-pago, cortesia, desconto ou benefício concedido pelo estabelecimento;
-- quem arca financeiramente com esse valor;
-- se é individual por ingresso/participante;
-- se pode ser usado parcialmente ou precisa ser consumido integralmente;
-- quais produtos ou itens são elegíveis;
-- se tem validade ou restrição de horário;
-- como o estabelecimento identifica e valida o direito do participante;
-- como é conciliado o valor utilizado com o parceiro.
+O benefício de consumação não faz parte de todas as parcerias. Quando estiver previsto em uma parceria específica, o participante recebe um crédito para consumir no estabelecimento parceiro no momento do evento. Esse crédito é fornecido pelo próprio parceiro.
 
-Essas regras devem ser definidas comercialmente antes de implementar qualquer mecanismo digital de resgate.
+A função do site é comunicar a existência do bônus na página do evento, com o valor e a descrição informados pelas proprietárias. Por exemplo: “Este evento inclui R$ 20 de crédito para consumação no parceiro”.
 
+Não é necessário que a plataforma administre o crédito, emita voucher/cupom, gere QR Code, registre resgates ou faça conciliação do consumo. A concessão e a entrega do benefício acontecem diretamente pelo parceiro no evento.
+
+O cadastro do evento deve permitir marcar o bônus como opcional, informar o valor quando aplicável e apresentar as condições comunicadas pelo Artear. O texto deve deixar claro que o benefício é oferecido pelo parceiro e somente existe nos eventos em que estiver anunciado.
