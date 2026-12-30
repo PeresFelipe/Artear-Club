@@ -764,3 +764,22 @@ Fotos ou vídeos com participantes identificáveis só devem ser publicados quan
 - Conteúdos sem autorização adequada não devem ser publicados.
 - Páginas individuais de eventos podem ser compartilhadas diretamente nas redes sociais.
 
+
+
+### 21.5 Formatos de mídia confirmados
+
+Foi confirmado que a galeria deve contemplar **fotos e vídeos**, não apenas fotografias. O portfólio deve permitir demonstrar visualmente tanto os ambientes e momentos das experiências quanto as atividades e resultados produzidos.
+
+A solução deve investigar:
+- upload/seleção de fotos e vídeos pelo painel administrativo;
+- imagem de capa ou miniatura para cada vídeo;
+- pré-visualização antes da publicação;
+- ordenação e destaque de mídias;
+- compressão, formatos e limites de tamanho;
+- hospedagem de vídeo própria ou serviço externo, conforme custo e desempenho;
+- reprodução responsiva, com carregamento sob demanda e sem prejudicar a página;
+- texto alternativo e legendas quando aplicável;
+- autorização de uso de imagem para participantes identificáveis.
+
+A escolha técnica de armazenamento e reprodução não está fechada. Não se deve assumir que todos os vídeos serão armazenados diretamente no servidor da aplicação.
+
