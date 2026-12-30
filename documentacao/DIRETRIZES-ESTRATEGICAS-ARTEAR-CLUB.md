@@ -657,3 +657,37 @@ Alterações futuras na configuração do evento devem gerar uma nova versão pa
 
 A política de versionamento e proteção de compras é uma recomendação de produto e arquitetura. Os limites de edição e os procedimentos de exceção deverão ser aprovados pelas proprietárias.
 
+## 28. Check-in, saída antecipada e atendimento ao participante
+
+**Status:** diretriz operacional proposta pelo fornecedor da solução a partir da decisão discutida; aprovação das proprietárias e revisão jurídica ainda necessárias.
+
+### 28.1 Regra operacional proposta
+
+Depois que o check-in for registrado, a plataforma desabilitará o **cancelamento automático pelo cliente**. A reserva continuará exibindo um canal direto, claro e fácil para o participante solicitar atendimento/cancelamento ou conversar com as responsáveis. A solicitação será encaminhada às proprietárias para análise e resposta.
+
+A plataforma não fará estorno nem reembolso proporcional automaticamente apenas porque o participante saiu antes do encerramento. Também não cobrará separadamente os materiais previstos no preço da experiência.
+
+### 28.2 Materiais e preço
+
+O preço da experiência será tratado como pacote único, incluindo a participação e os materiais descritos na oferta. A preparação, separação ou disponibilização dos materiais será controlada internamente pelas organizadoras. Não haverá cobrança extra de material ao participante que sair antes do fim, nem cálculo automático de devolução de uma parcela identificada como “material”.
+
+O custo já incorrido com materiais ajuda a explicar a composição operacional do preço, mas não elimina, por si só, direitos legais nem resolve reclamações sobre serviço não prestado conforme a oferta.
+
+### 28.3 Limite do registro de check-in
+
+Na primeira versão, registrar somente:
+- participante/ingresso associado;
+- data e hora do check-in;
+- pessoa responsável pelo registro.
+
+Não criar registro de saída, cronômetro de permanência ou declaração automática de participação integral. O check-in comprova a chegada registrada, não a permanência até o fim.
+
+### 28.4 Limite jurídico e canal de atendimento
+
+A desativação diz respeito ao cancelamento automático/self-service após o check-in. Ela não deve ser redigida como renúncia do consumidor a direitos legais, nem justificar rejeição automática de qualquer solicitação.
+
+O CDC, art. 49, prevê direito de arrependimento em determinadas contratações fora do estabelecimento comercial. O Decreto nº 13.108/2026, arts. 1º e 16, disciplina a venda eletrônica de ingressos para eventos e exige canal específico, claro e de fácil acesso para o exercício desse direito, vedando procedimentos que dificultem ou retardem o cancelamento. A caracterização das experiências do Artear como eventos/ingressos abrangidos pelo Decreto e o desenho do canal após check-in precisam de validação jurídica antes da publicação.
+
+Referências:
+- [Código de Defesa do Consumidor — art. 49](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm).
+- [Decreto nº 13.108/2026 — arts. 1º e 16](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
