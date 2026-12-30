@@ -851,7 +851,6 @@ A equipe deve conseguir visualizar por que uma vaga está indisponível e quando
 ### 22.6 Decisões pendentes com as proprietárias
 
 - Quais dados são obrigatórios para cada participante?
-- Como será operacionalizada a presença dos pais/responsável junto ao menor, inclusive acesso, ingresso, verificação e autorizações?
 - O comprador pode alterar participantes depois da compra? Até quando?
 - É permitido transferir uma vaga para outra pessoa?
 - Qual tempo máximo uma reserva pode permanecer pendente sem pagamento?
@@ -872,7 +871,7 @@ A equipe deve conseguir visualizar por que uma vaga está indisponível e quando
 |---|---|---|
 | Nome completo | Sim | Exigido para cada participante |
 | CPF | Sim | Finalidade definida: dificultar inscrições falsas; validar dígitos e avaliar conferência cadastral externa |
-| Data de nascimento | Sim | Obrigatória para consulta conjunta CPF + nascimento |
+| Data de nascimento | Sim | Obrigatória para consulta conjunta CPF + nascimento e para validar idade mínima de 18 anos na data da experiência |
 | Telefone | Sim | Exigido para cada participante |
 | E-mail | Não | Opcional; não bloquear a compra se estiver vazio |
 
@@ -887,13 +886,13 @@ Não incluir como obrigatórios para todos os eventos:
 - informações médicas ou de saúde;
 - contato de emergência.
 
-**Exceção já decidida:** data de nascimento é obrigatória para todos os participantes, pois será utilizada junto ao CPF na validação cadastral destinada a reduzir inscrições falsas.
+**Exceção já decidida:** data de nascimento é obrigatória para todos os participantes, pois será utilizada junto ao CPF na validação cadastral destinada a reduzir inscrições falsas e para verificar a idade mínima de 18 anos na data da experiência.
 
-Campos adicionais devem ser configuráveis por evento apenas quando a atividade, faixa etária, segurança ou operação realmente exigirem. Informações de saúde são dados pessoais sensíveis e não devem ser coletadas por conveniência.
+Campos adicionais devem ser configuráveis por evento apenas quando a atividade, segurança ou operação realmente exigirem. Informações de saúde são dados pessoais sensíveis e não devem ser coletadas por conveniência.
 
 ### 23.3 Validação cadastral conjunta de CPF e data de nascimento
 
-A finalidade do CPF foi definida pelo fornecedor: **dificultar inscrições falsas**. A data de nascimento também passa a ser obrigatória para todos os participantes, pois será utilizada junto ao CPF na validação cadastral.
+A finalidade do CPF foi definida pelo fornecedor: **dificultar inscrições falsas**. A data de nascimento também passa a ser obrigatória para todos os participantes, pois será utilizada junto ao CPF na validação cadastral e para verificar a idade mínima de 18 anos na data da experiência.
 
 A opção técnica prioritária a avaliar é a API Consulta CPF v3 do Serpro:
 - recebe CPF e data de nascimento (formato DDMMAAAA);
@@ -944,69 +943,27 @@ O fornecedor deverá tratar os dados sob instruções documentadas das propriet�
 2. Qual situação cadastral será aceita para inscrição e qual exigirá revisão?
 3. Qual será o procedimento quando a API estiver indisponível?
 4. O telefone obrigatório deve ser o telefone individual de cada participante ou pode ser o contato do comprador/responsável para participantes adicionais?
-5. Como será operacionalizada a presença dos pais/responsável junto ao menor, inclusive acesso, ingresso, verificação e autorizações?
-6. Em quais eventos seria necessário coletar informações adicionais de segurança, alimentação ou acessibilidade?
-7. Qual canal deve receber confirmações quando o participante não informar e-mail?
+5. Em quais situações será necessário coletar informações adicionais de segurança, alimentação ou acessibilidade?
+6. Qual canal deve receber confirmações quando o participante não informar e-mail?
 
 
 
-## 24. Regra para participação de menores de idade
+## 24. Restrição de idade — participação exclusiva para maiores de 18 anos
 
-**Origem:** decisão informada pelo fornecedor durante a descoberta.
+**Origem:** orientação da proprietária transmitida pelo fornecedor durante a descoberta.
 
-Foi decidido que menores de 18 anos podem participar das experiências, mas **devem estar acompanhados pelos pais durante a experiência**. Não será permitida participação desacompanhada.
+As experiências do Artear Club são destinadas exclusivamente a pessoas com **18 anos ou mais**. Não será permitida inscrição, participação ou permanência de pessoas menores de 18 anos, inclusive como acompanhantes. A presença de pais ou responsáveis não constitui exceção.
 
 ### 24.1 Comportamento esperado do sistema
 
-- Utilizar a data de nascimento obrigatória para identificar a idade do participante na data do evento.
-- Quando o participante for menor de 18 anos, exibir a exigência de acompanhamento pelos pais antes da conclusão da inscrição.
-- Solicitar a identificação do adulto acompanhante e os dados mínimos necessários para contato e conferência.
-- Registrar o vínculo entre o menor e o adulto acompanhante.
-- Não concluir a inscrição do menor enquanto o procedimento de acompanhamento não estiver preenchido.
-- Se o pai/mãe também participar da atividade, exigir ingresso próprio, cadastro individual e uma vaga separada. Essa pessoa entra na contagem de participantes e de materiais necessários.
-- Se apenas acompanhar, o pai/mãe poderá permanecer gratuitamente no estabelecimento e deverá acompanhar o menor durante toda a experiência. Não ocupa vaga de participante nem consome materiais, mas deve respeitar o limite físico de ocupação e as regras de segurança do local.
+- Utilizar a data de nascimento obrigatória para validar que cada participante tenha 18 anos ou mais na data da experiência.
+- Aplicar a validação individualmente a cada vaga, inclusive quando o comprador inscrever terceiros.
+- Impedir a conclusão da inscrição de qualquer pessoa que ainda não tenha 18 anos na data do evento.
+- Exibir a restrição de idade na página pública e antes da finalização da compra.
+- Não criar cadastro de pais/responsáveis, autorização parental, vínculo de acompanhamento, ingresso de acompanhante ou exceção para menores.
 
-### 24.2 Pontos que continuam em aberto
+A data de nascimento permanece obrigatória por ser necessária à validação cadastral conjunta com o CPF e à aplicação da idade mínima de 18 anos.
 
-1. Basta um dos pais ou devem estar presentes ambos?
-2. Será aceito responsável legal diferente dos pais? Como a condição será confirmada?
-3. Será exigida a presença de um dos pais ou de ambos, conforme a atividade e a política definida pelas proprietárias?
-4. Quais dados do pai/mãe ou responsável serão necessários?
-5. A presença do adulto será confirmada no check-in?
-6. As proprietárias pretendem definir idade mínima adicional para determinadas experiências?
-7. Como registrar autorizações e ciência das regras para a participação de menores e o tratamento de seus dados?
-
-A regra de não permitir menor desacompanhado está definida. Os itens acima são decisões operacionais pendentes e não devem ser presumidos pelo desenvolvimento.
-
-
-
-### 24.3 Regra definida para pai/mãe que também participa
-
-Quando o pai ou a mãe participar da experiência junto com o menor, deverá comprar um ingresso próprio e preencher seu próprio cadastro. Será uma vaga adicional, considerada no limite de capacidade e na previsão de materiais do evento.
-
-A justificativa operacional é que os materiais são comprados e preparados conforme a quantidade de pessoas que efetivamente participam da atividade. Portanto, o adulto não pode participar da oficina utilizando apenas a condição de acompanhante do menor.
-
-O pai ou a mãe que apenas acompanhar, sem fazer a atividade, poderá permanecer gratuitamente no estabelecimento durante toda a experiência e deverá acompanhar o menor. Não ocupará vaga de participante nem será contado na quantidade de materiais, mas deverá ser considerado nas regras de lotação física e segurança do local.
-
-
-### 24.4 Regra definida para pai/mãe que apenas acompanha
-
-O pai ou a mãe que não participar da atividade poderá permanecer no estabelecimento para acompanhar o menor e deverá ficar com ele durante toda a experiência.
-
-Esse adulto:
-- não precisa comprar ingresso de participante;
-- não ocupa vaga destinada à atividade;
-- não entra no cálculo de materiais da oficina;
-- deve ser identificado no cadastro do menor e considerado na ocupação física do espaço, conforme o limite e as regras do estabelecimento parceiro.
-
-Está definido que não haverá taxa de permanência para o pai ou a mãe que apenas acompanhar o menor, sem participar da atividade.
-
-
-### 24.5 Permanência gratuita do pai/mãe acompanhante
-
-O pai ou a mãe que apenas acompanhar o menor, sem participar da atividade, poderá permanecer no estabelecimento durante toda a experiência, sem cobrança de taxa de permanência. Deverá permanecer junto ao menor.
-
-Esse adulto não compra ingresso de participante, não ocupa uma vaga destinada à oficina e não entra no cálculo de materiais. Ainda assim, sua presença deve ser considerada no controle da lotação física do espaço e nas regras de segurança do estabelecimento.
 
 
 ## 25. Política de troca de participante
@@ -1028,7 +985,6 @@ A troca de participante será ilimitada e gratuita na versão inicial, desde que
 3. Reexecutar a validação de CPF + data de nascimento do substituto, conforme serviço de validação disponível.
 4. Manter o ingresso, o evento, a data, o horário e o valor original; a troca não altera o comprador/pagador.
 5. Não permitir duplicidade de participante no mesmo evento, salvo exceção administrativa justificada.
-6. Aplicar ao substituto as regras de menor de idade: acompanhamento por pai/mãe; se o pai/mãe participar da atividade, precisa de ingresso próprio.
 7. Exigir ação do comprador autenticado ou de administradora com permissão, com verificação de segurança adequada.
 8. Registrar histórico da alteração: quem solicitou, quando, ingresso afetado e resultado. Restringir acesso aos dados pessoais e evitar manter cópias desnecessárias do CPF anterior.
 9. Enviar nova confirmação com os dados atualizados e informar que a confirmação anterior foi substituída.
@@ -1068,7 +1024,7 @@ Alterações de evento/data, cancelamento e reembolso devem ter regras separadas
 - O cliente consegue realizar trocas ilimitadas enquanto a janela estiver aberta.
 - A troca é bloqueada após o limite configurado.
 - O novo participante passa por todos os campos e validações obrigatórias.
-- As regras de menor de idade são aplicadas ao substituto.
+- A regra de idade mínima de 18 anos é aplicada novamente ao participante substituto.
 - A vaga e o pagamento original permanecem associados ao ingresso.
 - A contagem operacional e os dados necessários ao preparo de materiais são atualizados.
 - O comprador recebe confirmação atualizada.
