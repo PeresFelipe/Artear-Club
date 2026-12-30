@@ -321,3 +321,49 @@ A expressão “total controle” representa autonomia para administrar conteúd
 
 A possibilidade de exibir o logotipo de parceiros deve ser contemplada no levantamento. A presença da marca de um parceiro em um evento não significa, por si só, que ele será organizador, vendedor, administrador ou terá acesso ao sistema. Esses papéis ainda precisam ser esclarecidos.
 
+
+
+## 17. Parcerias de espaço, benefício de consumação e visibilidade
+
+**Origem:** esclarecimento do fornecedor durante a descoberta.
+
+As parcerias descritas até aqui têm o seguinte formato:
+- o parceiro cede ou disponibiliza o espaço para a realização da experiência;
+- a compra do ingresso pode incluir um valor de consumação no estabelecimento, com exemplos mencionados de R$ 10 ou R$ 20;
+- o parceiro recebe visibilidade da marca no site do Artear;
+- não há, até o momento, indicação de que o parceiro precise cadastrar eventos, gerenciar inscrições, conferir pagamentos ou acessar o painel administrativo.
+
+### 17.1 Papel do parceiro
+
+O entendimento provisório é de parceiro anfitrião/estabelecimento beneficiado pela divulgação e pela movimentação gerada pelo evento, não de organizador ou vendedor dentro da plataforma.
+
+A exibição de marca deve ser tratada como relacionamento institucional/comercial. Ela não concede, por si só, permissões administrativas nem transfere ao parceiro a gestão dos participantes.
+
+### 17.2 Vitrine de parceiros
+
+Investigar uma área pública no site para apresentar os parceiros do Artear, além da identificação contextual do parceiro na página de cada evento.
+
+A vitrine pode incluir, conforme decisão de marca:
+- logotipo;
+- nome e breve apresentação;
+- tipo de parceria ou contribuição;
+- link para site ou redes sociais;
+- eventos ou experiências realizados no espaço;
+- imagens do local, quando autorizadas.
+
+A presença e a ordem dos parceiros na vitrine devem ser administráveis pelas proprietárias. É necessário validar com elas quais parceiros podem aparecer publicamente e quais elementos de marca têm autorização de uso.
+
+### 17.3 Benefício de consumação
+
+A consumação de R$ 10 ou R$ 20 foi citada como parte da oferta associada ao ingresso, mas ainda não se sabe:
+- se o valor é crédito pré-pago, cortesia, desconto ou benefício concedido pelo estabelecimento;
+- quem arca financeiramente com esse valor;
+- se é individual por ingresso/participante;
+- se pode ser usado parcialmente ou precisa ser consumido integralmente;
+- quais produtos ou itens são elegíveis;
+- se tem validade ou restrição de horário;
+- como o estabelecimento identifica e valida o direito do participante;
+- como é conciliado o valor utilizado com o parceiro.
+
+Essas regras devem ser definidas comercialmente antes de implementar qualquer mecanismo digital de resgate.
+
