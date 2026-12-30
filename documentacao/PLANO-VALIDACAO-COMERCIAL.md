@@ -1109,7 +1109,7 @@ Essa regra se aplica ao cancelamento iniciado pelo Artear Club. A desistência i
 
 ### 26.2 Modelo de crédito
 
-Como atualmente é realizado um evento por vez, pode não existir outra experiência publicada no momento do cancelamento. O crédito escolhido pelo cliente deverá, portanto, permanecer vinculado ao seu cadastro até que possa ser utilizado, sem exigir a escolha imediata de uma nova experiência.
+Como atualmente é realizado um evento por vez, pode não existir outra experiência publicada no momento do cancelamento. O crédito escolhido pelo cliente deverá, portanto, permanecer vinculado ao seu cadastro até que possa ser utilizado, sem exigir a escolha imediata de uma nova experiência. **O crédito não terá prazo de validade e não expirará automaticamente pela passagem do tempo; ficará disponível até ser utilizado.**
 
 O crédito precisa ser um registro financeiro rastreável, associado à compra e ao cancelamento de origem, com titular, valor, saldo e histórico. Não deverá ser apenas uma anotação administrativa ou um cupom sem rastreabilidade.
 
@@ -1128,7 +1128,6 @@ O sistema deverá impedir que uma mesma compra gere simultaneamente reembolso e 
 
 ### 26.4 Questões ainda pendentes
 
-- Qual será o prazo de validade do crédito, considerando que não há calendário contínuo de eventos?
 - Será possível utilizar parte do saldo e preservar o restante?
 - Poderá combinar créditos de diferentes compras?
 - O crédito será transferível?
