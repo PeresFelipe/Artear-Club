@@ -1058,7 +1058,7 @@ A troca de participante não muda:
 - o valor já pago;
 - a condição comercial ou o benefício associado ao ingresso.
 
-Alterações de evento/data, cancelamento, reembolso ou crédito devem ter regras separadas.
+Alterações de evento/data, cancelamento e reembolso devem ter regras separadas.
 
 ### 25.7 Critérios de aceite a validar
 
@@ -1148,7 +1148,7 @@ Não se recomenda tornar o evento totalmente imutável depois de criado. As prop
 
 ### 27.3 Versionamento por compra
 
-No momento da compra, guardar uma versão identificável das condições essenciais apresentadas ao cliente: preço, data, horário, local, regras de troca, cancelamento, reembolso e crédito. Edições posteriores criam uma nova versão para as próximas compras e não sobrescrevem a versão associada aos pedidos já realizados.
+No momento da compra, guardar uma versão identificável das condições essenciais apresentadas ao cliente: preço, data, horário, local, regras de troca, cancelamento e reembolso. Edições posteriores criam uma nova versão para as próximas compras e não sobrescrevem a versão associada aos pedidos já realizados.
 
 ### 27.4 Controles administrativos
 
