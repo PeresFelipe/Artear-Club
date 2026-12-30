@@ -948,3 +948,33 @@ O fornecedor deverá tratar os dados sob instruções documentadas das propriet�
 6. Em quais eventos seria necessário coletar informações adicionais de segurança, alimentação ou acessibilidade?
 7. Qual canal deve receber confirmações quando o participante não informar e-mail?
 
+
+
+## 24. Regra para participação de menores de idade
+
+**Origem:** decisão informada pelo fornecedor durante a descoberta.
+
+Foi decidido que menores de 18 anos podem participar das experiências, mas **devem estar acompanhados pelos pais durante a experiência**. Não será permitida participação desacompanhada.
+
+### 24.1 Comportamento esperado do sistema
+
+- Utilizar a data de nascimento obrigatória para identificar a idade do participante na data do evento.
+- Quando o participante for menor de 18 anos, exibir a exigência de acompanhamento pelos pais antes da conclusão da inscrição.
+- Solicitar a identificação do adulto acompanhante e os dados mínimos necessários para contato e conferência.
+- Registrar o vínculo entre o menor e o adulto acompanhante.
+- Não concluir a inscrição do menor enquanto o procedimento de acompanhamento não estiver preenchido.
+- Se o pai/mãe também participar da atividade, exigir cadastro próprio e uma vaga para essa pessoa.
+- Se apenas acompanhar, aplicar a política de acesso e capacidade definida pelas proprietárias; não presumir que esse acompanhante ocupa uma vaga de participante nem que a entrada é gratuita.
+
+### 24.2 Pontos que continuam em aberto
+
+1. Basta um dos pais ou devem estar presentes ambos?
+2. Será aceito responsável legal diferente dos pais? Como a condição será confirmada?
+3. O acompanhante que não fizer a atividade precisa comprar ingresso ou terá acesso sem ocupar vaga?
+4. Quais dados do pai/mãe ou responsável serão necessários?
+5. A presença do adulto será confirmada no check-in?
+6. As proprietárias pretendem definir idade mínima adicional para determinadas experiências?
+7. Como registrar autorizações e ciência das regras para a participação de menores e o tratamento de seus dados?
+
+A regra de não permitir menor desacompanhado está definida. Os itens acima são decisões operacionais pendentes e não devem ser presumidos pelo desenvolvimento.
+
