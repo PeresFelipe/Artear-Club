@@ -1007,3 +1007,62 @@ Está definido que não haverá taxa de permanência para o pai ou a mãe que ap
 O pai ou a mãe que apenas acompanhar o menor, sem participar da atividade, poderá permanecer no estabelecimento durante toda a experiência, sem cobrança de taxa de permanência. Deverá permanecer junto ao menor.
 
 Esse adulto não compra ingresso de participante, não ocupa uma vaga destinada à oficina e não entra no cálculo de materiais. Ainda assim, sua presença deve ser considerada no controle da lotação física do espaço e nas regras de segurança do estabelecimento.
+
+
+## 25. Política de troca de participante
+
+**Origem:** prazo informado pelo fornecedor; critérios adicionais são recomendações para aprovação das proprietárias.
+
+### 25.1 Prazo definido
+
+O participante de um ingresso pago poderá ser substituído até **24 horas antes do horário de início do evento**. O prazo é calculado pelo horário exato cadastrado para o evento.
+
+### 25.2 Critérios recomendados para aprovação
+
+1. Limitar a uma troca por ingresso, para preservar previsibilidade operacional.
+2. Exigir todos os dados obrigatórios do novo participante: nome completo, CPF, data de nascimento e telefone; e-mail opcional.
+3. Reexecutar a validação de CPF + data de nascimento do substituto, conforme serviço de validação disponível.
+4. Manter o ingresso, o evento, a data, o horário e o valor original; a troca não altera o comprador/pagador.
+5. Não permitir duplicidade de participante no mesmo evento, salvo exceção administrativa justificada.
+6. Aplicar ao substituto as regras de menor de idade: acompanhamento por pai/mãe; se o pai/mãe participar da atividade, precisa de ingresso próprio.
+7. Exigir ação do comprador autenticado ou de administradora com permissão, com verificação de segurança adequada.
+8. Registrar histórico da alteração: quem solicitou, quando, ingresso afetado e resultado. Restringir acesso aos dados pessoais e evitar manter cópias desnecessárias do CPF anterior.
+9. Enviar nova confirmação com os dados atualizados e informar que a confirmação anterior foi substituída.
+10. Atualizar lista de participantes, contagem para compra/preparo de materiais e dados usados no check-in.
+
+### 25.3 Prazo antecipado configurável
+
+O prazo padrão será 24 horas antes do início. Para eventos que exijam compra antecipada de materiais ou preparação personalizada, recomenda-se permitir prazo maior por evento, como 48 ou 72 horas antes.
+
+A configuração deve:
+- ser feita pelas proprietárias no cadastro do evento;
+- nunca permitir prazo menor que 24 horas para troca pelo cliente, se a regra geral de 24 horas for mantida como limite mínimo;
+- ser apresentada antes da compra e na confirmação da reserva;
+- calcular o limite com base na data, hora e fuso do evento.
+
+### 25.4 Exceções após o prazo
+
+Após o limite, a troca pelo cliente fica bloqueada. Uma administradora poderá avaliar uma exceção manual quando houver viabilidade operacional, registrando justificativa e responsável. A exceção não é garantida e não deve contrariar requisitos de segurança, materiais, lotação ou política do parceiro.
+
+### 25.5 O que a troca não altera
+
+A troca de participante não muda:
+- o evento, data ou horário;
+- a quantidade de ingressos;
+- o comprador ou pagador;
+- o valor já pago;
+- a condição comercial ou o benefício associado ao ingresso.
+
+Alterações de evento/data, cancelamento, reembolso ou crédito devem ter regras separadas.
+
+### 25.6 Critérios de aceite a validar
+
+- O sistema calcula o limite de troca pelo horário exato do evento.
+- A troca é bloqueada após o limite configurado.
+- O novo participante passa por todos os campos e validações obrigatórias.
+- As regras de menor de idade são aplicadas ao substituto.
+- A vaga e o pagamento original permanecem associados ao ingresso.
+- A contagem operacional e os dados necessários ao preparo de materiais são atualizados.
+- O comprador recebe confirmação atualizada.
+- A ação fica registrada em histórico administrativo restrito.
+
