@@ -391,3 +391,11 @@ Investigar uma galeria/arquivo visual administrável pelas proprietárias, permi
 
 A publicação de imagens de participantes deve respeitar autorizações de uso de imagem e privacidade. O painel deve orientar a equipe a publicar apenas materiais autorizados.
 
+
+
+### 18.3 Formatos do portfólio
+
+Foi confirmado que o portfólio deve contemplar **fotografias e vídeos** das experiências anteriores. Os dois formatos são relevantes para demonstrar o ambiente, a participação nas atividades, os detalhes das produções e a atmosfera dos encontros.
+
+As proprietárias devem conseguir selecionar e publicar ambos os formatos sem intervenção técnica. A solução deverá considerar carregamento otimizado, miniaturas/pré-visualização e boa experiência em dispositivos móveis. A estratégia de armazenamento e hospedagem de vídeos ainda será definida considerando custos, desempenho e facilidade de gestão.
+
