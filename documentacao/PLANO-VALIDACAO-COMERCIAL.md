@@ -963,14 +963,14 @@ Foi decidido que menores de 18 anos podem participar das experiências, mas **de
 - Solicitar a identificação do adulto acompanhante e os dados mínimos necessários para contato e conferência.
 - Registrar o vínculo entre o menor e o adulto acompanhante.
 - Não concluir a inscrição do menor enquanto o procedimento de acompanhamento não estiver preenchido.
-- Se o pai/mãe também participar da atividade, exigir cadastro próprio e uma vaga para essa pessoa.
+- Se o pai/mãe também participar da atividade, exigir ingresso próprio, cadastro individual e uma vaga separada. Essa pessoa entra na contagem de participantes e de materiais necessários.
 - Se apenas acompanhar, aplicar a política de acesso e capacidade definida pelas proprietárias; não presumir que esse acompanhante ocupa uma vaga de participante nem que a entrada é gratuita.
 
 ### 24.2 Pontos que continuam em aberto
 
 1. Basta um dos pais ou devem estar presentes ambos?
 2. Será aceito responsável legal diferente dos pais? Como a condição será confirmada?
-3. O acompanhante que não fizer a atividade precisa comprar ingresso ou terá acesso sem ocupar vaga?
+3. O pai/mãe que apenas acompanhar, sem participar da atividade, poderá permanecer no local? Haverá alguma condição de acesso ou cobrança?
 4. Quais dados do pai/mãe ou responsável serão necessários?
 5. A presença do adulto será confirmada no check-in?
 6. As proprietárias pretendem definir idade mínima adicional para determinadas experiências?
@@ -978,3 +978,12 @@ Foi decidido que menores de 18 anos podem participar das experiências, mas **de
 
 A regra de não permitir menor desacompanhado está definida. Os itens acima são decisões operacionais pendentes e não devem ser presumidos pelo desenvolvimento.
 
+
+
+### 24.3 Regra definida para pai/mãe que também participa
+
+Quando o pai ou a mãe participar da experiência junto com o menor, deverá comprar um ingresso próprio e preencher seu próprio cadastro. Será uma vaga adicional, considerada no limite de capacidade e na previsão de materiais do evento.
+
+A justificativa operacional é que os materiais são comprados e preparados conforme a quantidade de pessoas que efetivamente participam da atividade. Portanto, o adulto não pode participar da oficina utilizando apenas a condição de acompanhante do menor.
+
+O caso do adulto que apenas acompanha, sem fazer a atividade, não foi decidido: as proprietárias ainda precisam definir se poderá permanecer no local e se haverá alguma condição de acesso ou cobrança.
