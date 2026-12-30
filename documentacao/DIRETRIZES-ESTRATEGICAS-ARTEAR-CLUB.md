@@ -438,7 +438,8 @@ A proposta inicial de dados por participante é:
 | Campo | Obrigatoriedade proposta | Observação |
 |---|---|---|
 | Nome completo | Obrigatório | Identificação do participante |
-| CPF | Obrigatório, sujeito à validação da finalidade | A solução deve validar formato e dígitos; isso não prova, por si só, que o CPF pertence à pessoa |
+| CPF | Obrigatório | Finalidade definida: dificultar inscrições falsas; validar estruturalmente e avaliar consulta oficial/contratada com CPF + nascimento |
+| Data de nascimento | Obrigatória | Necessária para a validação cadastral conjunta do CPF; também ajuda a tratar restrições etárias quando aplicáveis |
 | Telefone | Obrigatório | Contato operacional e possível confirmação |
 | E-mail | Opcional | Canal complementar; não impedir a inscrição quando não informado |
 
@@ -446,18 +447,34 @@ Cada ingresso corresponde a uma pessoa. Se o comprador estiver inscrevendo terce
 
 ### 20.2 Outros dados
 
-Não tornar endereço residencial, RG, data de nascimento, gênero ou informações de saúde obrigatórios por padrão. Um evento poderá ter campos adicionais somente quando houver necessidade concreta, explicada e aprovada pelas proprietárias (por exemplo, restrição etária ou informação indispensável à execução de uma atividade).
+Não tornar endereço residencial, RG, gênero ou informações de saúde obrigatórios por padrão. A data de nascimento passa a ser obrigatória para todos os participantes porque será utilizada junto ao CPF na validação cadastral destinada a reduzir inscrições falsas. Outros campos só devem ser incluídos quando houver necessidade concreta, explicada e aprovada pelas proprietárias.
 
 Informações sobre alergias, saúde, necessidades de acessibilidade ou outras circunstâncias pessoais devem ser tratadas com cautela e solicitadas apenas quando realmente necessárias. Dados referentes à saúde são dados pessoais sensíveis na LGPD.
 
-### 20.3 Validação do CPF
+### 20.3 Validação cadastral do CPF e prevenção a inscrições falsas
 
-A expressão “CPF real” precisa ser detalhada tecnicamente:
-- máscara, quantidade de dígitos e cálculo dos dígitos verificadores detectam erros de preenchimento, mas não comprovam que o CPF está ativo nem que pertence à pessoa informada;
-- a consulta de situação cadastral da Receita Federal é um procedimento distinto e, no serviço público consultado, solicita CPF e data de nascimento;
-- não presumir disponibilidade de API pública de validação automática, nem enviar CPFs para serviços de terceiros sem análise de fornecedor, finalidade, segurança e base legal.
+A finalidade informada pelo fornecedor para exigir CPF é dificultar inscrições falsas. A data de nascimento também passa a ser obrigatória porque será usada em conjunto com o CPF em uma verificação cadastral.
 
-Antes de implementar uma verificação de existência/titularidade, as proprietárias devem explicar por que precisam dela. A validação básica do número pode ser implementada sem coletar data de nascimento adicional, mas deve ser descrita corretamente como validação estrutural.
+A opção técnica prioritária a avaliar é a **API Consulta CPF v3 do Serpro**, que:
+- exige CPF e data de nascimento como parâmetros de consulta;
+- compara os dados informados com a base cadastral da Receita Federal;
+- retorna, quando a consulta é bem-sucedida, nome e situação cadastral, entre outros campos documentados;
+- retorna erro 404 quando o CPF não existe ou quando a data de nascimento diverge da base;
+- diferencia situações cadastrais como regular, suspensa, titular falecido, pendente de regularização, cancelada ou nula.
+
+A validação estrutural local dos dígitos do CPF continua útil para detectar erros de digitação, mas não substitui a consulta cadastral. A correspondência CPF + data de nascimento reduz o uso de dados inventados ou inconsistentes, porém **não comprova que a pessoa que está preenchendo o formulário é o titular dos dados nem impede o uso de dados verdadeiros de terceiros**. Por isso, deve ser combinada com proteção contra automação abusiva, limites de tentativas e confirmação do telefone por código, se as proprietárias aprovarem esse fluxo.
+
+A contratação da API Consulta CPF do Serpro exige processo contratual e, no fluxo online, certificado digital e-CNPJ. A documentação informa cobrança para respostas 200, 206 e 404; portanto, o custo por consulta e o volume esperado devem ser levantados antes da decisão. A demonstração disponibilizada pelo Serpro serve para conhecer o funcionamento, mas não deve ser confundida com ambiente de homologação com dados reais: consultas ao endpoint de produção são contabilizadas. A integração não está contratada nem escolhida.
+
+Regras de implementação a investigar:
+- consultar cada participante individualmente, inclusive quando a compra for feita por outra pessoa;
+- comparar o nome informado com o nome retornado pela fonte, respeitando particularidades de grafia e nome social;
+- definir quais situações cadastrais permitem concluir a inscrição, exigem revisão ou impedem a reserva;
+- tratar indisponibilidade ou erro técnico do serviço de forma distinta de divergência cadastral, para não rejeitar automaticamente participantes legítimos;
+- não repetir consultas desnecessariamente; avaliar retenção mínima do resultado de validação e prazo de reutilização;
+- registrar apenas os dados e metadados estritamente necessários à auditoria, sem guardar respostas externas completas quando não forem necessárias.
+
+A decisão sobre fornecedor, custo, política para CPFs com situação diferente de regular e tratamento de falhas deve ser aprovada antes da implementação.
 
 ### 20.4 Privacidade e segurança
 
