@@ -1011,15 +1011,19 @@ Esse adulto não compra ingresso de participante, não ocupa uma vaga destinada 
 
 ## 25. Política de troca de participante
 
-**Origem:** prazo informado pelo fornecedor; critérios adicionais são recomendações para aprovação das proprietárias.
+**Origem:** prazo de 24 horas e gratuidade inicial informados pelo fornecedor; critérios adicionais são recomendações para aprovação das proprietárias.
 
 ### 25.1 Prazo definido
 
 O participante de um ingresso pago poderá ser substituído até **24 horas antes do horário de início do evento**. O prazo é calculado pelo horário exato cadastrado para o evento.
 
-### 25.2 Critérios recomendados para aprovação
+### 25.2 Gratuidade definida para a versão inicial
 
-1. Limitar a uma troca por ingresso, para preservar previsibilidade operacional.
+A troca de participante será gratuita na versão inicial. Não haverá taxa por alteração nem cobrança adicional para substituir o participante dentro do prazo e das regras vigentes.
+
+### 25.3 Critérios recomendados para aprovação
+
+1. Limitar a uma troca por ingresso, para preservar previsibilidade operacional. Essa quantidade ainda precisa ser aprovada pelas proprietárias.
 2. Exigir todos os dados obrigatórios do novo participante: nome completo, CPF, data de nascimento e telefone; e-mail opcional.
 3. Reexecutar a validação de CPF + data de nascimento do substituto, conforme serviço de validação disponível.
 4. Manter o ingresso, o evento, a data, o horário e o valor original; a troca não altera o comprador/pagador.
@@ -1030,7 +1034,7 @@ O participante de um ingresso pago poderá ser substituído até **24 horas ante
 9. Enviar nova confirmação com os dados atualizados e informar que a confirmação anterior foi substituída.
 10. Atualizar lista de participantes, contagem para compra/preparo de materiais e dados usados no check-in.
 
-### 25.3 Prazo antecipado configurável
+### 25.4 Prazo antecipado configurável
 
 O prazo padrão será 24 horas antes do início. Para eventos que exijam compra antecipada de materiais ou preparação personalizada, recomenda-se permitir prazo maior por evento, como 48 ou 72 horas antes.
 
@@ -1040,11 +1044,11 @@ A configuração deve:
 - ser apresentada antes da compra e na confirmação da reserva;
 - calcular o limite com base na data, hora e fuso do evento.
 
-### 25.4 Exceções após o prazo
+### 25.5 Exceções após o prazo
 
 Após o limite, a troca pelo cliente fica bloqueada. Uma administradora poderá avaliar uma exceção manual quando houver viabilidade operacional, registrando justificativa e responsável. A exceção não é garantida e não deve contrariar requisitos de segurança, materiais, lotação ou política do parceiro.
 
-### 25.5 O que a troca não altera
+### 25.6 O que a troca não altera
 
 A troca de participante não muda:
 - o evento, data ou horário;
@@ -1055,7 +1059,7 @@ A troca de participante não muda:
 
 Alterações de evento/data, cancelamento, reembolso ou crédito devem ter regras separadas.
 
-### 25.6 Critérios de aceite a validar
+### 25.7 Critérios de aceite a validar
 
 - O sistema calcula o limite de troca pelo horário exato do evento.
 - A troca é bloqueada após o limite configurado.
@@ -1066,3 +1070,20 @@ Alterações de evento/data, cancelamento, reembolso ou crédito devem ter regra
 - O comprador recebe confirmação atualizada.
 - A ação fica registrada em histórico administrativo restrito.
 
+
+
+### 25.8 Preparação técnica para possível política futura de cobrança
+
+Embora a troca seja gratuita na versão inicial, a implementação não deve depender de uma regra fixa de custo zero espalhada pelo código.
+
+A modelagem deve permitir, futuramente e mediante decisão comercial:
+- quantidade de trocas incluídas sem custo;
+- limite total de trocas por ingresso;
+- taxa para alterações adicionais;
+- preço definido por evento ou categoria de ingresso;
+- prazo limite variável por evento;
+- isenções e exceções administrativas.
+
+Na primeira entrega, a política aplicada deve resultar sempre em custo zero. Não desenvolver checkout adicional, cobrança, estorno ou integração financeira para troca neste momento. A preparação técnica deve se limitar a uma política configurável e extensível, sem antecipar complexidade desnecessária.
+
+Qualquer futura cobrança deverá ser comunicada antes da compra e antes da confirmação da alteração, com preço, condições e aceite explícitos.
