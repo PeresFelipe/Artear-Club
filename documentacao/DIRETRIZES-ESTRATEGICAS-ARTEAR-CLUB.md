@@ -425,3 +425,54 @@ A solução deverá investigar mecanismos proporcionais para reduzir reservas fa
 
 Não estão definidos os limites, tempos de retenção, ferramentas anti-bot ou critérios para bloqueio. Essas medidas precisam equilibrar prevenção de abuso, acessibilidade, privacidade e conversão.
 
+
+
+## 20. Dados obrigatórios dos participantes e proteção de dados
+
+**Origem:** proposta do fornecedor durante a descoberta; a obrigatoriedade do CPF precisa ter finalidade de negócio documentada e ser confirmada pelas proprietárias.
+
+### 20.1 Cadastro de cada participante
+
+A proposta inicial de dados por participante é:
+
+| Campo | Obrigatoriedade proposta | Observação |
+|---|---|---|
+| Nome completo | Obrigatório | Identificação do participante |
+| CPF | Obrigatório, sujeito à validação da finalidade | A solução deve validar formato e dígitos; isso não prova, por si só, que o CPF pertence à pessoa |
+| Telefone | Obrigatório | Contato operacional e possível confirmação |
+| E-mail | Opcional | Canal complementar; não impedir a inscrição quando não informado |
+
+Cada ingresso corresponde a uma pessoa. Se o comprador estiver inscrevendo terceiros, os dados obrigatórios devem ser preenchidos para cada participante. O cadastro deve distinguir comprador/responsável pela transação e participantes quando não forem a mesma pessoa.
+
+### 20.2 Outros dados
+
+Não tornar endereço residencial, RG, data de nascimento, gênero ou informações de saúde obrigatórios por padrão. Um evento poderá ter campos adicionais somente quando houver necessidade concreta, explicada e aprovada pelas proprietárias (por exemplo, restrição etária ou informação indispensável à execução de uma atividade).
+
+Informações sobre alergias, saúde, necessidades de acessibilidade ou outras circunstâncias pessoais devem ser tratadas com cautela e solicitadas apenas quando realmente necessárias. Dados referentes à saúde são dados pessoais sensíveis na LGPD.
+
+### 20.3 Validação do CPF
+
+A expressão “CPF real” precisa ser detalhada tecnicamente:
+- máscara, quantidade de dígitos e cálculo dos dígitos verificadores detectam erros de preenchimento, mas não comprovam que o CPF está ativo nem que pertence à pessoa informada;
+- a consulta de situação cadastral da Receita Federal é um procedimento distinto e, no serviço público consultado, solicita CPF e data de nascimento;
+- não presumir disponibilidade de API pública de validação automática, nem enviar CPFs para serviços de terceiros sem análise de fornecedor, finalidade, segurança e base legal.
+
+Antes de implementar uma verificação de existência/titularidade, as proprietárias devem explicar por que precisam dela. A validação básica do número pode ser implementada sem coletar data de nascimento adicional, mas deve ser descrita corretamente como validação estrutural.
+
+### 20.4 Privacidade e segurança
+
+Nome, CPF, telefone e e-mail são dados pessoais. O desenho da solução deve prever:
+- aviso de privacidade claro, com finalidades, responsável pelo tratamento, compartilhamentos relevantes, retenção e canal para exercício de direitos;
+- coleta limitada ao necessário e finalidade definida;
+- acesso ao CPF restrito a pessoas autorizadas, com exibição mascarada nas telas e relatórios por padrão;
+- proteção em trânsito e armazenamento, gestão segura de credenciais e trilhas de auditoria;
+- exportações com controle de acesso e cuidado para não expor CPF desnecessariamente;
+- política de retenção e descarte/anonimização compatível com obrigações legais e necessidades legítimas;
+- contrato e definição dos papéis entre proprietárias/controladora e fornecedor/operador, conforme a operação real.
+
+O CPF não deve aparecer em páginas públicas, links compartilháveis, mensagens para grupos ou listagens acessíveis a parceiros.
+
+### 20.5 Aceites e escolhas pendentes
+
+A obrigatoriedade final do CPF deve ser acompanhada de finalidade documentada e informação transparente ao titular. A definição da base legal, prazo de retenção e política de privacidade deve ser feita pelas proprietárias com orientação jurídica/contábil apropriada.
+
