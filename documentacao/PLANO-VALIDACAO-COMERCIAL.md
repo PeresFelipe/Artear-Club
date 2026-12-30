@@ -1094,32 +1094,40 @@ Qualquer futura cobrança deverá ser comunicada antes da compra e antes da conf
 
 ## 26. Cancelamento pela organização, reembolso e crédito futuro
 
-**Status:** decisão inicial do fornecedor registrada; validar com as proprietárias e revisar os aspectos jurídicos, contábeis e operacionais antes da publicação dos termos.
+**Status:** direção escolhida pelo fornecedor da solução; validar formalmente com as proprietárias e revisar os aspectos jurídicos, contábeis e operacionais antes da publicação dos termos.
 
-### 26.1 Decisão registrada
+### 26.1 Decisão registrada como direção de produto
 
-Quando a organização cancelar um evento, a regra informada é **devolver integralmente o valor pago**. Essa decisão se refere ao cancelamento iniciado pelo Artear Club e não resolve a política de desistência iniciada pelo cliente.
+Quando a organização cancelar um evento, o cliente deverá poder escolher entre:
 
-Também foi identificada a necessidade de permitir que o participante aproveite o valor em uma experiência futura. Como atualmente é realizado um evento por vez, pode não existir outra experiência publicada no momento do cancelamento.
+- **Reembolso integral:** receber de volta todo o valor pago pela reserva.
+- **Crédito futuro:** manter o valor integral pago como saldo vinculado ao seu cadastro, para utilizar quando uma nova experiência for publicada.
 
-### 26.2 Modelo recomendado para o crédito
+A escolha deve ser explícita e pertence ao cliente. O crédito não será imposto nem aplicado automaticamente em lugar do reembolso. O valor do crédito corresponderá ao valor integral pago na compra cancelada; não foi definida bonificação adicional.
 
-A recomendação é oferecer o crédito como alternativa voluntária à devolução, nunca como substituição automática do reembolso. Caso o cliente escolha essa opção, a plataforma registra o valor como saldo vinculado ao seu cadastro e à compra cancelada. Quando uma nova experiência for publicada, o saldo poderá ser aplicado à nova compra de acordo com as regras aprovadas.
+Essa regra se aplica ao cancelamento iniciado pelo Artear Club. A desistência iniciada pelo próprio cliente permanece como política separada e ainda não foi decidida.
 
-O crédito precisa ser um registro financeiro rastreável, e não apenas uma anotação administrativa ou um cupom sem histórico. A implementação não deve presumir validade, transferência, uso parcial ou combinação de créditos enquanto essas condições não forem decididas.
+### 26.2 Modelo de crédito
 
-### 26.3 Fluxo que deverá ser validado
+Como atualmente é realizado um evento por vez, pode não existir outra experiência publicada no momento do cancelamento. O crédito escolhido pelo cliente deverá, portanto, permanecer vinculado ao seu cadastro até que possa ser utilizado, sem exigir a escolha imediata de uma nova experiência.
+
+O crédito precisa ser um registro financeiro rastreável, associado à compra e ao cancelamento de origem, com titular, valor, saldo e histórico. Não deverá ser apenas uma anotação administrativa ou um cupom sem rastreabilidade.
+
+### 26.3 Fluxo a validar
 
 1. Administradora registra o cancelamento e seu motivo.
-2. Sistema identifica as reservas e pagamentos afetados.
-3. Participantes são comunicados de forma individual.
-4. O cliente recebe orientação para reembolso integral ou, quando oferecido, pode escolher manter o valor como crédito futuro.
-5. Reembolso ou crédito é registrado com vínculo à compra original e histórico de movimentação.
-6. Em um evento futuro, o cliente pode consultar e aplicar o saldo disponível; o sistema registra o valor utilizado e eventual saldo remanescente.
+2. Sistema identifica as reservas e os pagamentos afetados.
+3. Participantes são comunicados individualmente.
+4. O cliente recebe as duas alternativas e registra sua escolha.
+5. Se escolher reembolso, a solicitação é acompanhada até o estado final informado pelo provedor de pagamento.
+6. Se escolher crédito, o sistema registra o saldo e o vínculo com a compra original.
+7. Quando uma nova experiência for publicada, o cliente poderá consultar e utilizar o saldo conforme as regras aprovadas.
+8. A utilização do crédito gera histórico e reduz o saldo de forma consistente.
 
-### 26.4 Questões para decisão das proprietárias
+O sistema deverá impedir que uma mesma compra gere simultaneamente reembolso e crédito. A escolha e a alternativa executada precisam ficar registradas; qualquer correção excepcional deverá ser administrativa, justificada e auditada.
 
-- O crédito será sempre uma opção adicional ao reembolso ou será oferecido apenas em casos específicos?
+### 26.4 Questões ainda pendentes
+
 - Qual será o prazo de validade do crédito, considerando que não há calendário contínuo de eventos?
 - Será possível utilizar parte do saldo e preservar o restante?
 - Poderá combinar créditos de diferentes compras?
@@ -1130,8 +1138,7 @@ O crédito precisa ser um registro financeiro rastreável, e não apenas uma ano
 
 ### 26.5 Cuidados de validação e aceite
 
-- Confirmar com as proprietárias a política de cancelamento pela organização e a opção de crédito.
-- Confirmar que o cliente não será obrigado a aceitar crédito em lugar da devolução definida.
+- Submeter às proprietárias a política escolhida: cliente opta entre reembolso integral e crédito pelo valor integral pago.
 - Validar com orientação jurídica os termos exibidos antes da compra e a política para eventos cancelados ou alterados pela organização.
 - Validar com o provedor de pagamento os procedimentos, prazos, custos e estados de reembolso.
 - Definir responsáveis financeiros e operacionais; o fornecedor do software não deve ser presumido como responsável por financiar ou aprovar reembolsos.
