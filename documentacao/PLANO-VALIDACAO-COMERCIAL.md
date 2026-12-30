@@ -871,7 +871,8 @@ A equipe deve conseguir visualizar por que uma vaga está indisponível e quando
 | Campo | Obrigatório? | Regra inicial |
 |---|---|---|
 | Nome completo | Sim | Exigido para cada participante |
-| CPF | Sim, conforme proposta a validar | Validar formato e dígitos; esclarecer finalidade para exigir e eventual verificação externa |
+| CPF | Sim | Finalidade definida: dificultar inscrições falsas; validar dígitos e avaliar conferência cadastral externa |
+| Data de nascimento | Sim | Obrigatória para consulta conjunta CPF + nascimento |
 | Telefone | Sim | Exigido para cada participante |
 | E-mail | Não | Opcional; não bloquear a compra se estiver vazio |
 
@@ -882,24 +883,37 @@ Cada vaga deve ter seu próprio participante. Uma compra para várias pessoas ex
 Não incluir como obrigatórios para todos os eventos:
 - endereço residencial;
 - RG ou cópia de documento;
-- data de nascimento;
 - gênero;
 - informações médicas ou de saúde;
 - contato de emergência.
 
+**Exceção já decidida:** data de nascimento é obrigatória para todos os participantes, pois será utilizada junto ao CPF na validação cadastral destinada a reduzir inscrições falsas.
+
 Campos adicionais devem ser configuráveis por evento apenas quando a atividade, faixa etária, segurança ou operação realmente exigirem. Informações de saúde são dados pessoais sensíveis e não devem ser coletadas por conveniência.
 
-### 23.3 O que significa “CPF real”
+### 23.3 Validação cadastral conjunta de CPF e data de nascimento
 
-A validação local deve:
-- aceitar o formato com ou sem pontuação;
-- normalizar para armazenar o número de forma consistente;
-- validar quantidade de dígitos e dígitos verificadores;
-- rejeitar números estruturalmente inválidos e entradas obviamente incorretas.
+A finalidade do CPF foi definida pelo fornecedor: **dificultar inscrições falsas**. A data de nascimento também passa a ser obrigatória para todos os participantes, pois será utilizada junto ao CPF na validação cadastral.
 
-Essa validação não confirma situação cadastral nem titularidade do CPF. O serviço público de consulta da Receita Federal solicita CPF e data de nascimento; portanto, uma validação automatizada de titularidade/situação exigiria investigar outro fluxo ou fornecedor autorizado, sem presumir a existência de API pública disponível.
+A opção técnica prioritária a avaliar é a API Consulta CPF v3 do Serpro:
+- recebe CPF e data de nascimento (formato DDMMAAAA);
+- cruza os dois dados com a base da Receita Federal;
+- retorna nome e situação cadastral, entre outros campos documentados;
+- retorna 404 quando o CPF não existe ou quando a data de nascimento diverge da base cadastral.
 
-A decisão de fazer validação externa precisa considerar finalidade, base legal, custo, segurança, retenção, compartilhamento e atrito no checkout. Não coletar data de nascimento exclusivamente para aparentar uma validação mais forte sem antes justificar a necessidade.
+A validação local de dígitos do CPF deve ocorrer antes da consulta externa para evitar chamadas desnecessárias. Se a resposta indicar divergência, a interface deve orientar a pessoa a revisar os dados e permitir correção antes de uma nova tentativa.
+
+**Limite da verificação:** a correspondência de CPF e data de nascimento reduz o uso de dados fictícios ou inconsistentes, mas não comprova que a pessoa no dispositivo é titular do CPF e não impede uso de dados legítimos de terceiros. Para reduzir esse risco, avaliar confirmação do telefone por código, limites de tentativas, proteção anti-bot e monitoramento de pedidos suspeitos.
+
+**Contratação e custo:** a documentação do Serpro informa que a contratação online da API exige certificado digital e-CNPJ. As respostas 200, 206 e 404 são contabilizadas no faturamento. A demonstração pública permite conhecer o comportamento do serviço, mas chamadas ao endpoint de produção são cobradas e não há ambiente separado de homologação com dados reais. É necessário obter preço e condições comerciais antes de decidir pela integração.
+
+**Tratamento de respostas:**
+- correspondência válida: registrar a validação e prosseguir conforme a política de situação cadastral aprovada;
+- CPF inexistente ou data divergente: permitir correção dos dados e impedir a confirmação enquanto houver inconsistência;
+- CPF com situação cadastral diferente de regular: aplicar regra aprovada pelas proprietárias, sem presumir que toda situação diferente de regular equivale a fraude;
+- indisponibilidade/erro técnico: não classificar como fraude; orientar nova tentativa ou manter o pedido em estado pendente, conforme regra operacional definida.
+
+A plataforma deve evitar chamadas repetidas sem necessidade, armazenar apenas o resultado/metadados necessários para auditoria e proteger os dados pessoais.
 
 ### 23.4 Transparência e proteção
 
@@ -926,11 +940,11 @@ O fornecedor deverá tratar os dados sob instruções documentadas das propriet�
 
 ### 23.6 Pontos para confirmação das proprietárias
 
-1. Qual é a finalidade concreta de exigir CPF de todos os participantes?
-2. O CPF será utilizado para nota/recibo, conciliação, identificação, prevenção a fraude ou outra finalidade?
-3. É necessário verificar apenas os dígitos ou também situação cadastral/titularidade?
+1. As proprietárias aprovam a consulta contratada ao Serpro ou preferem outra alternativa de custo/risco compatível?
+2. Qual situação cadastral será aceita para inscrição e qual exigirá revisão?
+3. Qual será o procedimento quando a API estiver indisponível?
 4. O telefone obrigatório deve ser o telefone individual de cada participante ou pode ser o contato do comprador/responsável para participantes adicionais?
-5. Há eventos para menores de idade ou com restrição etária?
+5. Há eventos para menores de idade ou com restrição etária? Como serão tratadas as autorizações do responsável?
 6. Em quais eventos seria necessário coletar informações adicionais de segurança, alimentação ou acessibilidade?
 7. Qual canal deve receber confirmações quando o participante não informar e-mail?
 
