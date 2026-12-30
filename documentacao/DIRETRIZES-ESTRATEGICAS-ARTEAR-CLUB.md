@@ -549,7 +549,7 @@ Essa condição não concede participação na oficina, não consome materiais e
 
 ## 22. Troca de participante após a compra
 
-**Origem:** decisão do fornecedor durante a descoberta, com critérios complementares propostos para aprovação das proprietárias.
+**Origem:** prazo de 24 horas e gratuidade definidos pelo fornecedor durante a descoberta; critérios adicionais são recomendações para aprovação das proprietárias.
 
 Foi definida a possibilidade de substituir o participante associado a um ingresso já pago, desde que a alteração seja solicitada **até 24 horas antes do horário de início do evento**.
 
@@ -560,7 +560,7 @@ A troca altera a pessoa que participará, não o evento, a data, o horário, a q
 - Permitir uma troca por ingresso como regra padrão.
 - Exigir que o novo participante preencha todos os campos obrigatórios vigentes: nome completo, CPF, data de nascimento e telefone; e-mail permanece opcional.
 - Executar novamente a validação cadastral de CPF + data de nascimento do novo participante, conforme o mecanismo contratado e disponível.
-- Manter a mesma vaga, ingresso e valor já pago; a troca não gera reembolso nem nova cobrança quando não houver mudança de preço ou condição.
+- Manter a mesma vaga, ingresso e valor já pago. A troca de participante será gratuita na versão inicial, sem cobrança adicional.
 - Não permitir que o mesmo participante fique duplicado no mesmo evento por meio de múltiplos ingressos, salvo exceção operacional explicitamente autorizada.
 - Validar novamente as regras de idade: se o novo participante for menor, deverá haver pai/mãe acompanhando; se o acompanhante participar da atividade, deverá ter ingresso próprio.
 - Exigir que a alteração seja feita pelo comprador autenticado ou por uma administradora autorizada, com verificação de segurança.
@@ -588,4 +588,20 @@ A troca de participante não deve:
 - dispensar validações de identidade cadastral, idade e acompanhamento de menor.
 
 Essas operações devem ter políticas separadas.
+
+### 22.5 Gratuidade inicial e possibilidade de evolução
+
+A troca de participante será **gratuita na versão inicial**. Não haverá taxa de alteração nem cobrança adicional para substituir o participante dentro das regras e prazos vigentes.
+
+A arquitetura deverá permitir alterar a política futuramente sem reescrever o fluxo de troca. O modelo de domínio e as regras de negócio devem comportar configurações como:
+- quantidade de alterações gratuitas incluídas;
+- limite total de alterações por ingresso;
+- valor de eventual taxa por alteração adicional;
+- prazo limite de solicitação;
+- regras específicas por evento ou categoria de ingresso;
+- eventual isenção ou cobrança definida por política comercial.
+
+Na primeira versão, a configuração efetiva será sempre gratuita. Não implementar agora tela de cobrança por troca, integração de pagamento adicional ou cálculo de taxas. Apenas evitar acoplar a regra de gratuidade de forma rígida e espalhada pelo código. Qualquer mudança futura dependerá de decisão comercial, comunicação clara antes da compra e atualização dos termos aplicáveis.
+
+A quantidade máxima de trocas por ingresso permanece como critério recomendado a aprovar, não como decisão comercial já confirmada.
 
