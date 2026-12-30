@@ -851,7 +851,7 @@ A equipe deve conseguir visualizar por que uma vaga está indisponível e quando
 ### 22.6 Decisões pendentes com as proprietárias
 
 - Quais dados são obrigatórios para cada participante?
-- Menores de idade podem participar? Se sim, quais dados e autorizações adicionais são necessários?
+- Como será operacionalizada a presença dos pais/responsável junto ao menor, inclusive acesso, ingresso, verificação e autorizações?
 - O comprador pode alterar participantes depois da compra? Até quando?
 - É permitido transferir uma vaga para outra pessoa?
 - Qual tempo máximo uma reserva pode permanecer pendente sem pagamento?
@@ -944,7 +944,7 @@ O fornecedor deverá tratar os dados sob instruções documentadas das propriet�
 2. Qual situação cadastral será aceita para inscrição e qual exigirá revisão?
 3. Qual será o procedimento quando a API estiver indisponível?
 4. O telefone obrigatório deve ser o telefone individual de cada participante ou pode ser o contato do comprador/responsável para participantes adicionais?
-5. Há eventos para menores de idade ou com restrição etária? Como serão tratadas as autorizações do responsável?
+5. Como será operacionalizada a presença dos pais/responsável junto ao menor, inclusive acesso, ingresso, verificação e autorizações?
 6. Em quais eventos seria necessário coletar informações adicionais de segurança, alimentação ou acessibilidade?
 7. Qual canal deve receber confirmações quando o participante não informar e-mail?
 
