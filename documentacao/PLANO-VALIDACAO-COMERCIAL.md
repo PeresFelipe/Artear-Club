@@ -964,13 +964,13 @@ Foi decidido que menores de 18 anos podem participar das experiências, mas **de
 - Registrar o vínculo entre o menor e o adulto acompanhante.
 - Não concluir a inscrição do menor enquanto o procedimento de acompanhamento não estiver preenchido.
 - Se o pai/mãe também participar da atividade, exigir ingresso próprio, cadastro individual e uma vaga separada. Essa pessoa entra na contagem de participantes e de materiais necessários.
-- Se apenas acompanhar, aplicar a política de acesso e capacidade definida pelas proprietárias; não presumir que esse acompanhante ocupa uma vaga de participante nem que a entrada é gratuita.
+- Se apenas acompanhar, o pai/mãe poderá permanecer no estabelecimento e deverá acompanhar o menor durante toda a experiência. Não ocupa vaga de participante nem consome materiais, mas deve respeitar o limite físico de ocupação e as regras do parceiro.
 
 ### 24.2 Pontos que continuam em aberto
 
 1. Basta um dos pais ou devem estar presentes ambos?
 2. Será aceito responsável legal diferente dos pais? Como a condição será confirmada?
-3. O pai/mãe que apenas acompanhar, sem participar da atividade, poderá permanecer no local? Haverá alguma condição de acesso ou cobrança?
+3. O estabelecimento cobrará alguma taxa ou imporá alguma condição específica para o pai/mãe que apenas acompanhar?
 4. Quais dados do pai/mãe ou responsável serão necessários?
 5. A presença do adulto será confirmada no check-in?
 6. As proprietárias pretendem definir idade mínima adicional para determinadas experiências?
@@ -986,4 +986,17 @@ Quando o pai ou a mãe participar da experiência junto com o menor, deverá com
 
 A justificativa operacional é que os materiais são comprados e preparados conforme a quantidade de pessoas que efetivamente participam da atividade. Portanto, o adulto não pode participar da oficina utilizando apenas a condição de acompanhante do menor.
 
-O caso do adulto que apenas acompanha, sem fazer a atividade, não foi decidido: as proprietárias ainda precisam definir se poderá permanecer no local e se haverá alguma condição de acesso ou cobrança.
+O pai ou a mãe que apenas acompanhar, sem fazer a atividade, poderá permanecer no estabelecimento durante toda a experiência e deverá acompanhar o menor. Não ocupará vaga de participante nem será contado na quantidade de materiais, mas deverá ser considerado nas regras de lotação física do local. Ainda falta confirmar se o parceiro cobrará alguma taxa ou imporá condição específica de acesso.
+
+
+### 24.4 Regra definida para pai/mãe que apenas acompanha
+
+O pai ou a mãe que não participar da atividade poderá permanecer no estabelecimento para acompanhar o menor e deverá ficar com ele durante toda a experiência.
+
+Esse adulto:
+- não precisa comprar ingresso de participante;
+- não ocupa vaga destinada à atividade;
+- não entra no cálculo de materiais da oficina;
+- deve ser identificado no cadastro do menor e considerado na ocupação física do espaço, conforme o limite e as regras do estabelecimento parceiro.
+
+As proprietárias ainda precisam confirmar se haverá taxa de permanência ou outra condição específica definida pelo parceiro. O software deverá permitir registrar essa orientação no evento, caso exista.
