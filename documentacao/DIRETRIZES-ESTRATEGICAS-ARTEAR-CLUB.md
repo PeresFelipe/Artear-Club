@@ -549,15 +549,15 @@ Essa condição não concede participação na oficina, não consome materiais e
 
 ## 22. Troca de participante após a compra
 
-**Origem:** prazo de 24 horas e gratuidade definidos pelo fornecedor durante a descoberta; critérios adicionais são recomendações para aprovação das proprietárias.
+**Origem:** gratuidade, quantidade ilimitada dentro do prazo e configuração do prazo por evento definidos pelo fornecedor durante a descoberta.
 
-Foi definida a possibilidade de substituir o participante associado a um ingresso já pago, desde que a alteração seja solicitada **até 24 horas antes do horário de início do evento**.
+Foi definida a possibilidade de substituir o participante associado a um ingresso já pago quantas vezes forem necessárias, desde que a alteração seja solicitada antes do prazo limite configurado pelas proprietárias para aquele evento. O prazo padrão será **24 horas antes do horário de início**.
 
 A troca altera a pessoa que participará, não o evento, a data, o horário, a quantidade de ingressos ou as condições comerciais da compra.
 
 ### 22.1 Critérios recomendados
 
-- Permitir uma troca por ingresso como regra padrão.
+- Permitir **trocas ilimitadas por ingresso** enquanto a janela de alteração estiver aberta.
 - Exigir que o novo participante preencha todos os campos obrigatórios vigentes: nome completo, CPF, data de nascimento e telefone; e-mail permanece opcional.
 - Executar novamente a validação cadastral de CPF + data de nascimento do novo participante, conforme o mecanismo contratado e disponível.
 - Manter a mesma vaga, ingresso e valor já pago. A troca de participante será gratuita na versão inicial, sem cobrança adicional.
@@ -570,13 +570,13 @@ A troca altera a pessoa que participará, não o evento, a data, o horário, a q
 
 ### 22.2 Prazo específico por evento
 
-O prazo padrão proposto é T-24 horas (24 horas antes do início). Para atividades que exigem compra antecipada de materiais, preparação personalizada ou envio de informações a fornecedores, recomenda-se permitir que as proprietárias configurem um prazo maior, por exemplo T-48 ou T-72 horas.
+O prazo padrão será T-24 horas (24 horas antes do início), mas as proprietárias poderão personalizá-lo por evento. Para atividades que exigem compra antecipada de materiais, preparação personalizada ou envio de informações a fornecedores, poderão configurar um limite mais antecipado, por exemplo T-48 ou T-72 horas, ou outro intervalo adequado à operação.
 
-O prazo específico deve ser exibido antes da compra e na área de detalhes da reserva. Não permitir alteração depois do limite definido, salvo intervenção administrativa excepcional devidamente registrada.
+O sistema deverá calcular o limite a partir da data, hora e fuso do evento e exibir a regra aplicável antes da compra e na área de detalhes da reserva. O prazo aplicado a cada ingresso deverá ficar registrado no momento da compra. Uma mudança posterior na configuração do evento não deverá reduzir retroativamente o prazo já informado a compradores existentes; deverá valer para novas compras, salvo comunicação e concordância explícitas com os participantes afetados.
 
 ### 22.3 Após o prazo
 
-Como regra, a troca pelo cliente fica indisponível após o prazo. Uma administradora poderá avaliar exceções apenas quando houver viabilidade operacional e sem prejudicar materiais já adquiridos, segurança, regras do local ou demais participantes. A exceção não deve ser prometida como direito automático.
+Como regra, a troca pelo cliente fica indisponível após o prazo configurado para aquele ingresso. Uma administradora poderá avaliar exceções apenas quando houver viabilidade operacional e sem prejudicar materiais já adquiridos, segurança, regras do local ou demais participantes. A exceção não deve ser prometida como direito automático.
 
 ### 22.4 Separação entre troca e outras operações
 
@@ -594,14 +594,13 @@ Essas operações devem ter políticas separadas.
 A troca de participante será **gratuita na versão inicial**. Não haverá taxa de alteração nem cobrança adicional para substituir o participante dentro das regras e prazos vigentes.
 
 A arquitetura deverá permitir alterar a política futuramente sem reescrever o fluxo de troca. O modelo de domínio e as regras de negócio devem comportar configurações como:
-- quantidade de alterações gratuitas incluídas;
-- limite total de alterações por ingresso;
+- quantidade de alterações gratuitas incluídas ou limite total por ingresso, caso uma política comercial futura deixe de ser ilimitada;
 - valor de eventual taxa por alteração adicional;
 - prazo limite de solicitação;
 - regras específicas por evento ou categoria de ingresso;
 - eventual isenção ou cobrança definida por política comercial.
 
-Na primeira versão, a configuração efetiva será sempre gratuita. Não implementar agora tela de cobrança por troca, integração de pagamento adicional ou cálculo de taxas. Apenas evitar acoplar a regra de gratuidade de forma rígida e espalhada pelo código. Qualquer mudança futura dependerá de decisão comercial, comunicação clara antes da compra e atualização dos termos aplicáveis.
+Na primeira versão, a política efetiva será de trocas ilimitadas e gratuitas dentro do prazo configurado. Não implementar agora tela de cobrança por troca, integração de pagamento adicional ou cálculo de taxas. Apenas evitar acoplar a gratuidade e a quantidade ilimitada de forma rígida e espalhada pelo código; a política deverá ser representada por configuração extensível. Qualquer mudança futura dependerá de decisão comercial, comunicação clara antes da compra e atualização dos termos aplicáveis.
 
-A quantidade máxima de trocas por ingresso permanece como critério recomendado a aprovar, não como decisão comercial já confirmada.
+Não haverá quantidade máxima de trocas na versão inicial enquanto a janela estiver aberta.
 
