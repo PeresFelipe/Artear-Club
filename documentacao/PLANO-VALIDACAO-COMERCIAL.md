@@ -670,3 +670,60 @@ Exibir um logotipo não deve conceder automaticamente acesso administrativo ao p
 - Alterações no cadastro de um evento não modificam indevidamente outros eventos.
 - Rascunho, publicação, pausa e encerramento de inscrições são estados distintos.
 
+
+
+## 20. Modelo de parceria com estabelecimentos
+
+**Origem:** esclarecimento do fornecedor durante a descoberta.
+
+O parceiro, no formato descrito até aqui:
+1. cede ou disponibiliza o espaço onde a experiência acontece;
+2. oferece ou participa de um benefício de consumação vinculado ao ingresso, com valores exemplificados de R$ 10 ou R$ 20;
+3. recebe visibilidade de sua marca no site do Artear.
+
+Não foi identificada necessidade atual de o parceiro operar a plataforma, cadastrar eventos ou acessar dados de clientes. Não construir portal de parceiros nem permissões administrativas para terceiros sem uma necessidade futura confirmada.
+
+### 20.1 Presença do parceiro no site
+
+Investigar uma área pública de parceiros, gerenciada pelas proprietárias, que possa apresentar:
+- logo e nome;
+- breve texto institucional;
+- site ou redes sociais;
+- tipo de parceria;
+- imagens autorizadas;
+- eventos relacionados, quando fizer sentido.
+
+Além dessa vitrine, a página do evento poderá destacar o parceiro anfitrião e explicar sua participação. A interface deverá preservar a hierarquia da marca Artear e apresentar a marca parceira com o destaque combinado.
+
+### 20.2 Benefício de consumação associado ao ingresso
+
+A oferta mencionada prevê que o participante, ao comprar o ingresso, receba um valor de consumação no parceiro (exemplos: R$ 10 ou R$ 20). O formato exato ainda precisa ser validado.
+
+Antes de desenvolver um cupom, voucher ou carteira de crédito, esclarecer:
+- O valor é pago pelo cliente junto com o ingresso ou concedido como cortesia?
+- Quem assume o custo: Artear, parceiro ou ambos?
+- O benefício é por ingresso, por participante ou por reserva?
+- É um crédito em reais abatido da conta, um desconto ou um item incluído?
+- O cliente precisa consumir acima do valor para utilizá-lo?
+- Pode ser dividido em mais de um consumo ou utilizado uma única vez?
+- Existe validade, horário ou categoria de produto elegível?
+- Como o parceiro reconhece o participante e impede reutilização indevida?
+- Como Artear e parceiro registram e conciliam os benefícios utilizados e não utilizados?
+
+Até essas regras serem respondidas, a consumação deve ser tratada como condição comercial a esclarecer, não como uma funcionalidade já especificada.
+
+### 20.3 Hipótese de experiência digital
+
+Caso as regras sejam compatíveis, a plataforma poderá exibir o benefício na página do evento e na confirmação da reserva. O resgate pode ser feito por um código individual, QR Code ou outro método simples, desde que as partes concordem com o processo e com a conciliação.
+
+A solução deve evitar prometer um benefício que o estabelecimento não reconheça ou que o participante não consiga resgatar.
+
+### 20.4 Critérios iniciais de aceite a validar
+
+- As proprietárias conseguem adicionar, editar, ordenar e ocultar parceiros na vitrine pública.
+- A página de um evento consegue identificar o parceiro relacionado.
+- As marcas são exibidas conforme autorização e orientação visual.
+- O benefício de consumação tem regras e condições explícitas na página e na confirmação do participante.
+- O método de resgate impede reutilização quando a regra exigir uso único.
+- As informações de resgate e conciliação são acessíveis apenas a quem precisa delas.
+
