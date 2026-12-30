@@ -606,32 +606,60 @@ Não haverá quantidade máxima de trocas na versão inicial enquanto a janela e
 
 ## 26. Cancelamento pela organização, reagendamento e crédito futuro
 
-**Origem:** decisão informada pelo fornecedor durante a descoberta. A política deverá ser validada com as proprietárias e revisada à luz das obrigações legais e dos meios de pagamento escolhidos.
+**Origem:** diretriz escolhida pelo fornecedor da solução durante a descoberta, para validação formal com as proprietárias antes da publicação dos termos comerciais e da implementação definitiva.
 
-### 26.1 Regra definida para cancelamento pela organização
+### 26.1 Regra definida como direção de produto para cancelamento pela organização
 
-Quando o Artear Club cancelar um evento por decisão da organização, a regra definida nesta descoberta é **devolver integralmente o valor pago pelo cliente**. O cancelamento não deve deixar o participante sem informação sobre a situação da reserva e sobre o procedimento de devolução.
+Quando o Artear Club cancelar um evento por decisão da organização, o participante deverá poder escolher entre duas alternativas:
 
-Esta decisão trata do cancelamento realizado pela organização. Não define, por si só, a política para desistência ou cancelamento solicitado pelo próprio cliente, que deverá ser discutida separadamente.
+1. **Reembolso integral:** receber de volta todo o valor pago pela reserva, pelo meio de devolução definido na operação.
+2. **Crédito para uma experiência futura:** manter o valor integral pago como saldo vinculado ao seu cadastro, para utilizar quando uma nova experiência for publicada.
+
+A escolha pertence ao cliente. O crédito não será imposto nem aplicado automaticamente no lugar do reembolso. O valor do crédito deverá corresponder ao valor integral pago na compra cancelada; não está prevista bonificação adicional nesta decisão.
+
+Esta diretriz trata do cancelamento iniciado pela organização. Não define a política para desistência ou cancelamento solicitado pelo próprio cliente, que deverá ser discutida separadamente. A política deverá ser validada com as proprietárias e revisada à luz das obrigações legais e dos meios de pagamento escolhidos.
 
 ### 26.2 Crédito para uma experiência futura
 
-Também foi apontada a necessidade de permitir que o valor pago seja aproveitado em outra experiência futura. Como a operação atualmente trabalha com um evento por vez, não se deve presumir que já exista outra data ou evento disponível no momento do cancelamento.
+Como a operação atualmente trabalha com um evento por vez, pode não existir outra experiência publicada no momento do cancelamento. Por isso, se o cliente escolher o crédito, ele deverá permanecer registrado no cadastro, sem exigir a escolha imediata de uma nova data ou experiência.
 
-A solução recomendada é registrar um **crédito associado ao cliente**, correspondente ao valor elegível da compra original, para que possa ser utilizado quando uma nova experiência for publicada. O crédito deve permanecer rastreável à reserva e ao cancelamento que o originaram.
-
-O crédito deve ser uma alternativa escolhida pelo cliente, e não uma substituição automática da devolução em dinheiro. A implementação e os termos finais precisam respeitar a legislação aplicável e ser aprovados pelas proprietárias. A decisão de oferecer crédito não deve ser interpretada como autorização para impedir o reembolso devido.
+O crédito deve ser um registro financeiro rastreável à reserva e ao cancelamento que o originaram, com titular, valor, data de concessão, saldo e histórico de movimentações. Quando uma nova experiência for publicada, o cliente poderá consultar e utilizar o saldo conforme as condições que forem aprovadas.
 
 ### 26.3 Fluxo recomendado
 
 1. A administradora cancela o evento e informa o motivo e a data da decisão.
-2. O sistema identifica as reservas pagas e comunica os participantes afetados.
-3. O cliente recebe instruções claras para a devolução integral ou, caso prefira e essa opção seja oferecida, para manter o valor como crédito para uma experiência futura.
-4. Se optar pelo crédito, o sistema registra o saldo, a compra de origem, o titular, o valor, a data de concessão e o estado do crédito.
-5. Quando uma nova experiência for publicada, o cliente poderá consultar o saldo e utilizá-lo no pagamento, conforme as regras que forem aprovadas.
-6. O uso do crédito deve gerar histórico e reduzir o saldo disponível de forma consistente, sem duplicidade ou utilização acima do valor existente.
+2. O sistema identifica as reservas pagas e comunica individualmente os participantes afetados.
+3. O cliente recebe as duas alternativas: reembolso integral ou crédito pelo valor integral pago para uma experiência futura.
+4. O cliente registra sua escolha de forma explícita.
+5. Se escolher reembolso, a solicitação é encaminhada e acompanhada até o estado final informado pelo provedor de pagamento.
+6. Se escolher crédito, o sistema registra o saldo, a compra de origem, o titular, o valor, a data de concessão e o estado do crédito.
+7. Quando uma nova experiência for publicada, o cliente poderá consultar o saldo e utilizá-lo no pagamento, conforme as regras aprovadas.
+8. O uso do crédito gera histórico e reduz o saldo disponível de forma consistente, sem duplicidade ou utilização acima do valor existente.
 
-Como ainda não existem eventos futuros simultaneamente disponíveis, o crédito não deve depender da escolha imediata de uma nova data. Deve poder aguardar a publicação da próxima experiência, respeitando uma política de validade que ainda precisa ser decidida.
+A escolha deve ficar registrada para evitar que a mesma compra gere simultaneamente reembolso e crédito. A implementação também deve permitir corrigir uma escolha ou tratar exceções apenas por procedimento administrativo auditado, sem criar dupla compensação.
+
+### 26.4 Implicações para a solução
+
+- Apresentar as duas alternativas ao cliente afetado pelo cancelamento da organização.
+- Registrar a escolha explícita do cliente, data e versão dos termos apresentados.
+- Relacionar reembolso ou crédito à reserva e ao pagamento originais.
+- Manter estados separados para reembolso solicitado, em processamento, concluído ou com falha, conforme a capacidade do provedor.
+- Criar um registro de crédito com saldo, origem, titular, movimentações e situação; não tratar o crédito apenas como um código manual sem rastreabilidade.
+- Impedir reembolso e concessão/uso duplicado do mesmo valor.
+- Comunicar o cliente e disponibilizar o histórico da solução aplicada.
+- Não presumir que o fornecedor do software fará o atendimento, decidirá exceções ou financiará reembolsos; responsabilidades operacionais e financeiras devem estar contratualmente definidas.
+
+### 26.5 Pontos ainda pendentes
+
+- Qual será a validade do crédito e a partir de qual data será contada?
+- O crédito poderá ser usado parcialmente, mantendo o saldo restante?
+- Será permitido somar mais de um crédito em uma compra?
+- O crédito será pessoal e intransferível ou poderá ser utilizado por outra pessoa?
+- Se a nova experiência custar mais, o cliente pagará a diferença? Se custar menos, o saldo restante será mantido?
+- Qual será o meio e o prazo operacional de devolução, de acordo com o meio de pagamento original e o provedor contratado?
+- Como tratar eventos cancelados por impossibilidade do espaço parceiro ou por força maior, sem presumir que todas as causas tenham o mesmo tratamento?
+
+Esses pontos não estão decididos e não devem ser implementados como regras comerciais definitivas antes da validação com as proprietárias e da revisão jurídica/contábil pertinente.
 
 ### 26.4 Implicações para a solução
 
