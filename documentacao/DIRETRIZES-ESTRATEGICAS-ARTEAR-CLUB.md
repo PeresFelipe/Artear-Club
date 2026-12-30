@@ -661,29 +661,7 @@ A escolha deve ficar registrada para evitar que a mesma compra gere simultaneame
 
 Esses pontos não estão decididos e não devem ser implementados como regras comerciais definitivas antes da validação com as proprietárias e da revisão jurídica/contábil pertinente.
 
-### 26.4 Implicações para a solução
 
-- Distinguir cancelamento pela organização de desistência solicitada pelo cliente.
-- Manter registro do motivo, responsável, data e evento afetado.
-- Relacionar cada reembolso ou crédito à reserva e ao pagamento originais.
-- Manter estados separados para reembolso solicitado, em processamento, concluído ou com falha, conforme a capacidade do provedor de pagamento.
-- Criar um registro de crédito com saldo, origem, titular, movimentações e situação; não tratar o crédito apenas como um código manual sem rastreabilidade.
-- Impedir reembolso e concessão/uso duplicado do mesmo valor.
-- Comunicar o cliente e disponibilizar o histórico da solução aplicada.
-- Não presumir que o fornecedor do software fará o atendimento, decidirá exceções ou financiará reembolsos; responsabilidades operacionais e financeiras devem estar contratualmente definidas.
-
-### 26.5 Pontos ainda pendentes
-
-- O cliente poderá escolher entre reembolso e crédito, ou as proprietárias pretendem oferecer crédito apenas em situações específicas?
-- O crédito terá validade? Qual prazo e a partir de qual data será contado?
-- O crédito poderá ser usado parcialmente e o saldo restante permanecerá disponível?
-- Será permitido somar mais de um crédito em uma compra?
-- O crédito será pessoal e intransferível ou poderá ser utilizado por outra pessoa?
-- Se a nova experiência custar mais, o cliente pagará a diferença? Se custar menos, o saldo restante será mantido?
-- Qual será o meio e o prazo operacional de devolução, de acordo com o meio de pagamento original e o provedor contratado?
-- Como tratar eventos cancelados por impossibilidade do espaço parceiro ou por força maior, sem presumir que todas as causas tenham o mesmo tratamento?
-
-Esses pontos não estão decididos e não devem ser implementados como regras comerciais definitivas antes da validação com as proprietárias e da revisão jurídica/contábil pertinente.
 
 ## 27. Configuração do evento, alterações e histórico de regras
 
