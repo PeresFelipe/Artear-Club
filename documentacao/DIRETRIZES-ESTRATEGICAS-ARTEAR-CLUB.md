@@ -493,3 +493,32 @@ O CPF não deve aparecer em páginas públicas, links compartilháveis, mensagen
 
 A obrigatoriedade final do CPF deve ser acompanhada de finalidade documentada e informação transparente ao titular. A definição da base legal, prazo de retenção e política de privacidade deve ser feita pelas proprietárias com orientação jurídica/contábil apropriada.
 
+
+
+## 21. Participação de menores de idade
+
+**Origem:** decisão informada pelo fornecedor durante a descoberta.
+
+Menores de 18 anos poderão participar das experiências, mas **não poderão comparecer desacompanhados: deverão estar acompanhados pelos pais durante a experiência**.
+
+### 21.1 Implicações para a inscrição
+
+- A data de nascimento obrigatória permite identificar se o participante é menor de 18 anos na data do evento.
+- A inscrição de menor deve sinalizar claramente a exigência de acompanhamento dos pais antes da finalização.
+- O fluxo deve identificar o adulto que acompanhará o menor e registrar os dados necessários para contato e conferência operacional.
+- Se o responsável também for participante da atividade, deverá ter sua própria vaga e cadastro de participante.
+- Se o adulto apenas acompanhar e não participar, a regra de acesso, capacidade do espaço e necessidade (ou não) de ingresso ainda precisa ser definida com as proprietárias.
+- O sistema não deve permitir concluir uma inscrição de menor sem que o procedimento de acompanhamento exigido esteja atendido.
+
+### 21.2 Pontos operacionais e de proteção a definir
+
+- Se basta a presença de um dos pais ou se há situações específicas que exigem ambos.
+- Se será aceito responsável legal diferente dos pais e como comprovar essa condição.
+- Se o adulto acompanhante precisa comprar ingresso quando não participar da oficina.
+- Como registrar a relação entre menor e acompanhante e quais dados mínimos do adulto serão coletados.
+- Como a equipe verificará a presença do acompanhante no dia do evento.
+- Se haverá idade mínima específica para algumas atividades, definida individualmente no cadastro do evento.
+- Como obter e registrar autorizações necessárias para participação e tratamento de dados de menores.
+
+A exigência geral de acompanhamento pelos pais está definida; os detalhes de cadastro, ingresso, verificação e eventuais exceções permanecem pendentes de decisão das proprietárias.
+
