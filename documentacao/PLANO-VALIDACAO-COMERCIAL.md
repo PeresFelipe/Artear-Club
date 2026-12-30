@@ -1122,3 +1122,45 @@ No momento da compra, guardar uma versão identificável das condições essenci
 - Validar a versão das políticas que deverá ser preservada em cada compra.
 - Testar que editar o evento não altera retroativamente o valor, prazo de troca ou regras aceitas por reservas existentes.
 
+## 28. Check-in, saída antecipada e contato com as responsáveis
+
+**Status:** proposta operacional discutida com o fornecedor; confirmar com as proprietárias e validar juridicamente antes do lançamento.
+
+### 28.1 Comportamento proposto para o cliente
+
+- Antes do check-in, aplicar a política de cancelamento que vier a ser aprovada e exibida antes da compra.
+- Depois do check-in, desabilitar o cancelamento automático/self-service na área do cliente.
+- Manter na mesma área um caminho direto, fácil de localizar e sem etapas desnecessárias para **solicitar cancelamento ou falar com as responsáveis**. O contato oficial será configurado pelas proprietárias.
+- Encaminhar a solicitação às responsáveis; não realizar reembolso proporcional automático por saída antecipada voluntária.
+- Não rejeitar automaticamente solicitações ou reclamações apenas pela existência do check-in.
+
+### 28.2 Materiais e saída antecipada
+
+- Tratar o preço como pacote único da experiência, incluindo os materiais descritos na oferta.
+- Não criar cobrança adicional de materiais quando alguém sair antes do fim.
+- Não calcular reembolso automático com base no tempo restante ou em uma parcela de materiais.
+- Registrar a ocorrência apenas se houver necessidade operacional e dentro dos recursos já existentes; a primeira versão não terá controle de horário de saída ou duração individual.
+- Encaminhar às responsáveis casos de falha, interrupção ou divergência entre a experiência entregue e a oferta, para avaliação individual.
+
+### 28.3 O que precisa ser confirmado antes do lançamento
+
+- Qual número/canal oficial será usado para o contato direto com as responsáveis?
+- O canal permitirá registrar claramente uma solicitação de cancelamento/arrependimento, e não apenas abrir uma conversa genérica?
+- Quem receberá e responderá às solicitações e qual procedimento interno será seguido?
+- Qual política será aplicada às desistências antes do check-in?
+- A assessoria jurídica confirma a aplicação ou não do art. 16 do Decreto nº 13.108/2026 às experiências do Artear e revisa o fluxo pós-check-in à luz do art. 49 do CDC?
+- Os textos da página de compra, da reserva e do contato deixam claro o que é automático e o que será tratado pelas responsáveis, sem sugerir renúncia a direitos legais?
+
+### 28.4 Evidências e critérios de aceite
+
+- O check-in grava participante, data/hora e responsável.
+- Após check-in, a ação de cancelamento automático deixa de estar disponível.
+- O canal direto para solicitação/contato continua visível, acessível e funcional.
+- A solicitação pode ser encaminhada às responsáveis sem obrigar o cliente a procurar um contato por conta própria.
+- Não existe estorno proporcional automático, cobrança extra de materiais ou marcação automática de participação integral.
+- O sistema não rejeita automaticamente reclamações por falha na experiência.
+- Os termos e o fluxo foram revisados juridicamente antes de serem publicados.
+
+**Referências para revisão jurídica:**
+- [Código de Defesa do Consumidor — art. 49](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm).
+- [Decreto nº 13.108/2026 — arts. 1º e 16](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
