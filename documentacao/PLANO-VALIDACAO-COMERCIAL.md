@@ -860,3 +860,77 @@ A equipe deve conseguir visualizar por que uma vaga está indisponível e quando
 - Como será tratada uma pessoa que abandona várias tentativas de compra legítimas?
 - Quem pode liberar manualmente uma retenção e como essa ação será auditada?
 
+
+
+## 23. Campos de cadastro por participante e privacidade
+
+**Origem:** proposta do fornecedor durante a descoberta; necessidade de confirmar finalidade e adequação da coleta com as proprietárias.
+
+### 23.1 Campos propostos
+
+| Campo | Obrigatório? | Regra inicial |
+|---|---|---|
+| Nome completo | Sim | Exigido para cada participante |
+| CPF | Sim, conforme proposta a validar | Validar formato e dígitos; esclarecer finalidade para exigir e eventual verificação externa |
+| Telefone | Sim | Exigido para cada participante |
+| E-mail | Não | Opcional; não bloquear a compra se estiver vazio |
+
+Cada vaga deve ter seu próprio participante. Uma compra para várias pessoas exige os dados obrigatórios de cada uma. O comprador/responsável pelo pagamento deve ser registrado separadamente quando não for também participante.
+
+### 23.2 Campos que não devem ser obrigatórios por padrão
+
+Não incluir como obrigatórios para todos os eventos:
+- endereço residencial;
+- RG ou cópia de documento;
+- data de nascimento;
+- gênero;
+- informações médicas ou de saúde;
+- contato de emergência.
+
+Campos adicionais devem ser configuráveis por evento apenas quando a atividade, faixa etária, segurança ou operação realmente exigirem. Informações de saúde são dados pessoais sensíveis e não devem ser coletadas por conveniência.
+
+### 23.3 O que significa “CPF real”
+
+A validação local deve:
+- aceitar o formato com ou sem pontuação;
+- normalizar para armazenar o número de forma consistente;
+- validar quantidade de dígitos e dígitos verificadores;
+- rejeitar números estruturalmente inválidos e entradas obviamente incorretas.
+
+Essa validação não confirma situação cadastral nem titularidade do CPF. O serviço público de consulta da Receita Federal solicita CPF e data de nascimento; portanto, uma validação automatizada de titularidade/situação exigiria investigar outro fluxo ou fornecedor autorizado, sem presumir a existência de API pública disponível.
+
+A decisão de fazer validação externa precisa considerar finalidade, base legal, custo, segurança, retenção, compartilhamento e atrito no checkout. Não coletar data de nascimento exclusivamente para aparentar uma validação mais forte sem antes justificar a necessidade.
+
+### 23.4 Transparência e proteção
+
+Antes da finalização, o cliente deve ter acesso a um aviso de privacidade claro, explicando quais dados são coletados, para quais finalidades, quem é responsável, com quem podem ser compartilhados e como exercer seus direitos.
+
+Também devem ser definidos:
+- base legal adequada para cada finalidade;
+- prazo de guarda e descarte;
+- acesso administrativo por função;
+- mascaramento do CPF nas interfaces e exportações;
+- criptografia e proteção de credenciais;
+- trilha de auditoria para consultas e alterações relevantes;
+- política para incidentes e atendimento a solicitações de titulares.
+
+O fornecedor deverá tratar os dados sob instruções documentadas das proprietárias e com responsabilidades contratuais definidas. As proprietárias são, em princípio, quem decide finalidades e meios essenciais do tratamento; a definição formal dos papéis deve ser confirmada no contrato e na operação efetiva.
+
+### 23.5 Outros controles de formulário
+
+- Exigir aceite/ciência dos termos da reserva e da política de cancelamento antes da compra, com acesso aos textos vigentes.
+- Informar o aviso de privacidade no contexto da coleta.
+- Não misturar aceite operacional com autorização para marketing.
+- Caso o Artear queira usar imagem/voz dos participantes em divulgação, tratar a autorização em campo separado, opcional e claro, sem condicionar a compra à autorização de marketing.
+- Manter e-mail opcional, conforme orientação inicial; oferecer confirmação e orientações pelo telefone/canal de contato escolhido e validado.
+
+### 23.6 Pontos para confirmação das proprietárias
+
+1. Qual é a finalidade concreta de exigir CPF de todos os participantes?
+2. O CPF será utilizado para nota/recibo, conciliação, identificação, prevenção a fraude ou outra finalidade?
+3. É necessário verificar apenas os dígitos ou também situação cadastral/titularidade?
+4. O telefone obrigatório deve ser o telefone individual de cada participante ou pode ser o contato do comprador/responsável para participantes adicionais?
+5. Há eventos para menores de idade ou com restrição etária?
+6. Em quais eventos seria necessário coletar informações adicionais de segurança, alimentação ou acessibilidade?
+7. Qual canal deve receber confirmações quando o participante não informar e-mail?
+
