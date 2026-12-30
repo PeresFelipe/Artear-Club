@@ -1092,58 +1092,41 @@ Na primeira entrega, a política aplicada será de trocas ilimitadas e custo zer
 
 Qualquer futura cobrança deverá ser comunicada antes da compra e antes da confirmação da alteração, com preço, condições e aceite explícitos.
 
-## 26. Cancelamento pela organização, reembolso e crédito futuro
+## 26. Cancelamento de evento pela organização e reembolso integral
 
-**Status:** direção escolhida pelo fornecedor da solução; validar formalmente com as proprietárias e revisar os aspectos jurídicos, contábeis e operacionais antes da publicação dos termos.
+**Status:** decisão de produto registrada pelo fornecedor da solução; validar formalmente com as proprietárias e com o provedor de pagamento antes da publicação dos termos.
 
-### 26.1 Decisão registrada como direção de produto
+### 26.1 Decisão registrada
 
-Quando a organização cancelar um evento, o cliente deverá poder escolher entre:
+Quando o Artear Club cancelar um evento, os clientes com reservas pagas receberão **reembolso integral do valor efetivamente pago**.
 
-- **Reembolso integral:** receber de volta todo o valor pago pela reserva.
-- **Crédito futuro:** manter o valor integral pago como saldo vinculado ao seu cadastro, para utilizar quando uma nova experiência for publicada.
+Para esse cenário, haverá somente reembolso. Não oferecer crédito para eventos futuros, saldo no cadastro, carteira digital, cupom de compensação ou remarcação usando o valor da compra cancelada. O cliente não será obrigado a aceitar outra experiência em substituição ao dinheiro pago.
 
-A escolha deve ser explícita e pertence ao cliente. O crédito não será imposto nem aplicado automaticamente em lugar do reembolso. O valor do crédito corresponderá ao valor integral pago na compra cancelada; não foi definida bonificação adicional.
+Essa decisão não define a desistência iniciada pelo próprio cliente, que permanece como política separada e ainda não foi decidida.
 
-Essa regra se aplica ao cancelamento iniciado pelo Artear Club. A desistência iniciada pelo próprio cliente permanece como política separada e ainda não foi decidida.
+### 26.2 Fluxo e comportamento esperado
 
-### 26.2 Modelo de crédito
+1. A administradora registra o cancelamento, motivo e data.
+2. O sistema identifica todas as reservas afetadas e seus estados de pagamento.
+3. Os participantes são avisados individualmente sobre o cancelamento e o procedimento de devolução.
+4. Cada pagamento confirmado gera um registro de reembolso integral vinculado à transação original.
+5. O sistema acompanha o processamento, a conclusão ou eventual falha do reembolso por meio das informações disponíveis no provedor.
+6. O cliente recebe atualizações claras sobre o andamento e a conclusão da devolução.
 
-Como atualmente é realizado um evento por vez, pode não existir outra experiência publicada no momento do cancelamento. O crédito escolhido pelo cliente deverá, portanto, permanecer vinculado ao seu cadastro até que possa ser utilizado, sem exigir a escolha imediata de uma nova experiência. **O crédito não terá prazo de validade e não expirará automaticamente pela passagem do tempo; ficará disponível até ser utilizado.**
+Reservas ainda não pagas são canceladas sem gerar reembolso. O fluxo deve evitar que o cliente tenha de iniciar uma solicitação adicional apenas para receber o valor de volta após o cancelamento promovido pela organização.
 
-O crédito precisa ser um registro financeiro rastreável, associado à compra e ao cancelamento de origem, com titular, valor, saldo e histórico. Não deverá ser apenas uma anotação administrativa ou um cupom sem rastreabilidade.
+### 26.3 Validações e critérios de aceite
 
-### 26.3 Fluxo a validar
-
-1. Administradora registra o cancelamento e seu motivo.
-2. Sistema identifica as reservas e os pagamentos afetados.
-3. Participantes são comunicados individualmente.
-4. O cliente recebe as duas alternativas e registra sua escolha.
-5. Se escolher reembolso, a solicitação é acompanhada até o estado final informado pelo provedor de pagamento.
-6. Se escolher crédito, o sistema registra o saldo e o vínculo com a compra original.
-7. Quando uma nova experiência for publicada, o cliente poderá consultar e utilizar o saldo conforme as regras aprovadas.
-8. A utilização do crédito gera histórico e reduz o saldo de forma consistente.
-
-O sistema deverá impedir que uma mesma compra gere simultaneamente reembolso e crédito. A escolha e a alternativa executada precisam ficar registradas; qualquer correção excepcional deverá ser administrativa, justificada e auditada.
-
-### 26.4 Questões ainda pendentes
-
-- Será possível utilizar parte do saldo e preservar o restante?
-- Poderá combinar créditos de diferentes compras?
-- O crédito será transferível?
-- Se o novo evento custar mais ou menos que o crédito, como será tratada a diferença?
-- Qual será o procedimento e prazo operacional do reembolso em cada meio de pagamento?
-- Quais situações excepcionais exigem procedimento específico?
-
-### 26.5 Cuidados de validação e aceite
-
-- Submeter às proprietárias a política escolhida: cliente opta entre reembolso integral e crédito pelo valor integral pago.
-- Validar com orientação jurídica os termos exibidos antes da compra e a política para eventos cancelados ou alterados pela organização.
-- Validar com o provedor de pagamento os procedimentos, prazos, custos e estados de reembolso.
+- Confirmar com as proprietárias a regra de reembolso integral em cancelamento iniciado pelo Artear.
+- Definir o provedor, os meios suportados, os prazos e o procedimento para eventuais falhas.
+- Validar que todo reembolso está ligado à reserva e ao pagamento originais.
+- Impedir reembolsos duplicados e permitir conciliação com o provedor.
+- Garantir que nenhum saldo, crédito futuro, carteira ou cupom seja criado por esse fluxo.
+- Comunicar individualmente os clientes e registrar o histórico da operação.
 - Definir responsáveis financeiros e operacionais; o fornecedor do software não deve ser presumido como responsável por financiar ou aprovar reembolsos.
-- Testar prevenção de reembolso duplicado, crédito duplicado e uso do mesmo saldo acima do disponível.
+- Revisar os termos de compra e a política com orientação jurídica/contábil pertinente.
 
-A política de desistência iniciada pelo cliente permanece como assunto separado e ainda não foi decidida.
+A política de desistência iniciada pelo cliente permanece em aberto e deverá ser definida separadamente.
 
 ## 27. Edição do evento e proteção das condições já compradas
 
