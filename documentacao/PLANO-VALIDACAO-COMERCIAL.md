@@ -695,35 +695,28 @@ Investigar uma área pública de parceiros, gerenciada pelas proprietárias, que
 
 Além dessa vitrine, a página do evento poderá destacar o parceiro anfitrião e explicar sua participação. A interface deverá preservar a hierarquia da marca Artear e apresentar a marca parceira com o destaque combinado.
 
-### 20.2 Benefício de consumação associado ao ingresso
+### 20.2 Benefício opcional de consumação
 
-A oferta mencionada prevê que o participante, ao comprar o ingresso, receba um valor de consumação no parceiro (exemplos: R$ 10 ou R$ 20). O formato exato ainda precisa ser validado.
+O benefício não está presente em todas as parcerias. Quando houver essa condição em um evento, o participante recebe um crédito para consumir no estabelecimento parceiro no momento do evento, fornecido pelo próprio parceiro. Foram citados valores exemplificativos de R$ 10 ou R$ 20.
 
-Antes de desenvolver um cupom, voucher ou carteira de crédito, esclarecer:
-- O valor é pago pelo cliente junto com o ingresso ou concedido como cortesia?
-- Quem assume o custo: Artear, parceiro ou ambos?
-- O benefício é por ingresso, por participante ou por reserva?
-- É um crédito em reais abatido da conta, um desconto ou um item incluído?
-- O cliente precisa consumir acima do valor para utilizá-lo?
-- Pode ser dividido em mais de um consumo ou utilizado uma única vez?
-- Existe validade, horário ou categoria de produto elegível?
-- Como o parceiro reconhece o participante e impede reutilização indevida?
-- Como Artear e parceiro registram e conciliam os benefícios utilizados e não utilizados?
+O site precisa apenas comunicar que aquele evento inclui o bônus, exibindo seu valor e uma descrição clara. As proprietárias devem conseguir ativar/desativar essa informação por evento e informar o valor e o texto correspondente.
 
-Até essas regras serem respondidas, a consumação deve ser tratada como condição comercial a esclarecer, não como uma funcionalidade já especificada.
+Não desenvolver, neste escopo, carteira de crédito, cupom, voucher, QR Code, validação de resgate, controle de saldo ou conciliação de consumo. O benefício é entregue e administrado pelo parceiro durante o evento, fora da plataforma.
 
-### 20.3 Hipótese de experiência digital
 
-Caso as regras sejam compatíveis, a plataforma poderá exibir o benefício na página do evento e na confirmação da reserva. O resgate pode ser feito por um código individual, QR Code ou outro método simples, desde que as partes concordem com o processo e com a conciliação.
+### 20.3 Apresentação do benefício no site
 
-A solução deve evitar prometer um benefício que o estabelecimento não reconheça ou que o participante não consiga resgatar.
+Na página pública do evento, exibir o bônus somente quando estiver habilitado para aquela parceria/evento. A informação deve indicar o valor e explicar que o crédito é fornecido pelo estabelecimento parceiro no momento do evento.
+
+A plataforma não participa da concessão ou do resgate. As condições específicas que o participante precisa conhecer devem ser fornecidas pelas proprietárias e apresentadas no texto do evento.
+
 
 ### 20.4 Critérios iniciais de aceite a validar
 
 - As proprietárias conseguem adicionar, editar, ordenar e ocultar parceiros na vitrine pública.
 - A página de um evento consegue identificar o parceiro relacionado.
 - As marcas são exibidas conforme autorização e orientação visual.
-- O benefício de consumação tem regras e condições explícitas na página e na confirmação do participante.
-- O método de resgate impede reutilização quando a regra exigir uso único.
-- As informações de resgate e conciliação são acessíveis apenas a quem precisa delas.
-
+- O bônus de consumação pode ser ativado apenas nos eventos/parcerias em que existir.
+- O valor e a descrição do bônus são exibidos claramente na página pública do evento.
+- A comunicação deixa claro que o crédito é oferecido pelo parceiro e entregue no momento do evento.
+- A plataforma não promete administrar ou validar o resgate do crédito.
