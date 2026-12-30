@@ -720,3 +720,47 @@ A plataforma não participa da concessão ou do resgate. As condições específ
 - O valor e a descrição do bônus são exibidos claramente na página pública do evento.
 - A comunicação deixa claro que o crédito é oferecido pelo parceiro e entregue no momento do evento.
 - A plataforma não promete administrar ou validar o resgate do crédito.
+
+
+## 21. Redes sociais como vitrine principal e portfólio no site
+
+**Origem:** percepção compartilhada pelo fornecedor durante a descoberta.
+
+A expectativa atual é que as redes sociais sejam o principal canal de exposição e divulgação das experiências. No site, o Artear deseja apresentar fotos e demonstrações de eventos anteriores.
+
+### 21.1 Papel de cada canal — hipótese a validar
+
+| Canal | Papel esperado |
+|---|---|
+| Redes sociais | Descoberta, divulgação de eventos, relacionamento e atração de público |
+| Site institucional | Apresentar o Artear, mostrar experiências anteriores, exibir parceiros e transmitir confiança |
+| Página individual do evento | Reunir as informações oficiais, condições, disponibilidade e inscrição/compra em um endereço compartilhável |
+
+O site não deve depender exclusivamente das redes sociais. Também deve oferecer uma jornada completa para quem chega por busca, indicação ou link direto.
+
+### 21.2 Galeria de eventos anteriores
+
+Investigar uma área pública do tipo portfólio/galeria que permita às proprietárias:
+- cadastrar um registro de experiência realizada;
+- inserir fotos e vídeos de demonstração;
+- adicionar título, descrição curta, atividade e data, se desejarem;
+- associar o registro ao parceiro relacionado, quando fizer sentido;
+- selecionar uma imagem de capa;
+- organizar a ordem e os destaques;
+- publicar, editar ou ocultar o conteúdo sem intervenção técnica.
+
+A galeria deve ser visual, acolhedora e coerente com a identidade cozy do Artear, funcionando como demonstração do ambiente, das atividades e dos resultados produzidos.
+
+### 21.3 Privacidade e autorização de imagem
+
+Fotos ou vídeos com participantes identificáveis só devem ser publicados quando houver base/autorização adequada. O processo de publicação deve deixar essa responsabilidade clara para as administradoras. Deve ser possível remover ou substituir conteúdo quando necessário.
+
+### 21.4 Critérios iniciais de aceite a validar
+
+- As proprietárias conseguem adicionar, editar, ordenar e ocultar registros do portfólio.
+- Um registro pode conter uma ou mais fotos e, quando suportado, vídeos.
+- Os registros podem ser associados a eventos e parceiros, sem obrigatoriedade.
+- A galeria funciona bem em telas móveis e mantém carregamento eficiente.
+- Conteúdos sem autorização adequada não devem ser publicados.
+- Páginas individuais de eventos podem ser compartilhadas diretamente nas redes sociais.
+
