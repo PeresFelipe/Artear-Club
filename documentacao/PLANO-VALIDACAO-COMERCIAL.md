@@ -1011,19 +1011,19 @@ Esse adulto não compra ingresso de participante, não ocupa uma vaga destinada 
 
 ## 25. Política de troca de participante
 
-**Origem:** prazo de 24 horas e gratuidade inicial informados pelo fornecedor; critérios adicionais são recomendações para aprovação das proprietárias.
+**Origem:** gratuidade, quantidade ilimitada dentro do prazo e configuração do prazo por evento informados pelo fornecedor.
 
 ### 25.1 Prazo definido
 
-O participante de um ingresso pago poderá ser substituído até **24 horas antes do horário de início do evento**. O prazo é calculado pelo horário exato cadastrado para o evento.
+O participante de um ingresso pago poderá ser substituído quantas vezes forem necessárias enquanto a janela estiver aberta. O prazo padrão de encerramento será **24 horas antes do horário de início**, mas as proprietárias poderão personalizá-lo para cada evento. O limite será calculado pelo horário exato cadastrado para o evento.
 
 ### 25.2 Gratuidade definida para a versão inicial
 
-A troca de participante será gratuita na versão inicial. Não haverá taxa por alteração nem cobrança adicional para substituir o participante dentro do prazo e das regras vigentes.
+A troca de participante será ilimitada e gratuita na versão inicial, desde que solicitada antes do prazo configurado para o evento. Não haverá taxa por alteração nem cobrança adicional.
 
 ### 25.3 Critérios recomendados para aprovação
 
-1. Limitar a uma troca por ingresso, para preservar previsibilidade operacional. Essa quantidade ainda precisa ser aprovada pelas proprietárias.
+1. Permitir trocas ilimitadas por ingresso enquanto a janela estiver aberta. A plataforma deverá manter registro de auditoria de cada alteração, sem impor limite de quantidade nesta versão.
 2. Exigir todos os dados obrigatórios do novo participante: nome completo, CPF, data de nascimento e telefone; e-mail opcional.
 3. Reexecutar a validação de CPF + data de nascimento do substituto, conforme serviço de validação disponível.
 4. Manter o ingresso, o evento, a data, o horário e o valor original; a troca não altera o comprador/pagador.
@@ -1034,19 +1034,20 @@ A troca de participante será gratuita na versão inicial. Não haverá taxa por
 9. Enviar nova confirmação com os dados atualizados e informar que a confirmação anterior foi substituída.
 10. Atualizar lista de participantes, contagem para compra/preparo de materiais e dados usados no check-in.
 
-### 25.4 Prazo antecipado configurável
+### 25.4 Prazo configurável por evento
 
-O prazo padrão será 24 horas antes do início. Para eventos que exijam compra antecipada de materiais ou preparação personalizada, recomenda-se permitir prazo maior por evento, como 48 ou 72 horas antes.
+O padrão será 24 horas antes do início, mas as proprietárias poderão definir o prazo limite de troca para cada evento. Para experiências com materiais personalizados, compras antecipadas ou preparação específica, poderão escolher um prazo mais antecipado, como 48 ou 72 horas, ou outro intervalo adequado.
 
 A configuração deve:
-- ser feita pelas proprietárias no cadastro do evento;
-- nunca permitir prazo menor que 24 horas para troca pelo cliente, se a regra geral de 24 horas for mantida como limite mínimo;
-- ser apresentada antes da compra e na confirmação da reserva;
-- calcular o limite com base na data, hora e fuso do evento.
+- ser editável pelas proprietárias no cadastro do evento;
+- ser calculada com base na data, hora e fuso do evento;
+- ser exibida antes da compra e nos detalhes da reserva;
+- ficar registrada como política aplicada ao ingresso no momento da compra;
+- não ser reduzida retroativamente para compras já realizadas por uma simples alteração de configuração; mudanças posteriores devem valer para novas compras, salvo comunicação e concordância explícitas com participantes afetados.
 
 ### 25.5 Exceções após o prazo
 
-Após o limite, a troca pelo cliente fica bloqueada. Uma administradora poderá avaliar uma exceção manual quando houver viabilidade operacional, registrando justificativa e responsável. A exceção não é garantida e não deve contrariar requisitos de segurança, materiais, lotação ou política do parceiro.
+Após o limite configurado para o ingresso, a troca pelo cliente fica bloqueada. Uma administradora poderá avaliar uma exceção manual quando houver viabilidade operacional, registrando justificativa e responsável. A exceção não é garantida e não deve contrariar requisitos de segurança, materiais, lotação ou política do parceiro.
 
 ### 25.6 O que a troca não altera
 
@@ -1061,7 +1062,10 @@ Alterações de evento/data, cancelamento, reembolso ou crédito devem ter regra
 
 ### 25.7 Critérios de aceite a validar
 
-- O sistema calcula o limite de troca pelo horário exato do evento.
+- O sistema calcula o limite de troca pelo horário exato do evento e pela política registrada para o ingresso.
+- As proprietárias podem configurar o prazo por evento, com padrão de 24 horas.
+- A política comunicada ao comprador não é reduzida retroativamente por alterações posteriores.
+- O cliente consegue realizar trocas ilimitadas enquanto a janela estiver aberta.
 - A troca é bloqueada após o limite configurado.
 - O novo participante passa por todos os campos e validações obrigatórias.
 - As regras de menor de idade são aplicadas ao substituto.
@@ -1074,16 +1078,16 @@ Alterações de evento/data, cancelamento, reembolso ou crédito devem ter regra
 
 ### 25.8 Preparação técnica para possível política futura de cobrança
 
-Embora a troca seja gratuita na versão inicial, a implementação não deve depender de uma regra fixa de custo zero espalhada pelo código.
+Embora a troca seja ilimitada e gratuita na versão inicial, a implementação não deve depender de uma regra fixa de gratuidade ou quantidade ilimitada espalhada pelo código.
 
 A modelagem deve permitir, futuramente e mediante decisão comercial:
-- quantidade de trocas incluídas sem custo;
+- políticas com quantidade de trocas gratuitas incluídas;
 - limite total de trocas por ingresso;
 - taxa para alterações adicionais;
 - preço definido por evento ou categoria de ingresso;
 - prazo limite variável por evento;
 - isenções e exceções administrativas.
 
-Na primeira entrega, a política aplicada deve resultar sempre em custo zero. Não desenvolver checkout adicional, cobrança, estorno ou integração financeira para troca neste momento. A preparação técnica deve se limitar a uma política configurável e extensível, sem antecipar complexidade desnecessária.
+Na primeira entrega, a política aplicada será de trocas ilimitadas e custo zero dentro do prazo configurado. Não desenvolver checkout adicional, cobrança, estorno ou integração financeira para troca neste momento. A preparação técnica deve se limitar a uma política configurável e extensível, sem antecipar complexidade desnecessária.
 
 Qualquer futura cobrança deverá ser comunicada antes da compra e antes da confirmação da alteração, com preço, condições e aceite explícitos.
