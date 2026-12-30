@@ -199,9 +199,9 @@ Outros conceitos:
 1. Acessa o site por celular ou computador.
 2. Visualiza experiências em destaque e próximas datas.
 3. Filtra/consulta o calendário.
-4. Abre uma experiência e entende atividade, duração, preço, materiais, classificação indicativa (se aplicável), o que está incluso e o que precisa levar.
+4. Abre uma experiência e entende atividade, duração, preço, materiais, a exigência de participação exclusiva para maiores de 18 anos, o que está incluso e o que precisa levar.
 5. Escolhe uma sessão com vagas disponíveis.
-6. Informa quantidade de vagas e dados necessários dos participantes.
+6. Informa quantidade de vagas e os dados necessários de cada participante; o sistema valida a idade mínima de 18 anos na data da experiência.
 7. Faz login/cadastro ou se identifica antes de concluir a reserva.
 8. Confere resumo, política de cancelamento e valor total.
 9. Inicia pagamento.
@@ -352,6 +352,7 @@ Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar
 | RF-023 | Lista de espera | P2 |
 | RF-024 | Integração OAuth bidirecional com Google Calendar | P2 |
 | RF-025 | Cupons, campanhas e automações avançadas | P2 |
+| RF-026 | Restringir inscrições e participação a pessoas com 18 anos ou mais na data da experiência | P0 |
 
 ---
 
@@ -441,7 +442,7 @@ A modelagem abaixo é conceitual e deve ser refinada em um diagrama lógico e mi
 | `venues` | Locais físicos | id, nome, endereço, CEP, complemento, referência, link de mapa |
 | `sessions` | Data/ocorrência da experiência | id, experience_id, venue_id, início, fim, capacidade, preço, status, instruções |
 | `bookings` | Reserva de vagas | id, código público aleatório, customer_id, session_id, quantidade, total, status, expires_at |
-| `booking_attendees` | Participantes da reserva | id, booking_id, nome (quando necessário), status de check-in |
+| `booking_attendees` | Participantes da reserva | id, booking_id, nome, CPF, data_nascimento, telefone, status de check-in |
 | `payment_attempts` | Tentativas/cobranças | id, booking_id, provedor, referência externa, método, valor, status, expiração, paid_at |
 | `payment_events` | Eventos recebidos do provedor | id, payment_attempt_id, referência do evento, tipo, recebido_em, processado_em |
 | `payment_evidence` | Comprovantes submetidos manualmente | id, booking_id, arquivo privado, status de análise, reviewed_by, reviewed_at |
