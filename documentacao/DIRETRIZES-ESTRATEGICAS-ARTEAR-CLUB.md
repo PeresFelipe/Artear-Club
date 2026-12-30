@@ -584,7 +584,7 @@ A troca de participante não deve:
 - transferir a compra para outro evento ou data;
 - alterar o número de vagas;
 - alterar automaticamente o comprador ou pagador;
-- gerar crédito, reembolso ou nova cobrança;
+- gerar reembolso ou nova cobrança;
 - dispensar validações de identidade cadastral, idade e acompanhamento de menor.
 
 Essas operações devem ter políticas separadas.
@@ -604,63 +604,50 @@ Na primeira versão, a política efetiva será de trocas ilimitadas e gratuitas 
 
 Não haverá quantidade máxima de trocas na versão inicial enquanto a janela estiver aberta.
 
-## 26. Cancelamento pela organização, reagendamento e crédito futuro
+## 26. Cancelamento de evento pela organização e reembolso integral
 
-**Origem:** diretriz escolhida pelo fornecedor da solução durante a descoberta, para validação formal com as proprietárias antes da publicação dos termos comerciais e da implementação definitiva.
+**Origem:** decisão do fornecedor da solução durante a descoberta; deverá ser validada formalmente com as proprietárias e refletida nos termos de compra.
 
-### 26.1 Regra definida como direção de produto para cancelamento pela organização
+### 26.1 Regra definida
 
-Quando o Artear Club cancelar um evento por decisão da organização, o participante deverá poder escolher entre duas alternativas:
+Quando o Artear Club cancelar um evento por decisão da organização, os clientes com reservas pagas terão direito ao **reembolso integral do valor efetivamente pago** pela reserva.
 
-1. **Reembolso integral:** receber de volta todo o valor pago pela reserva, pelo meio de devolução definido na operação.
-2. **Crédito para uma experiência futura:** manter o valor integral pago como saldo vinculado ao seu cadastro, para utilizar quando uma nova experiência for publicada.
+Esta será a única alternativa oferecida pela plataforma para esse cenário. Não haverá crédito para experiências futuras, saldo armazenado no cadastro, carteira, cupom de compensação ou conversão da compra cancelada em remarcação. O cliente não deverá ser direcionado a aceitar uma experiência futura em substituição ao reembolso.
 
-A escolha pertence ao cliente. O crédito não será imposto nem aplicado automaticamente no lugar do reembolso. O valor do crédito deverá corresponder ao valor integral pago na compra cancelada; não está prevista bonificação adicional nesta decisão.
+A regra se aplica ao cancelamento iniciado pela organização. A política para desistência ou cancelamento solicitado pelo próprio cliente permanece separada e ainda precisa ser definida.
 
-Esta diretriz trata do cancelamento iniciado pela organização. Não define a política para desistência ou cancelamento solicitado pelo próprio cliente, que deverá ser discutida separadamente. A política deverá ser validada com as proprietárias e revisada à luz das obrigações legais e dos meios de pagamento escolhidos.
+### 26.2 Fluxo recomendado
 
-### 26.2 Crédito para uma experiência futura
+1. Uma administradora autorizada registra o cancelamento do evento, seu motivo e a data da decisão.
+2. O sistema identifica as reservas afetadas e distingue pagamentos confirmados de pagamentos pendentes, falhos ou ainda não realizados.
+3. Os clientes afetados são comunicados individualmente, com informação clara sobre o cancelamento e o procedimento de reembolso.
+4. Para cada reserva efetivamente paga, é registrado o reembolso integral vinculado ao pagamento original.
+5. O sistema acompanha o estado do reembolso conforme as respostas e capacidades do provedor de pagamento, permitindo identificar solicitações pendentes, concluídas ou com falha.
+6. O cliente recebe confirmação quando o reembolso for solicitado e, posteriormente, quando houver confirmação de conclusão, conforme os retornos disponíveis.
 
-Como a operação atualmente trabalha com um evento por vez, pode não existir outra experiência publicada no momento do cancelamento. Por isso, se o cliente escolher o crédito, ele deverá permanecer registrado no cadastro, sem exigir a escolha imediata de uma nova data ou experiência.
+Reservas sem pagamento confirmado não geram reembolso, mas devem ser canceladas e comunicadas. O processo não deve depender de o cliente solicitar manualmente o dinheiro de volta após o anúncio do cancelamento.
 
-O crédito deve ser um registro financeiro rastreável à reserva e ao cancelamento que o originaram, com titular, valor, data de concessão, saldo e histórico de movimentações. **O crédito não terá prazo de validade: permanecerá disponível no cadastro do cliente até ser utilizado, sem expiração automática pela passagem do tempo.** Quando uma nova experiência for publicada, o cliente poderá consultar e utilizar o saldo conforme as condições de uso que forem aprovadas.
+### 26.3 Implicações para a solução
 
-### 26.3 Fluxo recomendado
+- Distinguir cancelamento pela organização de desistência solicitada pelo cliente.
+- Registrar motivo, responsável, data e evento afetado.
+- Vincular cada reembolso à reserva e ao pagamento originais.
+- Reembolsar o valor integral efetivamente pago, sem criar saldo interno ou crédito futuro.
+- Manter estados separados para reembolso solicitado, em processamento, concluído ou com falha, conforme a integração disponível.
+- Impedir reembolso duplicado e permitir conciliação entre o registro interno e o provedor de pagamento.
+- Comunicar os participantes afetados e manter histórico consultável da operação.
+- Não presumir que o fornecedor do software financiará, aprovará ou executará manualmente os reembolsos; responsabilidades financeiras e operacionais devem ser definidas entre as partes.
+- Não criar carteira digital, saldo de cliente, crédito transferível, cupom de compensação ou mecanismo de remarcação financiado pelo valor da compra cancelada.
 
-1. A administradora cancela o evento e informa o motivo e a data da decisão.
-2. O sistema identifica as reservas pagas e comunica individualmente os participantes afetados.
-3. O cliente recebe as duas alternativas: reembolso integral ou crédito pelo valor integral pago para uma experiência futura.
-4. O cliente registra sua escolha de forma explícita.
-5. Se escolher reembolso, a solicitação é encaminhada e acompanhada até o estado final informado pelo provedor de pagamento.
-6. Se escolher crédito, o sistema registra o saldo, a compra de origem, o titular, o valor, a data de concessão e o estado do crédito.
-7. Quando uma nova experiência for publicada, o cliente poderá consultar o saldo e utilizá-lo no pagamento, conforme as regras aprovadas.
-8. O uso do crédito gera histórico e reduz o saldo disponível de forma consistente, sem duplicidade ou utilização acima do valor existente.
+### 26.4 Pontos que continuam pendentes
 
-A escolha deve ficar registrada para evitar que a mesma compra gere simultaneamente reembolso e crédito. A implementação também deve permitir corrigir uma escolha ou tratar exceções apenas por procedimento administrativo auditado, sem criar dupla compensação.
+- Qual provedor e qual meio serão utilizados para realizar os reembolsos?
+- Qual o prazo operacional esperado e como será comunicado ao cliente?
+- Como tratar pagamentos feitos por meios cujo estorno não seja suportado diretamente pelo provedor?
+- Qual será a política para desistência ou cancelamento solicitado pelo próprio cliente?
+- Como serão tratados casos excepcionais, como falha do provedor ou cancelamento parcial de uma experiência?
 
-### 26.4 Implicações para a solução
-
-- Apresentar as duas alternativas ao cliente afetado pelo cancelamento da organização.
-- Registrar a escolha explícita do cliente, data e versão dos termos apresentados.
-- Relacionar reembolso ou crédito à reserva e ao pagamento originais.
-- Manter estados separados para reembolso solicitado, em processamento, concluído ou com falha, conforme a capacidade do provedor.
-- Criar um registro de crédito com saldo, origem, titular, movimentações e situação; não tratar o crédito apenas como um código manual sem rastreabilidade.
-- Impedir reembolso e concessão/uso duplicado do mesmo valor.
-- Comunicar o cliente e disponibilizar o histórico da solução aplicada.
-- Não presumir que o fornecedor do software fará o atendimento, decidirá exceções ou financiará reembolsos; responsabilidades operacionais e financeiras devem estar contratualmente definidas.
-
-### 26.5 Pontos ainda pendentes
-
-- Será possível utilizar parte do saldo e preservar o restante?
-- Será permitido somar mais de um crédito em uma compra?
-- O crédito será pessoal e intransferível ou poderá ser utilizado por outra pessoa?
-- Se a nova experiência custar mais, o cliente pagará a diferença? Se custar menos, o saldo restante será mantido?
-- Qual será o meio e o prazo operacional de devolução, de acordo com o meio de pagamento original e o provedor contratado?
-- Como tratar eventos cancelados por impossibilidade do espaço parceiro ou por força maior, sem presumir que todas as causas tenham o mesmo tratamento?
-
-Esses pontos não estão decididos e não devem ser implementados como regras comerciais definitivas antes da validação com as proprietárias e da revisão jurídica/contábil pertinente.
-
-
+Esses detalhes precisam ser definidos com as proprietárias, o provedor de pagamento e, quando necessário, orientação jurídica/contábil. A existência de limitações técnicas não deve transformar automaticamente o valor em crédito ou obrigar o cliente a aceitar outra experiência.
 
 ## 27. Configuração do evento, alterações e histórico de regras
 
@@ -686,7 +673,7 @@ No momento da compra, registrar uma cópia ou versão identificável das condiç
 - preço e condições comerciais;
 - data, horário e local divulgados;
 - prazo e condições de troca de participante;
-- política de cancelamento, reembolso e crédito;
+- política de cancelamento e reembolso;
 - demais regras essenciais da reserva.
 
 Alterações futuras na configuração do evento devem gerar uma nova versão para novas compras. A versão aceita por cada reserva deve continuar consultável e não ser sobrescrita pela edição do cadastro atual.
