@@ -604,3 +604,97 @@ Na primeira versão, a política efetiva será de trocas ilimitadas e gratuitas 
 
 Não haverá quantidade máxima de trocas na versão inicial enquanto a janela estiver aberta.
 
+## 26. Cancelamento pela organização, reagendamento e crédito futuro
+
+**Origem:** decisão informada pelo fornecedor durante a descoberta. A política deverá ser validada com as proprietárias e revisada à luz das obrigações legais e dos meios de pagamento escolhidos.
+
+### 26.1 Regra definida para cancelamento pela organização
+
+Quando o Artear Club cancelar um evento por decisão da organização, a regra definida nesta descoberta é **devolver integralmente o valor pago pelo cliente**. O cancelamento não deve deixar o participante sem informação sobre a situação da reserva e sobre o procedimento de devolução.
+
+Esta decisão trata do cancelamento realizado pela organização. Não define, por si só, a política para desistência ou cancelamento solicitado pelo próprio cliente, que deverá ser discutida separadamente.
+
+### 26.2 Crédito para uma experiência futura
+
+Também foi apontada a necessidade de permitir que o valor pago seja aproveitado em outra experiência futura. Como a operação atualmente trabalha com um evento por vez, não se deve presumir que já exista outra data ou evento disponível no momento do cancelamento.
+
+A solução recomendada é registrar um **crédito associado ao cliente**, correspondente ao valor elegível da compra original, para que possa ser utilizado quando uma nova experiência for publicada. O crédito deve permanecer rastreável à reserva e ao cancelamento que o originaram.
+
+O crédito deve ser uma alternativa escolhida pelo cliente, e não uma substituição automática da devolução em dinheiro. A implementação e os termos finais precisam respeitar a legislação aplicável e ser aprovados pelas proprietárias. A decisão de oferecer crédito não deve ser interpretada como autorização para impedir o reembolso devido.
+
+### 26.3 Fluxo recomendado
+
+1. A administradora cancela o evento e informa o motivo e a data da decisão.
+2. O sistema identifica as reservas pagas e comunica os participantes afetados.
+3. O cliente recebe instruções claras para a devolução integral ou, caso prefira e essa opção seja oferecida, para manter o valor como crédito para uma experiência futura.
+4. Se optar pelo crédito, o sistema registra o saldo, a compra de origem, o titular, o valor, a data de concessão e o estado do crédito.
+5. Quando uma nova experiência for publicada, o cliente poderá consultar o saldo e utilizá-lo no pagamento, conforme as regras que forem aprovadas.
+6. O uso do crédito deve gerar histórico e reduzir o saldo disponível de forma consistente, sem duplicidade ou utilização acima do valor existente.
+
+Como ainda não existem eventos futuros simultaneamente disponíveis, o crédito não deve depender da escolha imediata de uma nova data. Deve poder aguardar a publicação da próxima experiência, respeitando uma política de validade que ainda precisa ser decidida.
+
+### 26.4 Implicações para a solução
+
+- Distinguir cancelamento pela organização de desistência solicitada pelo cliente.
+- Manter registro do motivo, responsável, data e evento afetado.
+- Relacionar cada reembolso ou crédito à reserva e ao pagamento originais.
+- Manter estados separados para reembolso solicitado, em processamento, concluído ou com falha, conforme a capacidade do provedor de pagamento.
+- Criar um registro de crédito com saldo, origem, titular, movimentações e situação; não tratar o crédito apenas como um código manual sem rastreabilidade.
+- Impedir reembolso e concessão/uso duplicado do mesmo valor.
+- Comunicar o cliente e disponibilizar o histórico da solução aplicada.
+- Não presumir que o fornecedor do software fará o atendimento, decidirá exceções ou financiará reembolsos; responsabilidades operacionais e financeiras devem estar contratualmente definidas.
+
+### 26.5 Pontos ainda pendentes
+
+- O cliente poderá escolher entre reembolso e crédito, ou as proprietárias pretendem oferecer crédito apenas em situações específicas?
+- O crédito terá validade? Qual prazo e a partir de qual data será contado?
+- O crédito poderá ser usado parcialmente e o saldo restante permanecerá disponível?
+- Será permitido somar mais de um crédito em uma compra?
+- O crédito será pessoal e intransferível ou poderá ser utilizado por outra pessoa?
+- Se a nova experiência custar mais, o cliente pagará a diferença? Se custar menos, o saldo restante será mantido?
+- Qual será o meio e o prazo operacional de devolução, de acordo com o meio de pagamento original e o provedor contratado?
+- Como tratar eventos cancelados por impossibilidade do espaço parceiro ou por força maior, sem presumir que todas as causas tenham o mesmo tratamento?
+
+Esses pontos não estão decididos e não devem ser implementados como regras comerciais definitivas antes da validação com as proprietárias e da revisão jurídica/contábil pertinente.
+
+## 27. Configuração do evento, alterações e histórico de regras
+
+**Origem:** preocupação levantada pelo fornecedor durante a descoberta sobre tornar imutáveis as configurações depois da criação do evento.
+
+### 27.1 Diretriz recomendada: evento não deve ficar permanentemente bloqueado
+
+Não é recomendável tornar todas as informações e regras de um evento imutáveis imediatamente após sua criação. Uma trava absoluta poderia impedir a correção de erros de digitação, ajustes operacionais necessários e atualizações legítimas antes da abertura das vendas.
+
+As proprietárias devem poder configurar o evento e suas regras no cadastro e continuar editando-as conforme o estado do evento e o impacto da mudança. A permissão de edição, contudo, deve ser acompanhada de histórico, validações e proteções para participantes que já compraram.
+
+### 27.2 Comportamento por estado do evento
+
+- **Rascunho:** edição livre pelas pessoas autorizadas, sem impacto sobre compras.
+- **Publicado, sem compras:** permitir edição das informações e políticas; registrar alterações relevantes e atualizar a página pública.
+- **Publicado, com compras:** permitir correções e mudanças administrativas, mas avaliar o impacto antes de salvar. Mudanças de preço devem valer para novas compras; compras existentes preservam preço e condições aceitas. Alterações de regras não devem reduzir retroativamente direitos ou prazos já comunicados.
+- **Data, horário ou local alterados após compras:** tratar como mudança relevante, com fluxo específico de comunicação e tratamento das reservas afetadas; não fazer alteração silenciosa.
+- **Encerrado ou realizado:** manter o registro histórico protegido contra edição comum. Correções administrativas excepcionais devem ser identificadas, justificadas e auditadas.
+
+### 27.3 Versão das condições aceita em cada compra
+
+No momento da compra, registrar uma cópia ou versão identificável das condições relevantes apresentadas ao cliente, incluindo, conforme aplicável:
+- preço e condições comerciais;
+- data, horário e local divulgados;
+- prazo e condições de troca de participante;
+- política de cancelamento, reembolso e crédito;
+- demais regras essenciais da reserva.
+
+Alterações futuras na configuração do evento devem gerar uma nova versão para novas compras. A versão aceita por cada reserva deve continuar consultável e não ser sobrescrita pela edição do cadastro atual.
+
+### 27.4 Proteções administrativas
+
+- Exigir permissão adequada para editar, cancelar ou reprogramar um evento.
+- Exibir um resumo do impacto antes de confirmar alterações que afetem reservas existentes.
+- Registrar quem alterou, quando, quais campos mudaram e a justificativa, quando pertinente.
+- Notificar compradores sempre que a mudança afetar informação relevante da experiência ou da reserva.
+- Bloquear alterações de capacidade que deixem o número de reservas confirmadas acima do limite, salvo fluxo de exceção explicitamente autorizado e seguro.
+- Não permitir que uma alteração de configuração substitua silenciosamente uma política já aceita.
+- Separar correção de conteúdo, mudança operacional, alteração contratual da reserva e cancelamento do evento.
+
+A política de versionamento e proteção de compras é uma recomendação de produto e arquitetura. Os limites de edição e os procedimentos de exceção deverão ser aprovados pelas proprietárias.
+
