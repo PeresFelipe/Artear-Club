@@ -623,7 +623,7 @@ Esta diretriz trata do cancelamento iniciado pela organização. Não define a p
 
 Como a operação atualmente trabalha com um evento por vez, pode não existir outra experiência publicada no momento do cancelamento. Por isso, se o cliente escolher o crédito, ele deverá permanecer registrado no cadastro, sem exigir a escolha imediata de uma nova data ou experiência.
 
-O crédito deve ser um registro financeiro rastreável à reserva e ao cancelamento que o originaram, com titular, valor, data de concessão, saldo e histórico de movimentações. Quando uma nova experiência for publicada, o cliente poderá consultar e utilizar o saldo conforme as condições que forem aprovadas.
+O crédito deve ser um registro financeiro rastreável à reserva e ao cancelamento que o originaram, com titular, valor, data de concessão, saldo e histórico de movimentações. **O crédito não terá prazo de validade: permanecerá disponível no cadastro do cliente até ser utilizado, sem expiração automática pela passagem do tempo.** Quando uma nova experiência for publicada, o cliente poderá consultar e utilizar o saldo conforme as condições de uso que forem aprovadas.
 
 ### 26.3 Fluxo recomendado
 
@@ -651,8 +651,7 @@ A escolha deve ficar registrada para evitar que a mesma compra gere simultaneame
 
 ### 26.5 Pontos ainda pendentes
 
-- Qual será a validade do crédito e a partir de qual data será contada?
-- O crédito poderá ser usado parcialmente, mantendo o saldo restante?
+- Será possível utilizar parte do saldo e preservar o restante?
 - Será permitido somar mais de um crédito em uma compra?
 - O crédito será pessoal e intransferível ou poderá ser utilizado por outra pessoa?
 - Se a nova experiência custar mais, o cliente pagará a diferença? Se custar menos, o saldo restante será mantido?
