@@ -362,3 +362,32 @@ A função do site é comunicar a existência do bônus na página do evento, co
 Não é necessário que a plataforma administre o crédito, emita voucher/cupom, gere QR Code, registre resgates ou faça conciliação do consumo. A concessão e a entrega do benefício acontecem diretamente pelo parceiro no evento.
 
 O cadastro do evento deve permitir marcar o bônus como opcional, informar o valor quando aplicável e apresentar as condições comunicadas pelo Artear. O texto deve deixar claro que o benefício é oferecido pelo parceiro e somente existe nos eventos em que estiver anunciado.
+
+
+## 18. Descoberta pelas redes sociais e portfólio no site
+
+**Origem:** percepção compartilhada pelo fornecedor durante a descoberta; precisa ser confirmada com as proprietárias.
+
+A expectativa atual é que as redes sociais sejam a principal vitrine de descoberta e divulgação dos eventos. O site próprio terá uma função complementar, mas importante: apresentar o Artear de forma mais completa, demonstrar a qualidade e a atmosfera das experiências e concentrar informações oficiais dos eventos.
+
+As proprietárias desejam que o site apresente fotos e demonstrações de eventos anteriores, para que pessoas interessadas possam visualizar o que já foi realizado e compreender melhor o tipo de experiência oferecida.
+
+### 18.1 Direção para a presença digital
+
+- Redes sociais: descoberta, divulgação recorrente, relacionamento e atração de público.
+- Site: apresentação institucional, portfólio visual de experiências anteriores, vitrine de parceiros, informações detalhadas e caminho confiável para inscrição/compra.
+- Páginas individuais de eventos: destino compartilhável nas redes sociais, com detalhes, disponibilidade e chamada para inscrição.
+
+Essa divisão é uma hipótese inicial de canais, não uma decisão definitiva de marketing. O site deve continuar útil para quem chega diretamente por busca, indicação ou link compartilhado.
+
+### 18.2 Portfólio de experiências anteriores
+
+Investigar uma galeria/arquivo visual administrável pelas proprietárias, permitindo:
+- publicar fotos e vídeos curtos de eventos realizados;
+- identificar atividade, data ou parceiro relacionado, quando apropriado;
+- selecionar imagens de destaque;
+- organizar os registros em uma apresentação visual coerente com a identidade cozy do Artear;
+- atualizar ou remover conteúdos sem intervenção técnica.
+
+A publicação de imagens de participantes deve respeitar autorizações de uso de imagem e privacidade. O painel deve orientar a equipe a publicar apenas materiais autorizados.
+
