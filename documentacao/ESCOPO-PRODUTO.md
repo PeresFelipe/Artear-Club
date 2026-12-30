@@ -816,8 +816,8 @@ Estas perguntas impactam produto, regras e modelagem. Não devem ser resolvidas 
 | Provedor | Qual PSP oferece melhor custo, suporte e integração? |
 | Prazo | Por quanto tempo uma vaga fica bloqueada enquanto o Pix aguarda pagamento? |
 | Confirmação | A vaga só é confirmada após webhook de pagamento? Há exceção de pagamento manual? |
-| Cancelamento | Até quando o cliente pode cancelar? Há reembolso, crédito ou taxa? |
-| Cancelamento pelo Artear | Como tratar reagendamento, crédito ou reembolso integral? |
+| Cancelamento solicitado pelo cliente | Qual será o prazo e quais condições se aplicam à desistência iniciada pelo cliente? Essa política permanece pendente. |
+| Cancelamento pela organização | Quando o Artear cancelar um evento, as reservas pagas terão reembolso integral. Não haverá crédito, saldo para evento futuro ou conversão automática em remarcação. |
 | Endereço | O endereço completo fica público ou só após confirmação? |
 | WhatsApp | O Artear já possui número/API Business e modelos aprovados? |
 | Grupo | Toda sessão terá grupo? O acesso será opcional? |
