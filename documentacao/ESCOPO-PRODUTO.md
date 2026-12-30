@@ -321,6 +321,24 @@ O MVP deve priorizar pagamento integrado. O fluxo manual só será implementado 
 
 ---
 
+
+### 6.8 Check-in, saída antecipada e solicitações após a chegada
+
+**Status:** diretriz operacional proposta pelo fornecedor da solução; confirmar com as proprietárias e revisar juridicamente antes de publicar os termos.
+
+- O check-in é o registro operacional de que o participante chegou e teve sua entrada confirmada. Ele não deve ser tratado pelo sistema como prova de permanência até o fim da experiência.
+- Depois que o check-in for registrado, a ação de **cancelamento automático pelo próprio cliente** ficará indisponível na plataforma.
+- No lugar da ação automática, a reserva deverá exibir um caminho direto, claro e fácil para **solicitar cancelamento ou falar sobre a reserva com as responsáveis**. O canal indicado deverá levar ao contato oficial definido pelas proprietárias, sem etapas desnecessárias.
+- A solicitação será recebida e tratada diretamente pelas responsáveis. O sistema não aprovará automaticamente reembolso proporcional nem rejeitará toda solicitação apenas porque existe um check-in.
+- Se o participante decidir sair antes do encerramento, não haverá cálculo automático de reembolso proporcional pelo tempo não utilizado, nem cobrança adicional separada pelos materiais. Situações excepcionais e reclamações sobre falha ou divergência na experiência serão avaliadas pelas responsáveis, observados os direitos legais aplicáveis.
+- O preço deverá ser apresentado como valor único da experiência, incluindo a participação e os materiais previstos na oferta. Custos de materiais preparados ou separados são controles operacionais internos; não devem virar uma dívida adicional do participante nem, isoladamente, fundamento automático para negar direito legal.
+- Na primeira versão, manter somente o registro de check-in, com data/hora e responsável pelo registro. Não criar controle de saída, duração individual de permanência ou status automático de “experiência concluída”.
+- A interface e os termos não devem afirmar que o check-in representa renúncia a direitos legais. A aplicabilidade do art. 49 do CDC e do art. 16 do Decreto nº 13.108/2026 às experiências e ingressos do Artear deverá ser confirmada com assessoria jurídica. Se o Decreto for aplicável, o canal de arrependimento deverá permanecer específico, claro e de fácil acesso, sem procedimento que dificulte ou retarde o cancelamento.
+
+Referências normativas para revisão:
+- [Código de Defesa do Consumidor — art. 49](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm).
+- [Decreto nº 13.108/2026 — arts. 1º e 16](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
+
 ## 7. Requisitos funcionais
 
 Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar após o fluxo principal; **P2** = evolução.
@@ -353,6 +371,7 @@ Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar
 | RF-024 | Integração OAuth bidirecional com Google Calendar | P2 |
 | RF-025 | Cupons, campanhas e automações avançadas | P2 |
 | RF-026 | Restringir inscrições e participação a pessoas com 18 anos ou mais na data da experiência | P0 |
+| RF-027 | Após check-in, desabilitar o cancelamento automático e disponibilizar canal direto para solicitação/contato com as responsáveis | P1 |
 
 ---
 
@@ -817,7 +836,7 @@ Estas perguntas impactam produto, regras e modelagem. Não devem ser resolvidas 
 | Provedor | Qual PSP oferece melhor custo, suporte e integração? |
 | Prazo | Por quanto tempo uma vaga fica bloqueada enquanto o Pix aguarda pagamento? |
 | Confirmação | A vaga só é confirmada após webhook de pagamento? Há exceção de pagamento manual? |
-| Cancelamento solicitado pelo cliente | Qual será o prazo e quais condições se aplicam à desistência iniciada pelo cliente? Essa política permanece pendente. |
+| Cancelamento solicitado pelo cliente | Após o check-in, o cancelamento automático ficará indisponível e haverá canal direto para contato/solicitação às responsáveis. As regras antes do check-in e o tratamento jurídico das solicitações permanecem pendentes de validação. |
 | Cancelamento pela organização | Quando o Artear cancelar um evento, as reservas pagas terão reembolso integral. Não haverá crédito, saldo para evento futuro ou conversão automática em remarcação. |
 | Endereço | O endereço completo fica público ou só após confirmação? |
 | WhatsApp | O Artear já possui número/API Business e modelos aprovados? |
