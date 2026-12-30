@@ -545,3 +545,47 @@ Está definido que não haverá taxa de permanência para o pai ou a mãe que ap
 O pai ou a mãe que apenas acompanhar o menor, sem participar da atividade, poderá permanecer no estabelecimento durante toda a experiência, sem cobrança de taxa de permanência. O adulto deve permanecer junto ao menor.
 
 Essa condição não concede participação na oficina, não consome materiais e não ocupa uma vaga de participante. A presença física do acompanhante ainda deve ser considerada na lotação e nas condições de segurança do espaço.
+
+
+## 22. Troca de participante após a compra
+
+**Origem:** decisão do fornecedor durante a descoberta, com critérios complementares propostos para aprovação das proprietárias.
+
+Foi definida a possibilidade de substituir o participante associado a um ingresso já pago, desde que a alteração seja solicitada **até 24 horas antes do horário de início do evento**.
+
+A troca altera a pessoa que participará, não o evento, a data, o horário, a quantidade de ingressos ou as condições comerciais da compra.
+
+### 22.1 Critérios recomendados
+
+- Permitir uma troca por ingresso como regra padrão.
+- Exigir que o novo participante preencha todos os campos obrigatórios vigentes: nome completo, CPF, data de nascimento e telefone; e-mail permanece opcional.
+- Executar novamente a validação cadastral de CPF + data de nascimento do novo participante, conforme o mecanismo contratado e disponível.
+- Manter a mesma vaga, ingresso e valor já pago; a troca não gera reembolso nem nova cobrança quando não houver mudança de preço ou condição.
+- Não permitir que o mesmo participante fique duplicado no mesmo evento por meio de múltiplos ingressos, salvo exceção operacional explicitamente autorizada.
+- Validar novamente as regras de idade: se o novo participante for menor, deverá haver pai/mãe acompanhando; se o acompanhante participar da atividade, deverá ter ingresso próprio.
+- Exigir que a alteração seja feita pelo comprador autenticado ou por uma administradora autorizada, com verificação de segurança.
+- Registrar data, hora, responsável pela alteração e histórico da troca, com acesso restrito aos dados pessoais.
+- Enviar nova confirmação ao comprador e ao participante substituto, quando houver canal de contato disponível, e invalidar/atualizar comunicações antigas para evitar uso de informações desatualizadas.
+- Atualizar a lista de participantes e os dados operacionais utilizados para preparar materiais.
+
+### 22.2 Prazo específico por evento
+
+O prazo padrão proposto é T-24 horas (24 horas antes do início). Para atividades que exigem compra antecipada de materiais, preparação personalizada ou envio de informações a fornecedores, recomenda-se permitir que as proprietárias configurem um prazo maior, por exemplo T-48 ou T-72 horas.
+
+O prazo específico deve ser exibido antes da compra e na área de detalhes da reserva. Não permitir alteração depois do limite definido, salvo intervenção administrativa excepcional devidamente registrada.
+
+### 22.3 Após o prazo
+
+Como regra, a troca pelo cliente fica indisponível após o prazo. Uma administradora poderá avaliar exceções apenas quando houver viabilidade operacional e sem prejudicar materiais já adquiridos, segurança, regras do local ou demais participantes. A exceção não deve ser prometida como direito automático.
+
+### 22.4 Separação entre troca e outras operações
+
+A troca de participante não deve:
+- transferir a compra para outro evento ou data;
+- alterar o número de vagas;
+- alterar automaticamente o comprador ou pagador;
+- gerar crédito, reembolso ou nova cobrança;
+- dispensar validações de identidade cadastral, idade e acompanhamento de menor.
+
+Essas operações devem ter políticas separadas.
+
