@@ -783,3 +783,80 @@ A solução deve investigar:
 
 A escolha técnica de armazenamento e reprodução não está fechada. Não se deve assumir que todos os vídeos serão armazenados diretamente no servidor da aplicação.
 
+
+
+## 22. Participantes por ingresso e prevenção de reservas falsas
+
+**Origem:** orientação do fornecedor durante a descoberta.
+
+### 22.1 Uma vaga para cada pessoa
+
+A experiência é individual: cada ingresso/vaga corresponde a uma pessoa participante.
+
+Quando o comprador adquirir vagas para outras pessoas, deverá preencher todos os dados obrigatórios de cada participante. Não basta informar apenas a quantidade de ingressos ou cadastrar somente os dados do comprador.
+
+O fluxo deve distinguir:
+- **comprador/responsável pela transação:** pessoa que conduz a compra e realiza o pagamento;
+- **participante:** pessoa que ocupará cada vaga e comparecerá à experiência.
+
+O comprador pode ser também um dos participantes, mas isso não deve ser presumido em todos os pedidos. Os dados obrigatórios de cada pessoa e os campos exigidos por evento ainda precisam ser definidos pelas proprietárias. Evitar coleta de informações que não sejam necessárias à operação.
+
+### 22.2 Questão de abuso e bloqueio indevido de vagas
+
+Foi levantado o risco de pessoas mal-intencionadas criarem pedidos falsos para ocupar ou bloquear vagas/agenda, impedindo que clientes reais consigam comprar.
+
+Esse risco deve ser tratado desde a definição do fluxo de reserva, e não apenas como uma melhoria futura.
+
+### 22.3 Proteções a avaliar
+
+- Validar os campos obrigatórios e normalizar identificadores de contato.
+- Confirmar e-mail ou telefone antes de uma etapa que possa consumir vaga por tempo relevante, conforme o equilíbrio desejado entre segurança e facilidade de compra.
+- Aplicar limites configuráveis para tentativas e reservas pendentes por contato e janela de tempo.
+- Utilizar proteção contra automação abusiva (por exemplo, mecanismos anti-bot ou desafios adaptativos) quando houver sinais de abuso.
+- Criar reserva temporária com prazo de expiração curto e explícito, em vez de bloquear vaga indefinidamente.
+- Liberar a capacidade automaticamente quando o prazo terminar, o pagamento não ocorrer ou o pedido for cancelado.
+- Não considerar um pedido incompleto ou sem validação como vaga definitivamente ocupada.
+- Prevenir duplicidade por reenvio, atualização da página ou repetição de chamadas.
+- Registrar eventos relevantes para que as responsáveis possam investigar bloqueios indevidos e liberar reservas quando necessário.
+- Monitorar padrões anormais sem bloquear automaticamente clientes legítimos por compartilharem rede, aparelho ou endereço.
+
+Nenhuma técnica ou fornecedor anti-fraude está escolhido. A adoção de verificações deve ser proporcional ao risco, às taxas de abuso observadas, à privacidade e à acessibilidade.
+
+### 22.4 Estados e regra de capacidade a especificar
+
+A definição final deve distinguir:
+- pedido iniciado/incompleto;
+- dados dos participantes preenchidos;
+- reserva temporária aguardando pagamento;
+- pagamento aguardando confirmação;
+- pagamento confirmado;
+- reserva confirmada;
+- tentativa expirada/cancelada;
+- vaga liberada.
+
+A equipe deve conseguir visualizar por que uma vaga está indisponível e quando uma retenção temporária será liberada. O sistema deverá aplicar o controle de capacidade de forma atômica no backend, para impedir que pedidos concorrentes ocupem mais vagas do que a capacidade configurada.
+
+### 22.5 Critérios iniciais de aceite a validar
+
+- Cada vaga/ingresso está vinculada a um participante identificado com os campos obrigatórios preenchidos.
+- É possível que uma pessoa compre para mais de um participante sem omitir os dados exigidos dos demais.
+- Comprador e participantes ficam registrados com seus papéis distintos quando necessário.
+- Pedidos incompletos ou expirados não mantêm vagas bloqueadas indefinidamente.
+- Reservas temporárias expiram e liberam capacidade automaticamente conforme prazo acordado.
+- Reenvios e chamadas repetidas não duplicam reservas nem consomem capacidade em dobro.
+- Existem limites e proteções contra tentativas abusivas, configurados sem prejudicar clientes legítimos.
+- A equipe consegue consultar o histórico e resolver falsos positivos ou bloqueios indevidos.
+- O fluxo informa ao cliente o tempo disponível para concluir a etapa de pagamento, quando houver retenção temporária.
+
+### 22.6 Decisões pendentes com as proprietárias
+
+- Quais dados são obrigatórios para cada participante?
+- Menores de idade podem participar? Se sim, quais dados e autorizações adicionais são necessários?
+- O comprador pode alterar participantes depois da compra? Até quando?
+- É permitido transferir uma vaga para outra pessoa?
+- Qual tempo máximo uma reserva pode permanecer pendente sem pagamento?
+- A confirmação de telefone/e-mail deve ocorrer antes de reter vaga ou antes de confirmar a compra?
+- Quais limites de tentativas e reservas pendentes são aceitáveis?
+- Como será tratada uma pessoa que abandona várias tentativas de compra legítimas?
+- Quem pode liberar manualmente uma retenção e como essa ação será auditada?
+
