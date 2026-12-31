@@ -1588,3 +1588,11 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Contratos e avaliações dos fornecedores concluídos antes da produção.
 - Plano de resposta a incidentes documentado e validado.
 - Restauração de backup e controles de acesso testados antes do lançamento.
+
+### 39. Validação da arquitetura técnica
+
+- Usar [ARQUITETURA-TECNICA.md](./ARQUITETURA-TECNICA.md) como referência para a prova técnica e a avaliação da solução.
+- Validar concorrência de capacidade, transações, webhooks idempotentes, outbox, worker, upload privado, autenticação, autorização, backups e restauração.
+- Comparar provedores de pagamento, WhatsApp, e-mail, OTP, hospedagem e armazenamento considerando preço, segurança, suporte, disponibilidade, região e portabilidade.
+- Não iniciar produção antes de concluir a prova técnica, revisar contratos, definir responsabilidades e aprovar custos recorrentes.
+- Critério de aceite: arquitetura consegue executar os fluxos críticos sem exceder capacidade, duplicar ingressos ou confirmar pagamento sem validação do provedor.
