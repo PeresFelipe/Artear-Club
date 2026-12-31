@@ -198,8 +198,8 @@ Outros conceitos:
 1. Acessa o site por celular ou computador.
 2. Visualiza experiências em destaque e próximas datas.
 3. Filtra/consulta o calendário.
-4. Abre uma experiência e entende atividade, duração, preço, materiais, a exigência de participação exclusiva para maiores de 18 anos, o que está incluso e o que precisa levar.
-5. Escolhe uma sessão com vagas disponíveis.
+4. Abre um evento e entende atividade, duração, preço, materiais, a exigência de participação exclusiva para maiores de 18 anos, o que está incluso e o que precisa levar.
+5. Escolhe um evento com vagas disponíveis ou entra na lista de espera se estiver esgotado.
 6. Informa quantidade de vagas e os dados necessários de cada participante; o sistema valida a idade mínima de 18 anos na data da experiência.
 7. Faz login/cadastro ou se identifica antes de concluir a reserva.
 8. Confere resumo, política de cancelamento e valor total.
@@ -414,7 +414,7 @@ Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar
 | RF-020 | Não oferecer upload/análise manual de comprovantes; confirmar reservas exclusivamente pelo provedor Pix integrado | P0 |
 | RF-021 | Relatório básico de vendas, ocupação e cancelamentos | P1 |
 | RF-022 | Check-in de participantes pela lista manual ou leitura de QR Code individual | P1 |
-| RF-023 | Lista de espera | P2 |
+| RF-023 | Exibir evento esgotado e permitir entrada em lista de espera, notificando clientes quando uma vaga reabrir | P1 |
 | RF-024 | Integração OAuth bidirecional com Google Calendar | P2 |
 | RF-025 | Cupons, campanhas e automações avançadas | P2 |
 | RF-026 | Restringir inscrições e participação a pessoas com 18 anos ou mais na data da experiência | P0 |
@@ -424,6 +424,11 @@ Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar
 | RF-030 | Enviar confirmação por WhatsApp e e-mail após pagamento, com endereço liberado imediatamente | P0 |
 | RF-031 | Emitir QR Code individual por participante; enviar cópia ao comprador e o código individual ao participante por WhatsApp e e-mail quando disponível | P0 |
 | RF-032 | Enviar lembretes automáticos 24 horas e 2 horas antes da sessão por WhatsApp e e-mail | P1 |
+| RF-033 | Publicar imediatamente eventos criados pelas pessoas autorizadas, sem aprovação adicional | P0 |
+| RF-034 | Duplicar evento anterior como novo rascunho, sem copiar reservas, pagamentos, participantes ou check-ins | P1 |
+| RF-035 | Exibir evento esgotado e permitir cadastro em lista de espera com notificação quando houver vaga | P1 |
+| RF-036 | Permitir personalização individual de textos, imagens, logotipos e elementos visuais por evento | P1 |
+| RF-037 | Após a primeira venda confirmada, permitir somente correções textuais; bloquear edição de data, horário e demais campos não textuais | P0 |
 
 ---
 
@@ -732,8 +737,8 @@ A linguagem, framework, banco, hospedagem e provedor de autenticação ainda dev
 
 1. **Visão geral:** próximos eventos e pendências.
 2. **Calendário administrativo:** sessões e ocupação.
-3. **Experiências:** criar, editar, publicar e arquivar.
-4. **Sessões:** criar, editar, cancelar e duplicar configuração.
+3. **Eventos:** criar, editar conforme as regras pós-venda, publicar imediatamente, duplicar e arquivar.
+4. **Sessões:** configurar data, horário, local, preço e capacidade antes da primeira venda; após a primeira venda confirmada, esses campos ficam bloqueados.
 5. **Reservas:** lista, filtros e detalhe.
 6. **Pagamentos:** status, tentativas, conciliação e reembolsos.
 7. **Clientes:** consulta mínima necessária.
@@ -864,7 +869,6 @@ A linha de base deve ser levantada com a operação atual antes de definir metas
 
 ### Fase 5 — Evolução
 
-- Lista de espera.
 - Cupons e campanhas.
 - Relatórios e automações mais avançadas.
 - Integração OAuth com Google Calendar.
@@ -891,6 +895,10 @@ Estas perguntas impactam produto, regras e modelagem. Não devem ser resolvidas 
 | Não comparecimento | Sem reembolso automático; exceções e direitos legais aplicáveis poderão ser analisados pelas responsáveis. |
 | Cancelamento pela organização | Quando o Artear cancelar um evento, as reservas pagas terão reembolso integral. Não haverá crédito, saldo para evento futuro ou conversão automática em remarcação. |
 | Endereço | Liberar endereço completo imediatamente após confirmação do pagamento. |
+| Publicação | Evento criado pelas responsáveis será publicado imediatamente, sem etapa de aprovação adicional. |
+| Duplicação | Permitir duplicar evento anterior como novo rascunho, sem copiar dados transacionais ou participantes. |
+| Esgotamento | Manter evento visível como esgotado e permitir lista de espera com aviso quando houver vaga. |
+| Edição após venda | Após a primeira venda confirmada, permitir somente correções textuais; data, horário e demais campos não textuais ficam bloqueados. |
 | WhatsApp | WhatsApp oficial será usado junto ao e-mail para confirmações, ingressos e lembretes; número/API e templates devem ser providenciados/validados pelas proprietárias. |
 | Grupo | Toda sessão terá grupo? O acesso será opcional? |
 | Comunicação | Quais avisos são obrigatórios e com quantos dias/horas de antecedência? |
@@ -995,3 +1003,40 @@ Cancelar lembretes pendentes quando a vaga for cancelada/reembolsada ou a sessã
 - Configurar domínio de e-mail com autenticação (SPF, DKIM e DMARC).
 - Confirmar custos e limites de mensagens dos fornecedores.
 - Respeitar preferências, autorizações e regras aplicáveis a comunicações transacionais em ambos os canais.
+
+
+## 31. Criação, publicação, lista de espera e edição após vendas
+
+**Status:** decisões informadas pelo fornecedor durante a descoberta; confirmar fluxo operacional e textos com as proprietárias.
+
+### 31.1 Publicação e duplicação
+
+- Evento criado pelas pessoas autorizadas será publicado imediatamente, sem aprovação adicional de outra pessoa.
+- O painel deverá permitir duplicar um evento anterior para acelerar a criação de uma nova edição.
+- A duplicação criará um **novo rascunho independente**. Poderá reutilizar textos, imagens, logotipos e configuração visual, mas não copiará reservas, pagamentos, participantes, QR Codes, check-ins, lista de espera ou histórico transacional.
+- A pessoa responsável deverá revisar os dados da nova edição antes de publicá-la.
+
+### 31.2 Personalização por evento
+
+Cada evento poderá ter identidade própria, incluindo textos, descrição, imagens, logotipos, elementos visuais, emojis e composição do conteúdo, dentro dos componentes disponíveis no editor. A personalização de um evento não deverá alterar outros eventos.
+
+### 31.3 Evento esgotado e lista de espera
+
+- Quando a capacidade se esgotar, manter a página do evento visível com estado **Esgotado**.
+- Exibir opção para o cliente entrar na lista de espera.
+- Quando uma vaga voltar a ficar disponível, avisar os clientes inscritos na lista de espera pelos canais de comunicação disponíveis (WhatsApp e e-mail).
+- Não confirmar nem cobrar uma reserva automaticamente apenas por estar na lista de espera. A notificação informa que uma vaga abriu; a compra segue pelo fluxo normal, sujeita à disponibilidade.
+- Registrar data/hora de entrada, contato, evento e estado da inscrição na lista; permitir sair da lista e impedir cadastros duplicados para o mesmo cliente/evento.
+- O critério de ordem da lista e o tempo de prioridade para cada pessoa ainda precisam ser definidos antes da implementação.
+
+### 31.4 Edição depois da primeira venda confirmada
+
+Após a primeira venda confirmada para o evento:
+- Permitir somente correções textuais, como erros de digitação, ortografia e clareza, sem alterar o conteúdo material da oferta.
+- Bloquear edição de data, horário, preço, capacidade, local, duração, formato, imagens, logotipos e demais campos não textuais.
+- Não permitir que uma correção textual altere silenciosamente materiais incluídos, condições, regras ou promessas já apresentadas aos compradores.
+- Registrar histórico da correção, responsável, data/hora e texto anterior/novo.
+- Se houver necessidade real de alterar data, horário ou outra condição não textual, tratar como exceção operacional separada, com contato com as responsáveis e tratamento dos participantes afetados; não editar diretamente o evento como se fosse uma correção simples.
+
+Antes da primeira venda confirmada, as pessoas autorizadas poderão editar a configuração do evento normalmente.
+
