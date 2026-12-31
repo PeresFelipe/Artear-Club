@@ -979,3 +979,9 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Preservar histórico sem duplicar desnecessariamente dados pessoais; aplicar minimização e retenção.
 - Garantir integridade transacional de capacidade, pagamentos, ingressos, reembolsos e check-in.
 - Não gerar migration de produção antes de validar invariantes, estados, constraints e concorrência.
+
+### 42. Diretrizes de contratos de API
+
+- Usar [CONTRATOS-API-E-FLUXOS.md](./CONTRATOS-API-E-FLUXOS.md) como referência inicial de integração entre frontend, backend e provedores.
+- Validar autorização no servidor, idempotência, minimização de dados e rastreabilidade.
+- Não tratar retorno do navegador como confirmação de pagamento nem permitir efeitos financeiros sem reconciliação com o PSP.
