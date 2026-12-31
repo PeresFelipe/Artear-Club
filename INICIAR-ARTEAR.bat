@@ -53,9 +53,11 @@ if errorlevel 1 goto falha
 echo.
 echo [INFO] Instalando dependencias...
 if exist "pnpm-lock.yaml" (
+  echo [INFO] Lockfile encontrado. Instalacao reproduzivel.
   call %PM% install --frozen-lockfile
 ) else (
-  call %PM% install
+  echo [AVISO] Lockfile ausente. Gerando pnpm-lock.yaml nesta primeira instalacao...
+  call %PM% install --no-frozen-lockfile
 )
 if errorlevel 1 goto falha
 
@@ -68,11 +70,10 @@ echo.
 echo [OK] Validacoes concluidas.
 echo [INFO] Iniciando o servidor de desenvolvimento...
 
-REM O servidor fica em uma janela separada para nao bloquear a verificacao.
 start "Artear Club - Servidor" cmd /k "cd /d ""%~dp0"" && call %PM% dev -- --hostname 127.0.0.1 --port 3000"
 
 echo [INFO] Aguardando o Next.js responder em http://localhost:3000 ...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ok=$false; for($i=0;$i -lt 60;$i++){ try { $r=Invoke-WebRequest -Uri 'http://127.0.0.1:3000' -UseBasicParsing -TimeoutSec 2; if($r.StatusCode -ge 200 -and $r.StatusCode -lt 500){$ok=$true; break} } catch {}; Start-Sleep -Seconds 1 }; if(-not $ok){exit 1}"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ok=$false; for($i=0;$i-lt 60;$i++){ try { $r=Invoke-WebRequest -Uri 'http://127.0.0.1:3000' -UseBasicParsing -TimeoutSec 2; if($r.StatusCode -ge 200 -and $r.StatusCode -lt 500){$ok=$true; break} } catch {}; Start-Sleep -Seconds 1 }; if(-not $ok){exit 1}"
 if errorlevel 1 (
   echo [ERRO] O servidor nao respondeu na porta 3000.
   echo Verifique a janela "Artear Club - Servidor" para ver o erro.
