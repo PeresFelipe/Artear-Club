@@ -1299,3 +1299,9 @@ A área autenticada **Minha Conta** deve reunir:
 - Fornecedores permanecem candidatos até prova técnica, análise contratual e aprovação das proprietárias.
 - Requisito eliminatório do PSP: cobrança/QR Code individual, de uso único, com expiração efetiva de 600 segundos, consulta de status, webhooks autenticáveis, idempotência e reembolsos total/parcial.
 - Titularidade das contas e contratos deve permanecer com as proprietárias/empresa responsável; o fornecedor de software recebe acesso técnico mínimo.
+
+### 41. Modelagem lógica de dados
+
+- O modelo lógico de entidades, relacionamentos, estados, invariantes e transações críticas está em [MODELAGEM-DE-DADOS.md](./MODELAGEM-DE-DADOS.md).
+- A modelagem deve refletir os requisitos funcionais deste escopo e não introduzir funcionalidades além do MVP.
+- A migration física depende de validar os pontos pendentes do modelo, o provedor Pix escolhido, a política de retenção e os testes de concorrência.
