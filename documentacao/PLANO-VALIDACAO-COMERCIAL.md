@@ -1533,3 +1533,27 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Mídia marcada como sem autorização não pode ser publicada.
 - Alterações de conteúdo são salvas como rascunho e têm autoria/data registradas.
 - Evento com venda confirmada não permite alteração comum de imagens, logos ou layout.
+
+### 37. Relatórios e indicadores — decisões registradas
+
+- Painel consolidado e visão individual por evento.
+- Filtros por período, evento e estado da transação.
+- Indicadores operacionais: ingressos vendidos/confirmados, participantes, capacidade, ocupação, vagas, lista de espera, cancelamentos, ausências e check-ins.
+- Indicadores financeiros: vendas brutas confirmadas, valores recebidos, pagamentos pendentes/expirados/falhos, reembolsos por estado, taxas do provedor e líquido após taxas e reembolsos.
+- Não classificar pagamento pendente como receita recebida; não misturar reembolso solicitado com concluído.
+- Não apresentar lucro ou margem no MVP sem cadastro completo de custos e despesas.
+- Exportação CSV disponível somente a perfis autorizados.
+- Relatórios financeiros não exibem dados pessoais por padrão.
+- Alertas para divergências, pagamentos inconclusivos e reembolsos com falha.
+
+### 37.1 Critérios de aceite
+
+- Totais do painel correspondem aos registros financeiros e operacionais de origem.
+- Filtros por período, evento e estado retornam dados coerentes.
+- Valores brutos, recebidos, taxas, reembolsos e líquido são exibidos separadamente e com critérios de cálculo identificáveis.
+- Pagamentos pendentes não entram no total recebido.
+- Reembolsos pendentes e concluídos aparecem em estados distintos.
+- Indicadores de ocupação e check-in correspondem aos ingressos e validações registrados.
+- Exportação CSV respeita filtros e permissões e não inclui dados pessoais desnecessários.
+- Perfil sem permissão financeira não acessa valores, taxas ou exportações financeiras.
+- Pendências de reconciliação aparecem com acesso ao respectivo registro administrativo.
