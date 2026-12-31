@@ -834,3 +834,13 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - A área do cliente apresenta próximos eventos, reservas, ingressos/QR Codes, compras anteriores, cancelamentos, reembolsos e status dos pagamentos.
 - Exibir estados financeiros de forma fiel à confirmação do provedor e manter separação entre comprador e participantes.
 
+
+
+### 32.1 Segurança e controle da conta
+
+- Permitir que o cliente solicite a exclusão da conta pela própria área autenticada, com confirmação reforçada e explicação dos efeitos.
+- Preservar somente os registros transacionais e documentos cuja retenção seja necessária por obrigação legal ou exercício regular de direitos; eliminar ou anonimizar os demais dados quando não houver finalidade legítima para mantê-los.
+- Permitir alteração autônoma de telefone e e-mail, condicionada à verificação do novo contato por código de uso único. O contato anterior permanece ativo até a validação do novo.
+- Disponibilizar consulta de sessões/dispositivos conectados e encerramento individual ou global de sessões.
+- Oferecer recuperação assistida quando o cliente perder acesso simultaneamente ao telefone/WhatsApp e ao e-mail, com verificação de identidade e trilha de auditoria.
+- Registrar eventos de segurança e notificar contatos previamente verificados sobre alterações relevantes, sempre que possível.
