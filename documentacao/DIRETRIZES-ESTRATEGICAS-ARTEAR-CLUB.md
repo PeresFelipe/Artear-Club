@@ -644,7 +644,8 @@ Correções textuais devem manter o sentido da oferta e das condições aceitas,
 - Cada pessoa notificada terá 1 hora para concluir a compra pelo fluxo normal. O aviso não reserva a vaga nem gera cobrança.
 - - Cada pessoa notificada poderá comprar **apenas 1 ingresso** naquela oportunidade; não haverá campo para informar quantidade desejada na lista de espera.
 - O prazo de 1 hora começa no registro do envio da notificação pelo sistema/provedor; não depende de confirmação de entrega, abertura ou leitura pelo cliente.
-- Se não concluir a compra em 1 hora, a oportunidade passa automaticamente à próxima pessoa elegível. Repetir o avanço da fila até preencher as vagas ou esgotar os inscritos.
+- Se não concluir a compra em 1 hora, a oportunidade passa automaticamente à próxima pessoa elegível.
+- Quem não comprar dentro do prazo perde somente aquela oportunidade e permanece na lista. Só poderá receber uma nova oportunidade depois que todas as pessoas elegíveis que ainda não tiveram sua vez naquela rodada forem notificadas; depois disso, a fila poderá iniciar nova rodada, preservando a ordem de prioridade. Repetir o avanço da fila até preencher as vagas ou esgotar os inscritos.
 - Registrar internamente posição/prioridade, horário de entrada, notificações, prazos e resultados; não mostrar posição ao cliente.
 - Impedir inscrições duplicadas e permitir sair da lista.
 - Quem sair voluntariamente da lista poderá se inscrever novamente, mas a nova inscrição será registrada no final da fila, com novo horário de entrada e sem recuperar a prioridade anterior.
