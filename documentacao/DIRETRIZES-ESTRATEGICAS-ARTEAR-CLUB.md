@@ -620,19 +620,33 @@ Esses detalhes precisam ser definidos com as proprietárias, o provedor de pagam
 
 **Origem:** preocupação levantada pelo fornecedor durante a descoberta sobre tornar imutáveis as configurações depois da criação do evento.
 
-### 27.1 Diretriz recomendada: evento não deve ficar permanentemente bloqueado
+### 27.1 Regra definida: edição limitada após a primeira venda
 
-Não é recomendável tornar todas as informações e regras de um evento imutáveis imediatamente após sua criação. Uma trava absoluta poderia impedir a correção de erros de digitação, ajustes operacionais necessários e atualizações legítimas antes da abertura das vendas.
+Antes da primeira venda confirmada, as pessoas autorizadas podem editar a configuração do evento normalmente.
 
-As proprietárias devem poder configurar o evento e suas regras no cadastro e continuar editando-as conforme o estado do evento e o impacto da mudança. A permissão de edição, contudo, deve ser acompanhada de histórico, validações e proteções para participantes que já compraram.
+Após a primeira venda confirmada, permitir **somente correções textuais** (ortografia, digitação e clareza), sem modificar o conteúdo material da oferta. Data, horário, preço, capacidade, local, duração, formato, imagens, logotipos e demais campos não textuais ficam bloqueados.
 
-### 27.2 Comportamento por estado do evento
+Correções textuais devem manter o sentido da oferta e das condições aceitas, com histórico do texto anterior/novo, responsável e data/hora.
 
-- **Rascunho:** edição livre pelas pessoas autorizadas, sem impacto sobre compras.
-- **Publicado, sem compras:** permitir edição das informações e políticas; registrar alterações relevantes e atualizar a página pública.
-- **Publicado, com compras:** permitir correções e mudanças administrativas, mas avaliar o impacto antes de salvar. Mudanças de preço devem valer para novas compras; compras existentes preservam preço e condições aceitas. Alterações de regras não devem reduzir retroativamente direitos ou prazos já comunicados.
-- **Data, horário ou local alterados após compras:** tratar como mudança relevante, com fluxo específico de comunicação e tratamento das reservas afetadas; não fazer alteração silenciosa.
-- **Encerrado ou realizado:** manter o registro histórico protegido contra edição comum. Correções administrativas excepcionais devem ser identificadas, justificadas e auditadas.
+### 27.2 Duplicação e publicação
+
+- Evento criado pelas pessoas autorizadas é publicado imediatamente, sem aprovação adicional.
+- Duplicar evento cria novo rascunho independente.
+- A cópia pode reutilizar conteúdo editorial e visual, mas nunca reservas, pagamentos, participantes, QR Codes, check-ins, lista de espera ou histórico transacional.
+- O novo evento deve ser revisado antes de sua publicação.
+
+### 27.3 Esgotamento e lista de espera
+
+- Manter evento visível com estado **Esgotado** quando não houver vagas.
+- Permitir que clientes entrem na lista de espera.
+- Quando uma vaga reabrir, avisar os inscritos pelos canais disponíveis (WhatsApp e e-mail).
+- A notificação não reserva nem cobra a vaga automaticamente; o cliente deverá concluir a compra pelo fluxo normal.
+- Impedir inscrições duplicadas do mesmo cliente no mesmo evento e permitir sair da lista.
+- Ordem de prioridade e prazo para cada pessoa aproveitar a vaga ainda precisam ser definidos.
+
+### 27.4 Exceções após a venda
+
+Se for indispensável alterar data, horário ou outro campo bloqueado após a venda, não fazer a alteração como edição comum. As responsáveis deverão tratar a situação como exceção, com comunicação aos participantes e análise das consequências para as reservas, respeitando os direitos aplicáveis.
 
 ### 27.3 Versão das condições aceita em cada compra
 
@@ -790,3 +804,15 @@ O provedor ainda não foi escolhido. A contratação e as contas financeiras per
 - **Dependências:** as proprietárias devem disponibilizar conta/número oficial de WhatsApp Business, aprovar templates e providenciar domínio de e-mail autenticado. Custos de mensagens e serviços devem ser considerados na operação.
 
 Mensagens transacionais devem ser separadas de marketing e ter histórico por canal, com status, data/hora, tentativas e referência do provedor.
+
+
+## 31. Publicação, duplicação, esgotamento e edição — decisões
+
+- Publicação imediata pelas pessoas autorizadas, sem aprovação adicional.
+- Duplicação de evento anterior como novo rascunho, sem dados transacionais ou participantes herdados.
+- Página permanece visível como esgotada e oferece lista de espera.
+- Abertura de vaga dispara aviso aos inscritos por WhatsApp e e-mail disponíveis; aviso não garante nem reserva a vaga.
+- Personalização individual por evento: textos, imagens, logotipos e elementos visuais.
+- Depois da primeira venda confirmada, somente correções textuais sem mudança material da oferta. Data e horário, assim como os demais campos não textuais, ficam bloqueados.
+- Ordem da lista de espera e prazo de prioridade para cada notificado permanecem pendentes de definição.
+
