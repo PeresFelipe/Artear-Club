@@ -733,3 +733,43 @@ Regras de segurança:
 Referências:
 - [Código de Defesa do Consumidor — art. 49](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm).
 - [Decreto nº 13.108/2026 — arts. 1º, 16 e 20 a 22](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
+
+## 29. Pagamento no MVP — decisões registradas
+
+**Origem:** respostas do fornecedor durante a descoberta; confirmar condições comerciais e contratuais com as proprietárias antes da contratação do provedor.
+
+### 29.1 Meio de pagamento
+
+- O MVP aceitará **somente Pix**, por cobrança gerada por provedor integrado.
+- Cartão, dinheiro presencial, transferência avulsa e pagamento por chave Pix estática ficam fora do MVP.
+- Não haverá envio de comprovante pelo cliente nem aprovação manual pelas responsáveis.
+- A reserva só será confirmada quando o provedor informar pagamento efetivamente recebido, por webhook autenticado e/ou consulta de status no servidor.
+
+### 29.2 Prazo de retenção da vaga
+
+A vaga ficará retida por **10 minutos**, contados a partir da criação da cobrança Pix e da exibição dos dados de pagamento ao cliente. O provedor deverá permitir configurar prazo de expiração compatível.
+
+No encerramento do prazo, a plataforma consultará o provedor antes de liberar a vaga. Webhook atrasado não pode causar expiração indevida quando o pagamento tiver sido realizado dentro do prazo. Se o provedor confirmar ausência de pagamento/expiração, a reserva expira e a capacidade é liberada. Se o estado for inconclusivo, a plataforma deverá abrir conciliação segura, sem confirmar a compra nem liberar capacidade às cegas.
+
+Se houver pagamento tardio após a reserva expirar e a vaga já tiver sido disponibilizada, o sistema não poderá ultrapassar a lotação. O caso será sinalizado para conciliação e solução financeira.
+
+### 29.3 Implicações para o produto
+
+- Exibir contador/prazo e instrução clara de pagamento.
+- Gerar QR Code Pix e código copia-e-cola exclusivos por cobrança, conforme suporte do provedor.
+- Confirmar pagamento apenas por informação autenticada do provedor, com idempotência e proteção contra eventos repetidos ou fora de ordem.
+- Não disponibilizar upload de comprovante, fila de análise manual ou aprovação administrativa de pagamento.
+- Manter histórico da cobrança, expiração, confirmação, falhas e conciliação.
+- O recibo operacional da reserva não deve ser confundido com documento fiscal ou comprovante bancário.
+
+### 29.4 Critérios para escolha do provedor
+
+Avaliar:
+- Pix dinâmico e cobrança individual por reserva;
+- expiração configurável em 10 minutos;
+- webhook assinado e consulta de status;
+- suporte a reembolso total/parcial;
+- consulta/conciliação de pagamentos e identificação de pagamentos tardios;
+- taxas, prazo de recebimento, suporte, estabilidade, sandbox e documentação.
+
+O provedor ainda não foi escolhido. A contratação e as contas financeiras pertencem às proprietárias; o fornecedor do software implementará a integração aprovada.
