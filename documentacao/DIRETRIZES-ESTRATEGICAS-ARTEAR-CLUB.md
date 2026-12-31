@@ -933,3 +933,13 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Upload validado e otimizado de imagens e vídeos curtos; acessibilidade com texto alternativo, legendas e contraste adequado.
 - Exigir direitos de uso e autorização de imagem quando aplicável. Não publicar mídia sinalizada como não autorizada.
 - Após primeira venda confirmada, respeitar bloqueios de conteúdo não textual e permitir somente correções textuais não materiais na edição comum.
+
+### 37. Relatórios e indicadores para as proprietárias
+
+- Oferecer visão gerencial consolidada e visão detalhada por evento, com filtros por período e estado.
+- Mostrar separadamente vendas confirmadas, valores recebidos, pendências, reembolsos e taxas do provedor. Não confundir venda com dinheiro recebido nem apresentar lucro sem dados completos de despesas.
+- Acompanhar capacidade, ocupação, vagas, lista de espera, cancelamentos, check-ins e ausências.
+- Permitir comparar eventos e períodos e exportar CSV conforme permissões.
+- Derivar indicadores de registros transacionais e operacionais auditáveis, sem depender de planilhas paralelas.
+- Restringir dados financeiros às proprietárias e aos perfis autorizados; reduzir dados pessoais nos relatórios.
+- Sinalizar pendências de reconciliação, pagamentos inconclusivos e reembolsos com falha.
