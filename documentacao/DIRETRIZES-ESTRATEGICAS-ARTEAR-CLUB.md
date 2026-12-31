@@ -581,7 +581,7 @@ Quando o Artear Club cancelar um evento por decisão da organização, os client
 
 Esta será a única alternativa oferecida pela plataforma para esse cenário. Não haverá crédito para experiências futuras, saldo armazenado no cadastro, carteira, cupom de compensação ou conversão da compra cancelada em remarcação. O cliente não deverá ser direcionado a aceitar uma experiência futura em substituição ao reembolso.
 
-A regra se aplica ao cancelamento iniciado pela organização. A política para desistência ou cancelamento solicitado pelo próprio cliente permanece separada e ainda precisa ser definida.
+A regra se aplica ao cancelamento iniciado pela organização. A política de desistência solicitada pelo cliente está consolidada na seção 28 deste documento.
 
 ### 26.2 Fluxo recomendado
 
@@ -611,7 +611,7 @@ Reservas sem pagamento confirmado não geram reembolso, mas devem ser canceladas
 - Qual provedor e qual meio serão utilizados para realizar os reembolsos?
 - Qual o prazo operacional esperado e como será comunicado ao cliente?
 - Como tratar pagamentos feitos por meios cujo estorno não seja suportado diretamente pelo provedor?
-- Qual será a política para desistência ou cancelamento solicitado pelo próprio cliente?
+- A política de desistência do cliente está registrada na seção 28; confirmar sua aprovação pelas proprietárias e a validação jurídica.
 - Como serão tratados casos excepcionais, como falha do provedor ou cancelamento parcial de uma experiência?
 
 Esses detalhes precisam ser definidos com as proprietárias, o provedor de pagamento e, quando necessário, orientação jurídica/contábil. A existência de limitações técnicas não deve transformar automaticamente o valor em crédito ou obrigar o cliente a aceitar outra experiência.
@@ -657,63 +657,79 @@ Alterações futuras na configuração do evento devem gerar uma nova versão pa
 
 A política de versionamento e proteção de compras é uma recomendação de produto e arquitetura. Os limites de edição e os procedimentos de exceção deverão ser aprovados pelas proprietárias.
 
-## 28. Cancelamento, check-in e saída antecipada
+## 28. Cancelamentos, reembolsos, check-in e não comparecimento
 
-**Status:** regra comercial informada pelo fornecedor durante a descoberta; aprovação das proprietárias e revisão jurídica necessárias antes da publicação dos termos.
+**Status:** decisões propostas pelo fornecedor com base nas respostas da descoberta; aprovação das proprietárias e revisão jurídica necessárias antes da publicação.
 
-### 28.1 Desistência voluntária antes do evento
+### 28.1 Cancelamento voluntário até 24 horas antes
 
-Como política comercial padrão, o cliente poderá solicitar o cancelamento voluntário pela área da reserva até **24 horas antes do horário de início da experiência**. O prazo será calculado pelo horário exato da sessão e pelo fuso do evento.
+- O cliente poderá cancelar pela área da reserva até **24 horas antes do horário exato de início** da experiência.
+- O cancelamento poderá abranger a compra inteira ou somente participantes/ingressos selecionados.
+- Ao confirmar, o sistema cancela as vagas escolhidas, solicita automaticamente o reembolso integral do valor pago correspondente e libera imediatamente essas vagas para nova compra.
+- Em compra parcial, as demais vagas permanecem ativas e não são canceladas.
+- O valor efetivamente pago atribuível a cada ingresso deve ficar registrado na compra. O cancelamento parcial usa esse valor original, sem recalcular com preço ou regra comercial posterior.
+- O cancelamento da vaga e a liberação da capacidade devem ocorrer de forma atômica e idempotente. Uma vaga só pode ser liberada uma vez.
 
-Nas últimas 24 horas anteriores ao início, o cancelamento comercial automático deixa de ser oferecido. Ainda assim, a área da reserva deverá manter um canal direto, simples e acessível para registrar a solicitação e encaminhá-la às responsáveis. O pedido deve gerar registro de data/hora e confirmação de recebimento; o cliente não deverá precisar procurar um contato externo por conta própria. As responsáveis analisarão os pedidos feitos dentro desse período, sem rejeição automática pelo sistema.
+### 28.2 Processamento do reembolso
 
-O prazo comercial de 24 horas não poderá limitar direitos legais de arrependimento que sejam aplicáveis. O CDC, art. 49, prevê prazo legal em determinadas contratações fora do estabelecimento; para ingressos eletrônicos de eventos abrangidos pelo Decreto nº 13.108/2026, o art. 16 garante o exercício desse direito e exige canal específico, claro e de fácil acesso. A incidência dessas normas sobre as experiências do Artear e o fluxo operacional deverão ser confirmados por assessoria jurídica antes da publicação dos termos.
+O sistema deverá solicitar o reembolso automaticamente ao provedor de pagamento após a confirmação do cancelamento. O pedido de reembolso e o estado da reserva são controles separados:
 
-### 28.2 Regra após check-in
+- Estados possíveis do reembolso: solicitado, em processamento, concluído ou com falha.
+- O prazo de crédito efetivo depende do meio de pagamento e do provedor; a plataforma não deve prometer disponibilidade instantânea do dinheiro.
+- Se o provedor falhar, a reserva permanece cancelada e a vaga liberada. O painel administrativo gera alerta para conciliação e nova tentativa controlada.
+- Usar chave de idempotência para impedir estornos duplicados; registrar valor, ingresso(s) cancelado(s), referência externa, datas e histórico de respostas do provedor.
+- O reembolso integral significa devolver todo o valor efetivamente pago e alocado à(s) vaga(s) cancelada(s), sem retenção comercial nesta janela.
 
-Depois que o check-in for registrado, a plataforma desabilitará o **cancelamento automático pelo cliente**. A reserva continuará exibindo um canal direto, claro e fácil para o participante solicitar atendimento/cancelamento ou conversar com as responsáveis. A solicitação será encaminhada às proprietárias para análise e resposta.
+### 28.3 Últimas 24 horas e após check-in
 
-A plataforma não fará estorno nem reembolso proporcional automaticamente apenas porque o participante saiu antes do encerramento. Também não cobrará separadamente os materiais previstos no preço da experiência.
+Nas últimas 24 horas anteriores ao início, o cancelamento comercial automático deixa de ser oferecido. Após check-in, também não haverá cancelamento automático pelo cliente. Em ambos os casos, a reserva manterá um canal direto, claro e acessível para registrar a solicitação e conversar com as responsáveis.
 
-### 28.3 Materiais e preço
+As responsáveis analisarão a solicitação; o sistema não deverá rejeitar automaticamente o pedido apenas pelo prazo ou pela existência de check-in.
 
-O preço da experiência será tratado como pacote único, incluindo a participação e os materiais descritos na oferta. A preparação, separação ou disponibilização dos materiais será controlada internamente pelas organizadoras. Não haverá cobrança extra de material ao participante que sair antes do fim, nem cálculo automático de devolução de uma parcela identificada como “material”.
+**Ressalva legal:** a janela comercial de 24 horas não restringe direitos legais de arrependimento eventualmente aplicáveis. O CDC, art. 49, prevê o direito em determinadas contratações fora do estabelecimento. Para ingressos eletrônicos de eventos abrangidos pelo Decreto nº 13.108/2026, o art. 16 exige canal específico, claro e de fácil acesso. A aplicabilidade às experiências do Artear e o fluxo correspondente devem ser validados juridicamente antes da publicação dos termos.
 
-O custo já incorrido com materiais ajuda a explicar a composição operacional do preço, mas não elimina, por si só, direitos legais nem resolve reclamações sobre serviço não prestado conforme a oferta.
+### 28.4 Não comparecimento (*no-show*)
 
-### 28.4 Limite do registro de check-in
+- Participante sem check-in até o encerramento da sessão poderá ser registrado como não comparecimento.
+- Não haverá reembolso automático por não comparecimento.
+- As responsáveis poderão analisar situações excepcionais; direitos legais aplicáveis permanecem preservados.
+- O registro de ausência deverá permitir correção administrativa auditada caso tenha ocorrido falha no check-in.
 
-Na primeira versão, registrar somente:
-- participante/ingresso associado;
-- data e hora do check-in;
-- pessoa responsável pelo registro.
+### 28.5 Materiais e saída antecipada
 
-Não criar registro de saída, cronômetro de permanência ou declaração automática de participação integral. O check-in comprova a chegada registrada, não a permanência até o fim.
+O preço da experiência será tratado como pacote único, incluindo a participação e os materiais descritos na oferta. Não haverá cobrança adicional de materiais nem cálculo automático de reembolso proporcional quando alguém sair antes do encerramento por decisão própria.
 
-#### 28.4.1 Duas formas de realizar o check-in
+Custos de materiais preparados ou separados são controles operacionais internos. Eles não eliminam direitos legais nem justificam rejeição automática de reclamações sobre falha ou divergência entre a experiência entregue e a oferta.
 
-A operação terá as duas opções no mesmo painel, sem criar dois tipos diferentes de presença:
+### 28.6 Registro e modalidades de check-in
 
-1. **Check-in manual pela lista:** a responsável seleciona a sessão, localiza o participante e confirma a entrada.
-2. **Check-in por QR Code:** a responsável abre o leitor no dispositivo autenticado e escaneia o QR Code individual daquele participante/ingresso.
+Na primeira versão, registrar participante/ingresso, data/hora e responsável. Não criar registro de saída, cronômetro de permanência ou declaração automática de participação integral.
 
-As duas opções geram o mesmo registro no sistema. O check-in é individual por participante, inclusive quando várias pessoas estão vinculadas a uma única compra.
+O painel administrativo terá duas opções para realizar o mesmo check-in:
 
-Diretrizes de segurança e operação:
-- O QR Code não deve expor nome, CPF, telefone ou outros dados pessoais. Deve transportar apenas um token aleatório, único e não previsível.
-- O servidor valida o token, a reserva, a sessão e o estado do check-in. A imagem do QR Code não é, por si só, prova de autorização.
-- Armazenar apenas o hash do token; nunca o token em texto puro no banco.
-- A leitura é realizada por uma responsável/colaboradora autorizada e autenticada. Não permitir auto check-in por link público nesta versão.
-- Manter o check-in manual como alternativa quando o QR Code não estiver disponível, estiver ilegível ou houver problema com a câmera.
-- Uma segunda leitura ou tentativa manual para participante já registrado deve mostrar “check-in já realizado”, sem duplicar o registro.
-- Guardar método utilizado, data/hora e responsável para auditoria.
+1. **Manual pela lista:** a responsável seleciona a sessão, localiza o participante e confirma a entrada.
+2. **QR Code:** a responsável autenticada lê o código individual do participante/ingresso pela câmera do dispositivo.
 
-### 28.5 Limite jurídico e canal de atendimento
+As duas formas atualizam o mesmo registro. Cada participante de uma compra múltipla terá seu próprio QR Code.
 
-A desativação do cancelamento automático nas últimas 24 horas ou após check-in não deve ser redigida como renúncia do consumidor a direitos legais, nem justificar rejeição automática de qualquer solicitação.
+Regras de segurança:
+- O QR Code contém apenas token aleatório, único e não previsível, sem nome, CPF ou telefone.
+- O servidor valida token, sessão, reserva e estado do check-in.
+- Armazenar somente o hash do token.
+- Somente pessoa autorizada e autenticada realiza a leitura; não haverá auto check-in público nesta versão.
+- QR Code inválido, de outra sessão ou já utilizado não cria novo check-in.
+- A lista manual permanece como contingência.
+- Registrar método, data/hora e responsável.
 
-O CDC, art. 49, prevê direito de arrependimento em determinadas contratações fora do estabelecimento comercial. O Decreto nº 13.108/2026, arts. 1º e 16, disciplina a venda eletrônica de ingressos para eventos e exige canal específico, claro e de fácil acesso para o exercício desse direito, vedando procedimentos que dificultem ou retardem o cancelamento. A caracterização das experiências do Artear como eventos/ingressos abrangidos pelo Decreto e o desenho do canal devem ser validados juridicamente antes da publicação.
+### 28.7 Validações antes do lançamento
+
+- Confirmar com as proprietárias a política comercial e os textos apresentados antes da compra.
+- Definir a regra de alocação do valor pago a cada ingresso para cancelamentos parciais, inclusive se houver descontos ou taxas no futuro.
+- Confirmar provedor, meios suportados, prazos de processamento e procedimento para falhas de reembolso.
+- Definir responsáveis por receber solicitações nas últimas 24 horas e após check-in.
+- Validar juridicamente a janela comercial de 24 horas, o canal de arrependimento e o tratamento de não comparecimento.
+- Revisar separadamente a política de cancelamento, adiamento ou alteração relevante pela organização. O Decreto nº 13.108/2026, arts. 20 a 22, prevê opções ao consumidor em eventos abrangidos; a política anteriormente registrada de somente reembolso precisa dessa revisão.
 
 Referências:
 - [Código de Defesa do Consumidor — art. 49](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm).
-- [Decreto nº 13.108/2026 — arts. 1º e 16](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
+- [Decreto nº 13.108/2026 — arts. 1º, 16 e 20 a 22](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
