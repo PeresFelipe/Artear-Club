@@ -1604,3 +1604,10 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Comparar taxas e condições reais de Asaas e Pagar.me, incluindo reembolso parcial, saldo para estorno, prazo de liquidação e suporte.
 - Testar WhatsApp oficial, OTP, entrega de e-mail, armazenamento privado, backup e restauração.
 - Critério de aceite: custos recorrentes e variáveis documentados, contas sob titularidade do negócio, integrações aprovadas e nenhum requisito eliminatório pendente.
+
+### 41. Validação da modelagem de dados
+
+- Revisar [MODELAGEM-DE-DADOS.md](./MODELAGEM-DE-DADOS.md) com arquitetura e regras comerciais.
+- Validar constraints, índices, estados e migrations em PostgreSQL real.
+- Testar concorrência de capacidade, idempotência financeira, check-in único, FIFO da lista de espera e permissões.
+- Critério de aceite: nenhum cenário testado excede capacidade, duplica efeitos financeiros ou permite check-in de ingresso inválido.
