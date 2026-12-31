@@ -972,3 +972,10 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Consultar [INFRAESTRUTURA-E-FORNECEDORES.md](./INFRAESTRUTURA-E-FORNECEDORES.md) para alternativas, preços, riscos e critérios de contratação.
 - Não assumir compromissos comerciais nem contratar serviços em nome das proprietárias.
 - Priorizar portabilidade, titularidade das contas pelo negócio, custos previsíveis e prova técnica antes de produção.
+
+### 41. Diretrizes de modelagem de dados
+
+- Usar [MODELAGEM-DE-DADOS.md](./MODELAGEM-DE-DADOS.md) como referência lógica para o esquema PostgreSQL.
+- Preservar histórico sem duplicar desnecessariamente dados pessoais; aplicar minimização e retenção.
+- Garantir integridade transacional de capacidade, pagamentos, ingressos, reembolsos e check-in.
+- Não gerar migration de produção antes de validar invariantes, estados, constraints e concorrência.
