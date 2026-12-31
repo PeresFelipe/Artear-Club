@@ -1032,6 +1032,7 @@ Cada evento poderá ter identidade própria, incluindo textos, descrição, imag
 - Se várias pessoas notificadas não concluírem a compra, continuar avançando na fila até que as vagas sejam ocupadas ou não haja mais pessoas elegíveis.
 - Registrar posição/prioridade internamente, data/hora de entrada, notificações, prazo, resultado e histórico. A posição interna não será exposta ao cliente.
 - Permitir sair da lista e impedir inscrições duplicadas do mesmo cliente no mesmo evento.
+- Quem sair voluntariamente da lista poderá se inscrever novamente, mas a nova inscrição será registrada no final da fila, com novo horário de entrada e sem recuperar a prioridade anterior.
 
 ### 31.4 Edição depois da primeira venda confirmada
 
