@@ -1089,3 +1089,10 @@ O cliente deve conseguir abrir os detalhes da reserva e consultar as informaçõ
 - Disponibilizar área de gerenciamento de sessões/dispositivos autenticados, com informações úteis para reconhecimento e opção de encerrar sessões individualmente ou todas as demais sessões.
 - Se perder acesso aos dois canais (WhatsApp/telefone e e-mail), oferecer recuperação por atendimento. A equipe deverá seguir procedimento de verificação de identidade, registrar a solicitação e não liberar acesso apenas com dados facilmente conhecidos por terceiros.
 - Alterações de contato, recuperação de conta, exclusão e encerramento de sessões devem gerar registros de segurança e notificações aos contatos previamente verificados, quando possível.
+
+### 32.5 Foto e dados pessoais do perfil
+
+- Permitir foto de perfil opcional. A conta funciona normalmente sem foto.
+- Permitir que o cliente altere nome e data de nascimento, com validações adequadas.
+- Validar formato e consistência da data de nascimento e aplicar novamente as regras de elegibilidade etária quando ela for relevante para uma inscrição/participação.
+- Alterações de dados pessoais devem ser protegidas por autenticação, registradas quando relevantes para segurança e refletidas nos dados cadastrais sem alterar indevidamente registros históricos de compras e participantes.
