@@ -1479,3 +1479,32 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Falha no reembolso gera pendência administrativa com histórico e responsável.
 - Nenhum cenário permite exceder a capacidade do evento.
 - Histórico financeiro permanece auditável.
+
+### 35. Operação dos eventos — decisões registradas
+
+- Proprietárias/administradores autorizados gerenciam eventos sem depender do fornecedor para tarefas rotineiras.
+- Criar rascunho, editar antes da primeira venda, pré-visualizar e publicar diretamente.
+- Duplicar evento cria rascunho e copia apenas conteúdo/configuração visual, sem dados transacionais, participantes, QR Codes, check-ins ou lista de espera.
+- Painel mostra status, capacidade, vagas, vendas, pagamentos pendentes e lista de espera.
+- Após primeira venda confirmada, somente correções textuais não materiais são permitidas em edição comum.
+- Participantes e estados dos ingressos podem ser consultados com acesso restrito.
+- Check-in por QR Code individual e busca manual de contingência; registrar operador e data/hora; impedir duplicidade.
+- Check-in é o único registro de presença. Não há check-out nem cronômetro.
+- Após check-in, auto cancelamento fica desabilitado.
+- Painel do dia mostra ingressos válidos, check-ins e ocorrências.
+- Sem portal de parceiros no MVP.
+- Permissões administrativas por função e trilha de auditoria.
+
+### 35.1 Critérios de aceite
+
+- Usuário autorizado cria, edita, pré-visualiza e publica evento.
+- Duplicação não copia nenhum dado transacional ou pessoal.
+- Campos bloqueados após a primeira venda não podem ser alterados pela edição comum.
+- Usuário com permissão somente de check-in não acessa dados financeiros ou configurações administrativas.
+- QR Code válido gera um único check-in; segunda leitura informa que já foi utilizado.
+- Ingresso cancelado, reembolsado ou substituído não pode realizar check-in.
+- Busca manual aplica as mesmas regras da leitura do QR Code.
+- Check-in registra usuário e data/hora.
+- Após check-in, cliente não consegue cancelar pelo autoatendimento.
+- Ações administrativas sensíveis ficam registradas para auditoria.
+- Parceiros não conseguem acessar o painel administrativo.
