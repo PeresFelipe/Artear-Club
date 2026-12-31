@@ -1306,6 +1306,7 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - A prioridade segue a ordem cronológica de inscrição.
 - Quando reabrirem várias vagas, notificar simultaneamente pessoas suficientes para preencher a quantidade disponível, respeitando a ordem de entrada.
 - Cada pessoa notificada tem 1 hora para concluir a compra pelo checkout normal. O aviso não reserva a vaga e não gera cobrança.
+- O prazo de 1 hora começa no registro do envio da notificação pelo sistema/provedor; não depende de confirmação de entrega, abertura ou leitura pelo cliente.
 - Sem compra concluída dentro de 1 hora, notificar automaticamente a próxima pessoa elegível, respeitando a ordem e as vagas ainda abertas.
 - Repetir o processo até preencher as vagas ou não haver mais pessoas elegíveis.
 - Registrar internamente entrada, prioridade, notificações, prazo e resultado. Permitir saída da lista e impedir duplicidade por cliente/evento.
