@@ -262,3 +262,15 @@ A implementação deve preservar:
 - lista de espera FIFO por rodadas e ofertas sem reserva automática;
 - preferências e consentimentos por categoria/canal;
 - auditoria append-only e transactional outbox.
+
+## 18. Contratos de API e fluxos técnicos
+
+Os contratos HTTP, endpoints, envelopes de resposta/erro, permissões, webhooks, estados e fluxos ponta a ponta estão em [CONTRATOS-API-E-FLUXOS.md](./CONTRATOS-API-E-FLUXOS.md).
+
+A implementação deve manter:
+- API versionada em `/api/v1`, com validação de schemas no servidor.
+- Autenticação e autorização em cada operação sensível.
+- Idempotência para checkout, pagamentos, cancelamentos e reembolsos.
+- Webhooks autenticados, deduplicados e processados de forma assíncrona.
+- OpenAPI gerada/validada no CI e contratos tipados entre frontend e backend.
+- Nenhuma confirmação financeira ou liberação de capacidade baseada somente em estado informado pelo navegador.
