@@ -1508,3 +1508,28 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Após check-in, cliente não consegue cancelar pelo autoatendimento.
 - Ações administrativas sensíveis ficam registradas para auditoria.
 - Parceiros não conseguem acessar o painel administrativo.
+
+### 36. Editor visual — decisões registradas
+
+- Editor por blocos pré-definidos, sem HTML/CSS/JavaScript livre.
+- Modelos reutilizáveis e seções para capa, descrição, galeria, programação, local, itens incluídos, preço/vagas, FAQ, regras e inscrição.
+- Blocos podem ser adicionados, removidos, reordenados e ocultados.
+- Personalização controlada por evento: paleta aprovada, fontes pré-definidas, imagens, logos, emojis e variantes de layout.
+- Pré-visualização para celular e computador.
+- Biblioteca de mídia com busca, organização e indicação de uso.
+- Upload de imagens e vídeos curtos com validação no servidor e otimização.
+- Direitos de uso e autorizações de imagem devem ser confirmados; mídia sem autorização não pode ser publicada.
+- Acessibilidade: texto alternativo, legendas/transcrições quando aplicável, contraste e navegação por teclado.
+- Após primeira venda confirmada, mídia, logos e layout ficam bloqueados para edição comum.
+
+### 36.1 Critérios de aceite
+
+- Administrador consegue montar página usando blocos sem escrever código.
+- É possível reordenar, ocultar, adicionar e remover blocos permitidos.
+- Pré-visualização representa corretamente os layouts mobile e desktop.
+- Arquivos inválidos, excessivos ou não permitidos são rejeitados no servidor.
+- Mídia é otimizada e entregue em variantes adequadas ao dispositivo.
+- Imagem sem texto alternativo gera alerta antes da publicação.
+- Mídia marcada como sem autorização não pode ser publicada.
+- Alterações de conteúdo são salvas como rascunho e têm autoria/data registradas.
+- Evento com venda confirmada não permite alteração comum de imagens, logos ou layout.
