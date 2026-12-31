@@ -69,11 +69,6 @@ export function PaginaInicial() {
 
   return (
     <main>
-      <div className="aviso-demo" role="status">
-        <span className="aviso-demo__ponto" />
-        <span>Ambiente de demonstração <b>·</b> dados e operações fictícios</span>
-      </div>
-
       <header className="cabecalho">
         <a className="marca" href="#inicio" aria-label="Artear Club, início">
           <span className="marca__selo">a.</span>
@@ -115,7 +110,7 @@ export function PaginaInicial() {
           </div>
         </div>
 
-        <div className="hero__arte" aria-label="Composição ilustrada de flores e cerâmica">
+        <div className="hero__arte" aria-hidden="true">
           <div className="hero__cartao hero__cartao--vertical">
             <IlustracaoExperiencia cor="terracota" />
             <span className="cartao-legenda">01 / criar</span>

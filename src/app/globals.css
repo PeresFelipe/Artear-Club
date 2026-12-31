@@ -200,3 +200,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid #5e79a3; outline-offs
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.carregamento, .pagina-erro { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 40px 24px; text-align: center; }
+.carregamento p, .pagina-erro > p:last-of-type { max-width: 380px; color: var(--suave); font-size: 13px; line-height: 1.8; }
+.carregamento__selo, .pagina-erro__selo { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; background: #e8d7c8; color: var(--terracota); font: italic 38px var(--serifada); }
+.pagina-erro h1 { margin: 0; font: 500 clamp(48px, 7vw, 78px)/1 var(--serifada); letter-spacing: -.06em; }
+.pagina-erro h1 em { color: var(--terracota); font-weight: 500; }

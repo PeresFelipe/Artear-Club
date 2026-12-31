@@ -26,12 +26,13 @@ Acesse http://localhost:3000.
 ```bash
 pnpm lint
 pnpm typecheck
+pnpm test
 pnpm build
 ```
 
 ## Estrutura
 
-- `src/app`: rotas, layout e estilos globais.
+- `src/app`: rotas, layout, estados de carregamento/erro e estilos globais.
 - `src/components`: componentes de interface.
 - `src/data`: conteúdo sintético da demonstração.
 - `src/domain`: tipos e regras puras de domínio.
