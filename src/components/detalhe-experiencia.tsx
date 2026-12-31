@@ -29,7 +29,7 @@ export function DetalheExperiencia({ experiencia }: Props) {
           <div className="detalhe-experiencia__dados">
             <div><span>QUANDO</span><strong>{experiencia.data}</strong><small>{experiencia.horario}</small></div>
             <div><span>DURAÇÃO</span><strong>{experiencia.duracao}</strong><small>Tempo para experimentar</small></div>
-            <div><span>ONDE</span><strong>Ateliê Artear</strong><small>Local ilustrativo da demonstração</small></div>
+            <div><span>ONDE</span><strong>{experiencia.local}</strong><small>Local ilustrativo da demonstração</small></div>
           </div>
 
           <div className="detalhe-experiencia__preco">

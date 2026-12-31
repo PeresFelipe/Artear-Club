@@ -106,7 +106,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #5e79a3; outline-offs
 .cartao-experiencia__rodape { display: flex; align-items: center; justify-content: space-between; margin-top: 19px; padding-top: 14px; border-top: 1px solid var(--linha); }
 .cartao-experiencia__rodape strong { font: 600 18px var(--serifada); }
 .cartao-experiencia__rodape span { color: #8b8479; font-size: 9px; }
-.botao-circular { width: 38px; height: 38px; border: 1px solid var(--linha); border-radius: 50%; background: transparent; font-size: 15px; cursor: pointer; transition: .2s ease; }
+.botao-circular { display: grid; place-items: center; text-decoration: none; width: 38px; height: 38px; border: 1px solid var(--linha); border-radius: 50%; background: transparent; font-size: 15px; cursor: pointer; transition: .2s ease; }
 .botao-circular:hover { background: var(--terracota); border-color: var(--terracota); color: white; transform: rotate(45deg); }
 .estado-esgotado { display: block; margin-top: 10px; color: #a45d48; font-size: 9px; }
 .estado-vazio { padding: 55px 20px; text-align: center; background: #ece5d9; }
