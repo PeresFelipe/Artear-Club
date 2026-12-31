@@ -127,3 +127,19 @@ O MVP só está pronto quando todos os fluxos críticos passam em homologação;
 3. Executar spike de infraestrutura e PSP em sandbox.
 4. Estimar fases com base na equipe e dependências reais.
 5. Iniciar Fase 0 com critérios de aceite por PR.
+
+
+## 10. Primeira entrega: protótipo simbólico de validação
+
+Antes de integrar serviços reais, a primeira entrega executável será o protótipo navegável descrito em [FLUXOGRAMA-FUNCIONAMENTO.md](./FLUXOGRAMA-FUNCIONAMENTO.md) e [GUIA-DE-PROGRAMACAO-IA.md](./GUIA-DE-PROGRAMACAO-IA.md).
+
+- Todos os eventos, pessoas, reservas, pagamentos, ingressos, mensagens e check-ins são fictícios.
+- Usar dados sintéticos, estado em memória e adaptadores mock.
+- Não chamar PSP, WhatsApp, e-mail, OTP externo ou qualquer serviço de produção.
+- Não coletar CPF ou dados pessoais verdadeiros.
+- Pix e QR Code são apenas ilustrativos e devem mostrar aviso de não validade.
+- Relógios de 10 minutos e uma hora são controláveis para testar cenários.
+- O protótipo deve validar UX e regras de negócio antes da persistência e integrações reais.
+- A primeira entrega não é uma plataforma pronta para venda ou operação de eventos.
+
+**Gate de saída:** jornadas de cliente e administração demonstráveis; cenários de pagamento, expiração, lista de espera, substituição, cancelamento e check-in testados; interface responsiva e acessível; ausência comprovada de chamadas externas e de dados reais.
