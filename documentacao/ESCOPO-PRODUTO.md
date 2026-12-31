@@ -332,7 +332,17 @@ O MVP deve priorizar pagamento integrado. O fluxo manual só será implementado 
 - A solicitação será recebida e tratada diretamente pelas responsáveis. O sistema não aprovará automaticamente reembolso proporcional nem rejeitará toda solicitação apenas porque existe um check-in.
 - Se o participante decidir sair antes do encerramento, não haverá cálculo automático de reembolso proporcional pelo tempo não utilizado, nem cobrança adicional separada pelos materiais. Situações excepcionais e reclamações sobre falha ou divergência na experiência serão avaliadas pelas responsáveis, observados os direitos legais aplicáveis.
 - O preço deverá ser apresentado como valor único da experiência, incluindo a participação e os materiais previstos na oferta. Custos de materiais preparados ou separados são controles operacionais internos; não devem virar uma dívida adicional do participante nem, isoladamente, fundamento automático para negar direito legal.
-- Na primeira versão, manter somente o registro de check-in, com data/hora e responsável pelo registro. Não criar controle de saída, duração individual de permanência ou status automático de “experiência concluída”.
+- Oferecer duas formas de realizar o check-in, disponíveis no mesmo painel administrativo:
+  1. **Manual:** a responsável abre a lista da sessão, pesquisa/localiza o participante e confirma o check-in.
+  2. **QR Code:** a responsável usa a câmera do celular/dispositivo para ler o QR Code individual do ingresso/participante e confirma o check-in.
+- As duas formas devem chamar a mesma operação no servidor e produzir exatamente o mesmo registro. O check-in é por participante/ingresso, mesmo quando uma compra contém várias vagas.
+- O QR Code deve conter somente um identificador/token aleatório e não dados pessoais. O servidor valida o token, a sessão, o estado da reserva e se aquele participante já teve check-in; não confiar apenas no conteúdo visual do QR Code.
+- O token do QR Code deve ser único e não previsível. Armazenar no banco somente seu hash, não o token em texto puro. A emissão, eventual regeneração e invalidação devem ser controladas pelo servidor.
+- A leitura deve ocorrer em uma tela administrativa autenticada por pessoa autorizada, nunca por uma página pública que permita ao próprio participante marcar sua entrada sem conferência.
+- Se o QR Code estiver indisponível, ilegível ou o dispositivo não permitir leitura, a responsável poderá concluir o check-in pela lista manual.
+- Se o participante já estiver com check-in registrado, uma nova leitura ou tentativa manual deverá informar que ele já entrou, sem criar outro registro ou duplicar a operação.
+- Registrar método utilizado (manual ou QR Code), data/hora e responsável pelo check-in para auditoria.
+- Não criar controle de saída, duração individual de permanência ou status automático de “experiência concluída”.
 - A interface e os termos não devem afirmar que o check-in representa renúncia a direitos legais. A aplicabilidade do art. 49 do CDC e do art. 16 do Decreto nº 13.108/2026 às experiências e ingressos do Artear deverá ser confirmada com assessoria jurídica. Se o Decreto for aplicável, o canal de arrependimento deverá permanecer específico, claro e de fácil acesso, sem procedimento que dificulte ou retarde o cancelamento.
 
 Referências normativas para revisão:
@@ -366,7 +376,7 @@ Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar
 | RF-019 | Registrar reembolsos e seus status | P1 |
 | RF-020 | Permitir upload/análise manual de comprovante, se necessário | P1 |
 | RF-021 | Relatório básico de vendas, ocupação e cancelamentos | P1 |
-| RF-022 | Check-in de participantes | P1 |
+| RF-022 | Check-in de participantes pela lista manual ou leitura de QR Code individual | P1 |
 | RF-023 | Lista de espera | P2 |
 | RF-024 | Integração OAuth bidirecional com Google Calendar | P2 |
 | RF-025 | Cupons, campanhas e automações avançadas | P2 |
@@ -461,7 +471,7 @@ A modelagem abaixo é conceitual e deve ser refinada em um diagrama lógico e mi
 | `venues` | Locais físicos | id, nome, endereço, CEP, complemento, referência, link de mapa |
 | `sessions` | Data/ocorrência da experiência | id, experience_id, venue_id, início, fim, capacidade, preço, status, instruções |
 | `bookings` | Reserva de vagas | id, código público aleatório, customer_id, session_id, quantidade, total, status, expires_at |
-| `booking_attendees` | Participantes da reserva | id, booking_id, nome, CPF, data_nascimento, telefone, status de check-in |
+| `booking_attendees` | Participantes da reserva | id, booking_id, nome, CPF, data_nascimento, telefone, check_in_at, check_in_by, check_in_method, check_in_token_hash |
 | `payment_attempts` | Tentativas/cobranças | id, booking_id, provedor, referência externa, método, valor, status, expiração, paid_at |
 | `payment_events` | Eventos recebidos do provedor | id, payment_attempt_id, referência do evento, tipo, recebido_em, processado_em |
 | `payment_evidence` | Comprovantes submetidos manualmente | id, booking_id, arquivo privado, status de análise, reviewed_by, reviewed_at |
