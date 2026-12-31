@@ -637,12 +637,14 @@ Correções textuais devem manter o sentido da oferta e das condições aceitas,
 
 ### 27.3 Esgotamento e lista de espera
 
-- Manter evento visível com estado **Esgotado** quando não houver vagas.
-- Permitir que clientes entrem na lista de espera.
-- Quando uma vaga reabrir, avisar os inscritos pelos canais disponíveis (WhatsApp e e-mail).
-- A notificação não reserva nem cobra a vaga automaticamente; o cliente deverá concluir a compra pelo fluxo normal.
-- Impedir inscrições duplicadas do mesmo cliente no mesmo evento e permitir sair da lista.
-- Ordem de prioridade e prazo para cada pessoa aproveitar a vaga ainda precisam ser definidos.
+- Manter evento visível com estado **Esgotado** quando não houver vagas e permitir entrada gratuita na lista de espera, sem compromisso de compra.
+- A lista é privada: a posição e o tamanho da fila não serão exibidos ao cliente.
+- Priorizar por ordem cronológica de inscrição; quem entrou primeiro será avisado primeiro.
+- Quando reabrirem várias vagas, avisar simultaneamente pessoas suficientes para preencher a quantidade disponível, respeitando a ordem da fila.
+- Cada pessoa notificada terá 1 hora para concluir a compra pelo fluxo normal. O aviso não reserva a vaga nem gera cobrança.
+- Se não concluir a compra em 1 hora, a oportunidade passa automaticamente à próxima pessoa elegível. Repetir o avanço da fila até preencher as vagas ou esgotar os inscritos.
+- Registrar internamente posição/prioridade, horário de entrada, notificações, prazos e resultados; não mostrar posição ao cliente.
+- Impedir inscrições duplicadas e permitir sair da lista.
 
 ### 27.4 Exceções após a venda
 
@@ -814,5 +816,5 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Abertura de vaga dispara aviso aos inscritos por WhatsApp e e-mail disponíveis; aviso não garante nem reserva a vaga.
 - Personalização individual por evento: textos, imagens, logotipos e elementos visuais.
 - Depois da primeira venda confirmada, somente correções textuais sem mudança material da oferta. Data e horário, assim como os demais campos não textuais, ficam bloqueados.
-- Ordem da lista de espera e prazo de prioridade para cada notificado permanecem pendentes de definição.
+- Validar com as proprietárias os textos das notificações e a operação de exceções (falhas de entrega, indisponibilidade do checkout e vagas que reabrem durante uma rodada).
 
