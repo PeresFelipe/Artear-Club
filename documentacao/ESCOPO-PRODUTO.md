@@ -1113,3 +1113,20 @@ O cliente deve conseguir abrir os detalhes da reserva e consultar as informaçõ
 - Respeitar as preferências também para mensagens transacionais. O cliente pode optar por não receber uma categoria ou canal; as informações continuam acessíveis na conta, como status da compra e ingressos.
 - Preferências de marketing permanecem sujeitas a consentimento específico por canal. Desativar marketing não altera mensagens de outras categorias.
 - Registrar alterações de preferência com categoria, canal, estado e data/hora. Permitir alteração a qualquer momento.
+
+### 32.11 Área Minha Conta
+
+A área autenticada **Minha Conta** deve reunir:
+
+- Visão inicial com próximos eventos e ingressos, reservas pendentes de pagamento, histórico de participações, cancelamentos e reembolsos, dados do perfil e acesso às notificações.
+- Gestão dos ingressos: visualizar QR Code individual, consultar data, horário, endereço e orientações do evento, verificar situação do ingresso e solicitar substituição de participante dentro do prazo definido para o evento.
+- Histórico de compras com evento, data, valor, participantes, situação do pagamento, cancelamentos e reembolsos.
+- Acesso às funções de perfil, alteração e verificação de contatos, sessões/dispositivos, preferências de notificações e solicitação de exclusão da conta.
+
+### 32.12 Compartilhamento de ingressos
+
+- Permitir compartilhar o ingresso por duas formas: imagem do QR Code e link individual do ingresso.
+- Cada ingresso mantém QR Code e credencial próprios; compartilhar um ingresso não compartilha automaticamente os demais ingressos da compra.
+- O link deve usar identificador/token individual, não conter dados pessoais na URL e permitir acesso apenas às informações necessárias do ingresso.
+- Tratar QR Code e link como credenciais privadas: qualquer pessoa que os receba poderá tentar utilizá-los. Exibir aviso antes do compartilhamento para o cliente compartilhar somente com o participante correto.
+- O compartilhamento não altera titularidade, não substitui o processo formal de troca de participante e não permite reutilizar o mesmo ingresso após validação no check-in.
