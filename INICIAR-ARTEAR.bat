@@ -42,6 +42,7 @@ if not errorlevel 1 (
   echo [INFO] Instalando pnpm 12.29.0...
   call npm install --global pnpm@12.29.0
   if errorlevel 1 goto falha
+  set "PM=pnpm"
 )
 
 echo.
