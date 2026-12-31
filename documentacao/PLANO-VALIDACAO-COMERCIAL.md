@@ -1452,3 +1452,30 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Pix apresenta QR Code, código copia e cola e contagem regressiva de 10 minutos.
 - Expiração consulta o provedor antes de liberar capacidade; falha/ambiguidade não libera vaga automaticamente.
 - Pagamento confirmado atualiza reserva e gera ingressos individuais sem depender de comprovante enviado pelo cliente.
+
+### 34. Pagamentos e reembolsos — decisões registradas
+
+- Confirmação financeira depende de webhook autenticado e/ou consulta de status ao provedor.
+- Eventos e operações financeiras devem ser idempotentes e auditáveis.
+- Pagamento tardio: confirmar apenas se ainda houver capacidade; sem vaga, iniciar reembolso integral. Nunca exceder capacidade.
+- Pagamento duplicado: emitir ingressos uma única vez e reembolsar integralmente valores excedentes.
+- Valor divergente ou estado inconclusivo: não confirmar nem emitir ingresso até reconciliação.
+- Cancelamento elegível de ingresso individual: reembolso integral do valor daquele ingresso; demais ingressos permanecem ativos.
+- Cancelamento elegível da compra inteira: reembolso integral dos valores correspondentes.
+- Reembolso só aparece como concluído após confirmação do provedor. Falha exige intervenção administrativa.
+- Cancelamento de evento pela organização deve observar direitos legais e alternativas aplicáveis; não substituir automaticamente reembolso por crédito ou remarcação.
+- Não existe carteira/saldo interno para substituir reembolsos.
+- Cliente consulta status, valor, data e protocolo do reembolso em Minha Conta.
+
+### 34.1 Critérios de aceite
+
+- Webhook inválido é rejeitado; evento repetido não duplica operações.
+- Retorno do navegador ou comprovante não confirma pagamento.
+- Pagamento tardio sem capacidade não gera ingresso e inicia reembolso integral.
+- Pagamento duplicado não gera ingressos duplicados e valores excedentes são rastreados para devolução.
+- Divergência de valor bloqueia confirmação automática e gera item de reconciliação.
+- Cancelamento de um ingresso reembolsa apenas o valor correspondente e mantém os demais ingressos ativos.
+- Reembolso pendente, concluído e falho são exibidos com estados distintos.
+- Falha no reembolso gera pendência administrativa com histórico e responsável.
+- Nenhum cenário permite exceder a capacidade do evento.
+- Histórico financeiro permanece auditável.
