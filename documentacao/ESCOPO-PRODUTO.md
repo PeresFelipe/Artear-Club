@@ -1130,3 +1130,26 @@ A área autenticada **Minha Conta** deve reunir:
 - O link deve usar identificador/token individual, não conter dados pessoais na URL e permitir acesso apenas às informações necessárias do ingresso.
 - Tratar QR Code e link como credenciais privadas: qualquer pessoa que os receba poderá tentar utilizá-los. Exibir aviso antes do compartilhamento para o cliente compartilhar somente com o participante correto.
 - O compartilhamento não altera titularidade, não substitui o processo formal de troca de participante e não permite reutilizar o mesmo ingresso após validação no check-in.
+
+### 33. Fluxo de compra
+
+- Uma compra contempla ingressos de um único evento. Não haverá carrinho com eventos diferentes no MVP.
+- Limite padrão de até 5 ingressos por compra, configurável pelos responsáveis em cada evento.
+- O comprador não precisa ser participante; pode adquirir ingressos exclusivamente para outras pessoas.
+- Cada ingresso corresponde a um participante individual, com os dados obrigatórios já definidos no cadastro de participantes.
+- O comprador autenticado pode ter seus dados preenchidos a partir do perfil. Os dados de cada participante devem ser informados e validados para aquela compra.
+- Antes de gerar a cobrança, apresentar revisão com evento, data/horário, participantes, quantidade, valor total e regras aplicáveis de cancelamento e substituição.
+- O cliente pode voltar e editar os participantes enquanto a cobrança Pix ainda não tiver sido gerada.
+- Depois de gerada a cobrança, os dados da tentativa ficam congelados. Para alterar participantes, o cliente deve cancelar/encerrar a tentativa de pagamento e iniciar uma nova compra; não editar dados vinculados a uma cobrança ativa.
+- O Pix tem validade de 10 minutos. Ao expirar, a tentativa é encerrada e a vaga só pode ser liberada após consulta ao provedor para confirmar que não houve pagamento. Em caso de indisponibilidade ou estado inconclusivo, manter a situação em reconciliação e não liberar capacidade às cegas.
+- Se a tentativa expirar sem pagamento, o cliente pode iniciar uma nova compra, sujeita à disponibilidade atual de vagas. Não garantir a vaga anterior.
+- A confirmação depende exclusivamente de confirmação autenticada do provedor (webhook e/ou consulta de status), nunca de comprovante enviado pelo cliente.
+
+### 33.1 Etapas da experiência
+
+1. Página do evento com descrição, mídia, data, horário, duração, local, preço, disponibilidade, itens incluídos e regras.
+2. Seleção da quantidade de ingressos, respeitando limite configurado e capacidade disponível.
+3. Identificação do comprador e cadastro/validação individual dos participantes.
+4. Revisão dos dados e condições antes de gerar Pix.
+5. Cobrança Pix dinâmica com QR Code, código copia e cola e prazo de 10 minutos.
+6. Confirmação automática do pagamento, emissão dos ingressos individuais e atualização de Minha Conta.
