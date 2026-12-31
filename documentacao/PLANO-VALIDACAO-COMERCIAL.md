@@ -1359,3 +1359,15 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - O cliente visualiza sessões/dispositivos conectados e consegue encerrar sessões individualmente ou todas as demais.
 - A recuperação sem acesso aos dois canais exige verificação de identidade, registro da solicitação e trilha de auditoria; não pode depender apenas de informações públicas ou facilmente adivinháveis.
 - Alterações relevantes geram notificações aos contatos previamente verificados, quando possível.
+
+### 32.5 Perfil — decisões registradas
+
+- Foto de perfil opcional.
+- Cliente pode alterar nome e data de nascimento, com validações adequadas.
+
+### 32.6 Critérios de aceite
+
+- Foto não é obrigatória e a conta funciona sem imagem.
+- Nome e data de nascimento podem ser atualizados pelo titular autenticado.
+- Data de nascimento passa por validações de formato e consistência; regras etárias são reaplicadas quando relevantes.
+- Atualização do perfil não sobrescreve indevidamente dados históricos de compras, ingressos ou participantes.
