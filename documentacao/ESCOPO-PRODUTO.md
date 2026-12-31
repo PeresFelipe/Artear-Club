@@ -1284,3 +1284,11 @@ A área autenticada **Minha Conta** deve reunir:
 - Acesso administrativo exige autenticação forte e menor privilégio.
 - Existe procedimento documentado de resposta a incidentes e avaliação de comunicação.
 - Fornecedores que tratam dados possuem contratos e controles compatíveis com suas funções.
+
+### 39. Arquitetura técnica de referência
+
+- A arquitetura de referência, stack candidata, módulos, dados, integrações, segurança, ambientes, observabilidade, estratégia de testes e prova técnica estão detalhados em [ARQUITETURA-TECNICA.md](./ARQUITETURA-TECNICA.md).
+- Direção recomendada: monólito modular, com aplicação web e worker assíncrono separados, PostgreSQL como fonte de verdade e adaptadores para serviços externos.
+- TypeScript, Next.js, PostgreSQL, Prisma e fila persistida no PostgreSQL são candidatos iniciais, sujeitos a prova técnica antes de fixação.
+- Nenhum provedor de pagamento, autenticação, mensageria, hospedagem ou armazenamento está contratado ou escolhido por esta proposta.
+- A arquitetura deve respeitar os requisitos de produto já registrados neste documento, especialmente capacidade, pagamentos, idempotência, privacidade, permissões, auditoria e comunicação.
