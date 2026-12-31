@@ -401,7 +401,7 @@ Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar
 | RF-007 | Criar cobrança Pix com QR Code e código copia-e-cola pelo provedor | P0 |
 | RF-008 | Confirmar pagamento por webhook e atualizar a reserva | P0 |
 | RF-009 | Exibir status de reserva e histórico para o cliente | P0 |
-| RF-010 | Enviar confirmação transacional por e-mail | P0 |
+| RF-010 | Enviar confirmação transacional por e-mail e WhatsApp após pagamento confirmado | P0 |
 | RF-011 | Permitir ao proprietário cadastrar experiências e sessões | P0 |
 | RF-012 | Permitir ao proprietário consultar reservas, participantes e pagamentos | P0 |
 | RF-013 | Permitir configurar local e instruções da sessão | P0 |
@@ -421,6 +421,9 @@ Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar
 | RF-027 | Nas últimas 24 horas ou após check-in, encaminhar solicitações às responsáveis, preservando o canal e os direitos legais aplicáveis | P1 |
 | RF-028 | Permitir cancelamento parcial de participantes/ingressos, mantendo as demais vagas da compra ativas | P1 |
 | RF-029 | Registrar não comparecimento após encerramento da sessão, sem reembolso automático | P1 |
+| RF-030 | Enviar confirmação por WhatsApp e e-mail após pagamento, com endereço liberado imediatamente | P0 |
+| RF-031 | Emitir QR Code individual por participante; enviar cópia ao comprador e o código individual ao participante por WhatsApp e e-mail quando disponível | P0 |
+| RF-032 | Enviar lembretes automáticos 24 horas e 2 horas antes da sessão por WhatsApp e e-mail | P1 |
 
 ---
 
@@ -605,7 +608,7 @@ Usos previstos:
 - Aviso de alteração/cancelamento.
 - Envio de instruções e link de grupo, quando aplicável.
 
-Separar notificações transacionais de marketing. Considerar consentimento/preferência do cliente, regras de templates e políticas vigentes do canal. Manter e-mail como canal alternativo e histórico de entrega.
+WhatsApp e e-mail serão canais transacionais simultâneos no MVP, não alternativos. Considerar autorização/ciência para mensagens transacionais, modelos aprovados e políticas vigentes do canal. Registrar resultado de envio por canal e permitir retentativas controladas. Marketing permanece separado.
 
 ### 10.3 E-mail
 
@@ -617,8 +620,9 @@ Mensagens mínimas:
 - Pagamento confirmado.
 - Reserva cancelada/reembolsada.
 - Alteração de horário/local.
-- Lembrete do evento.
-- Instruções de participação.
+- Lembretes do evento, programados para 24 horas e 2 horas antes.
+- Instruções de participação, incluindo endereço completo após confirmação do pagamento.
+- Ingresso/QR Code individual de cada participante.
 
 ### 10.4 Google Agenda
 
@@ -634,8 +638,9 @@ Integração com OAuth para criar/editar eventos diretamente na conta do cliente
 
 - Guardar endereço estruturado e uma URL de mapa.
 - Exibir endereço e instruções conforme política definida pelo proprietário.
-- Recomendação inicial: liberar endereço completo após a reserva ser confirmada, mantendo informações gerais do local na página pública.
-- A política de visibilidade deve ser configurável por sessão.
+- **Decisão registrada:** liberar o endereço completo e as instruções de chegada imediatamente após a confirmação do pagamento pelo provedor.
+- Exibir os dados na área da reserva e incluí-los na comunicação transacional de confirmação.
+- Informações gerais da região/local podem permanecer públicas antes da compra.
 
 ### 10.6 Grupos de WhatsApp
 
@@ -836,10 +841,10 @@ A linha de base deve ser levantada com a operação atual antes de definir metas
 
 ### Fase 3 — Comunicação e participação
 
-- Integrar e-mail transacional.
-- Integrar WhatsApp oficial, conforme viabilidade e regras do canal.
-- Implementar lembretes e avisos.
-- Liberar endereço e instruções conforme status.
+- Integrar e-mail transacional e WhatsApp Business oficial; ambos serão usados para confirmações e comunicações operacionais.
+- Entregar ingresso/QR Code ao comprador e QR Code individual a cada participante.
+- Implementar lembretes automáticos 24 horas e 2 horas antes.
+- Liberar endereço e instruções imediatamente após pagamento confirmado.
 - Adicionar Google Agenda/ICS.
 - Configurar link de grupo por sessão.
 - Implementar check-in básico.
@@ -885,8 +890,8 @@ Estas perguntas impactam produto, regras e modelagem. Não devem ser resolvidas 
 | Cancelamento solicitado pelo cliente | Até 24 horas antes: cancelamento total ou parcial, reembolso integral automático e liberação das vagas. Nas últimas 24 horas ou após check-in: contato com as responsáveis. Direitos legais preservados. |
 | Não comparecimento | Sem reembolso automático; exceções e direitos legais aplicáveis poderão ser analisados pelas responsáveis. |
 | Cancelamento pela organização | Quando o Artear cancelar um evento, as reservas pagas terão reembolso integral. Não haverá crédito, saldo para evento futuro ou conversão automática em remarcação. |
-| Endereço | O endereço completo fica público ou só após confirmação? |
-| WhatsApp | O Artear já possui número/API Business e modelos aprovados? |
+| Endereço | Liberar endereço completo imediatamente após confirmação do pagamento. |
+| WhatsApp | WhatsApp oficial será usado junto ao e-mail para confirmações, ingressos e lembretes; número/API e templates devem ser providenciados/validados pelas proprietárias. |
 | Grupo | Toda sessão terá grupo? O acesso será opcional? |
 | Comunicação | Quais avisos são obrigatórios e com quantos dias/horas de antecedência? |
 | Conta | O cliente precisa criar senha ou pode usar login por código/e-mail? |
@@ -946,3 +951,47 @@ Fontes oficiais consultadas para orientar os princípios deste documento. A apli
 Este documento registra uma **proposta inicial de escopo**, não uma especificação final aprovada. Ele deve evoluir com as respostas às decisões em aberto, entrevistas e validação do fluxo real do Artear.
 
 Próximo passo recomendado: concluir a Fase 0, decidir as regras comerciais e selecionar os provedores externos antes de iniciar a implementação do sistema.
+
+
+## 30. Confirmações, ingressos, endereço e lembretes
+
+**Status:** decisões informadas pelo fornecedor durante a descoberta; confirmar disponibilidade dos canais oficiais e modelos de mensagem com as proprietárias.
+
+### 30.1 Confirmação após pagamento
+
+- Após o provedor confirmar o Pix, enviar confirmação transacional por **WhatsApp e e-mail**.
+- A confirmação informa que a vaga está garantida, identifica experiência/sessão, data, horário, valor e apresenta o próximo passo.
+- Os dois canais são usados em paralelo; um não substitui o outro. Registrar estado de envio/entrega por canal e permitir retentativa controlada.
+- Mensagens transacionais não devem ser misturadas com marketing.
+
+### 30.2 Ingressos e QR Codes
+
+- Cada participante/ingresso terá seu próprio QR Code individual.
+- O comprador receberá a confirmação da compra e uma cópia de todos os ingressos/QR Codes vinculados à reserva.
+- Cada participante receberá somente seu próprio ingresso/QR Code no WhatsApp e também por e-mail quando tiver informado esse endereço.
+- Como o e-mail do participante é opcional, o WhatsApp será o canal individual disponível a partir do telefone obrigatório cadastrado. A ausência de e-mail não bloqueará o envio do ingresso.
+- Se comprador e participante forem a mesma pessoa ou compartilharem o mesmo destino de contato, evitar mensagens idênticas duplicadas sem deixar de fornecer ao comprador a visão de todos os ingressos.
+- QR Codes são credenciais de acesso: enviar por canais privados, não expor em páginas públicas e não incluir dados pessoais no código. Aplicam-se as regras de token e validação descritas na seção de check-in.
+
+### 30.3 Endereço e instruções
+
+- **Decisão registrada:** liberar endereço completo e instruções de chegada imediatamente após a confirmação do pagamento.
+- Exibir endereço, mapa e orientações na área da reserva e incluí-los na confirmação enviada pelos canais definidos.
+- Antes do pagamento, a página pública pode apresentar informações gerais sobre a região, sem revelar o endereço completo.
+
+### 30.4 Lembretes
+
+Enviar dois lembretes automáticos:
+- **24 horas antes** do início da sessão;
+- **2 horas antes** do início da sessão.
+
+Enviar por WhatsApp e e-mail aos participantes ativos e ao comprador, evitando duplicidade quando forem a mesma pessoa/destino. Incluir nome da experiência, data, horário, endereço e orientações essenciais.
+
+Cancelar lembretes pendentes quando a vaga for cancelada/reembolsada ou a sessão for cancelada. Em caso de troca de participante, usar os dados do participante atualmente associado ao ingresso. Registrar o estado de cada envio.
+
+### 30.5 Dependências operacionais
+
+- As proprietárias deverão disponibilizar número/conta oficial do WhatsApp Business, acesso ao provedor autorizado e aprovar os templates necessários.
+- Configurar domínio de e-mail com autenticação (SPF, DKIM e DMARC).
+- Confirmar custos e limites de mensagens dos fornecedores.
+- Respeitar preferências, autorizações e regras aplicáveis a comunicações transacionais em ambos os canais.
