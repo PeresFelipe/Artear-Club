@@ -773,3 +773,20 @@ Avaliar:
 - taxas, prazo de recebimento, suporte, estabilidade, sandbox e documentação.
 
 O provedor ainda não foi escolhido. A contratação e as contas financeiras pertencem às proprietárias; o fornecedor do software implementará a integração aprovada.
+
+
+## 30. Comunicação e entrega de ingressos — decisões registradas
+
+**Origem:** respostas do fornecedor durante a descoberta; confirmar estrutura e custos dos canais com as proprietárias.
+
+- **Confirmação:** enviar por WhatsApp e e-mail após confirmação efetiva do Pix pelo provedor.
+- **Ingressos:** o comprador recebe uma cópia de todos os ingressos/QR Codes da compra; cada participante recebe seu QR Code individual por WhatsApp e por e-mail quando esse endereço tiver sido informado.
+- **E-mail opcional:** a falta de e-mail de um participante não bloqueia o ingresso; o telefone obrigatório permite o envio individual por WhatsApp.
+- **Endereço:** liberar endereço completo, mapa e instruções imediatamente após pagamento confirmado, na área da reserva e na comunicação de confirmação.
+- **Lembretes:** enviar por WhatsApp e e-mail 24 horas e 2 horas antes da sessão.
+- **Destinatários:** comprador e participantes ativos. Evitar duplicidade quando comprador e participante forem a mesma pessoa/destino; cada participante deve receber apenas o próprio QR Code.
+- **Mudanças de participante/cancelamentos:** atualizar destinatários e cancelar lembretes do ingresso cancelado; o novo participante passa a receber o QR Code e os lembretes daquele ingresso.
+- **Privacidade:** QR Codes são credenciais individuais; não incluir CPF, nome ou telefone no conteúdo do código nem disponibilizá-lo em página pública.
+- **Dependências:** as proprietárias devem disponibilizar conta/número oficial de WhatsApp Business, aprovar templates e providenciar domínio de e-mail autenticado. Custos de mensagens e serviços devem ser considerados na operação.
+
+Mensagens transacionais devem ser separadas de marketing e ter histórico por canal, com status, data/hora, tentativas e referência do provedor.
