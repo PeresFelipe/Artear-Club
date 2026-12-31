@@ -922,3 +922,14 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Painel do dia do evento apresenta ingressos válidos, check-ins e ocorrências.
 - Parceiros não terão acesso administrativo no MVP.
 - Separar permissões de gestão, finanças e check-in; auditar ações administrativas relevantes.
+
+### 36. Editor visual e identidade dos eventos
+
+- Construir editor em blocos pré-definidos, intuitivo e seguro, sem código livre.
+- Oferecer modelos reutilizáveis e liberdade controlada para organizar seções, textos, fotos, vídeos, logos e elementos visuais.
+- Personalização por evento deve ocorrer dentro de opções aprovadas de cores, fontes e layouts, mantendo legibilidade e identidade consistente.
+- Pré-visualização responsiva para celular e computador antes de publicar.
+- Biblioteca central de mídia reutilizável, com busca e indicação de uso.
+- Upload validado e otimizado de imagens e vídeos curtos; acessibilidade com texto alternativo, legendas e contraste adequado.
+- Exigir direitos de uso e autorização de imagem quando aplicável. Não publicar mídia sinalizada como não autorizada.
+- Após primeira venda confirmada, respeitar bloqueios de conteúdo não textual e permitir somente correções textuais não materiais na edição comum.
