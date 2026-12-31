@@ -1048,3 +1048,33 @@ Após a primeira venda confirmada para o evento:
 
 Antes da primeira venda confirmada, as pessoas autorizadas poderão editar a configuração do evento normalmente.
 
+
+
+## 32. Conta do cliente, autenticação e histórico
+
+### 32.1 Acesso e autenticação
+
+- O visitante poderá navegar pelo site, consultar experiências, sessões, preços e disponibilidade sem criar conta.
+- Exigir identificação/autenticação ao iniciar uma compra ou ao entrar na lista de espera.
+- Oferecer duas formas de autenticação, à escolha do cliente: código de uso único enviado ao telefone por WhatsApp ou código de uso único enviado por e-mail.
+- Não exigir senha no fluxo inicial. Os códigos devem ter validade limitada, uso único, proteção contra tentativas abusivas e registro seguro.
+- O cliente poderá escolher o canal disponível e validado para sua conta; a falta de e-mail não impede o acesso por WhatsApp.
+
+### 32.2 Dados do comprador e participantes
+
+- Salvar os dados cadastrais do comprador para facilitar compras futuras e permitir que ele atualize seus próprios dados.
+- Manter os dados dos participantes vinculados à compra/ingresso, mas **não criar uma agenda reutilizável de participantes** nem sugerir automaticamente pessoas de compras anteriores.
+- Em cada nova compra, solicitar e validar novamente os dados de cada participante conforme os requisitos do evento e as regras de idade.
+- Separar claramente os dados e permissões do comprador dos dados de cada participante.
+
+### 32.3 Histórico e área do cliente
+
+A conta deverá apresentar:
+- próximos eventos e reservas ativas;
+- ingressos e QR Codes individuais;
+- compras anteriores;
+- cancelamentos e reembolsos, com seus estados;
+- pagamentos e respectivos status.
+
+O cliente deve conseguir abrir os detalhes da reserva e consultar as informações necessárias à participação. O histórico deve refletir os estados reais do sistema e do provedor, sem indicar reembolso concluído antes da confirmação.
+
