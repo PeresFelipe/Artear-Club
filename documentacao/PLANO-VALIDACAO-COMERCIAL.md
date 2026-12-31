@@ -1387,3 +1387,20 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Consentimento de marketing é opcional, específico por canal e separado das mensagens transacionais.
 - Sistema registra evidência do consentimento e da revogação, com data/hora e versão do texto apresentado.
 - Revogar consentimento interrompe comunicações promocionais daquele canal, sem bloquear mensagens transacionais necessárias ao serviço.
+
+### 32.9 Preferências de notificações — decisões registradas
+
+- Cliente controla todas as categorias de notificações.
+- WhatsApp e e-mail são configuráveis separadamente por categoria.
+- Configuração disponível em **Minha Conta → Notificações**.
+- O controle abrange mensagens transacionais e promocionais; marketing mantém consentimento específico e revogável.
+- Mesmo com notificações desativadas, status, histórico, reservas e ingressos permanecem acessíveis na conta.
+
+### 32.10 Critérios de aceite
+
+- Cliente consegue ativar e desativar cada categoria de notificação por canal.
+- Preferências são persistidas e respeitadas em todos os envios futuros.
+- Alterações são registradas com categoria, canal, estado e data/hora.
+- Revogar marketing interrompe mensagens promocionais no canal correspondente.
+- Desativar uma categoria não apaga nem altera compras, pagamentos, reservas ou ingressos; esses dados continuam disponíveis na conta.
+- Não enviar por um canal que o cliente desativou, mesmo para confirmações ou avisos transacionais.
