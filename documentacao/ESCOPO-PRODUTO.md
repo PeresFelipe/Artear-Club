@@ -1104,3 +1104,12 @@ O cliente deve conseguir abrir os detalhes da reserva e consultar as informaçõ
 - Não coletar nem armazenar endereço residencial no perfil.
 - Permitir consentimento opcional e separado para receber novidades e ofertas por WhatsApp e/ou e-mail.
 - Consentimentos de marketing devem ser independentes das comunicações transacionais necessárias à compra, ao ingresso e ao evento. Registrar canal, finalidade, versão do texto de consentimento, data/hora e estado; permitir revogação simples a qualquer momento.
+
+### 32.9 Preferências de notificações
+
+- Disponibilizar em **Minha Conta → Notificações** controles para o cliente ativar ou desativar cada categoria de comunicação.
+- Categorias configuráveis: confirmações de pagamento e ingressos; lembretes do evento; alterações, cancelamentos e avisos operacionais; lista de espera; novidades e ofertas.
+- Permitir controlar WhatsApp e e-mail separadamente em cada categoria, conforme os canais de contato disponíveis e verificados.
+- Respeitar as preferências também para mensagens transacionais. O cliente pode optar por não receber uma categoria ou canal; as informações continuam acessíveis na conta, como status da compra e ingressos.
+- Preferências de marketing permanecem sujeitas a consentimento específico por canal. Desativar marketing não altera mensagens de outras categorias.
+- Registrar alterações de preferência com categoria, canal, estado e data/hora. Permitir alteração a qualquer momento.
