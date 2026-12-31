@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { experiencias } from "@/data/experiencias";
 import type { CategoriaExperiencia, Experiencia } from "@/domain/tipos";
@@ -79,9 +81,9 @@ export function PaginaInicial() {
           <a href="#sobre">Nosso jeito</a>
           <a href="#encontro">Como funciona</a>
         </nav>
-        <a className="botao botao--escuro cabecalho__acao" href="/experiencias">
+        <Link className="botao botao--escuro cabecalho__acao" href="/experiencias">
           Encontrar uma experiência <span aria-hidden="true">↗</span>
-        </a>
+        </Link>
         <button className="menu-mobile" type="button" aria-label="Abrir menu" onClick={() => document.getElementById("experiencias")?.scrollIntoView({ behavior: "smooth" })}>
           <span />
           <span />
