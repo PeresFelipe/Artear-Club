@@ -661,19 +661,35 @@ A política de versionamento e proteção de compras é uma recomendação de pr
 
 **Status:** diretriz operacional proposta pelo fornecedor da solução a partir da decisão discutida; aprovação das proprietárias e revisão jurídica ainda necessárias.
 
-### 28.1 Regra operacional proposta
+### 28.1 Desistência voluntária antes do evento
+
+Como política comercial padrão, o cliente poderá solicitar o cancelamento voluntário pela área da reserva até **24 horas antes do horário de início da experiência**. O prazo será calculado pelo horário exato da sessão e pelo fuso do evento.
+
+Nas últimas 24 horas anteriores ao início, o cancelamento comercial automático deixa de ser oferecido. Ainda assim, a área da reserva deverá manter um canal direto, simples e acessível para registrar a solicitação e encaminhá-la às responsáveis. O pedido deve gerar registro de data/hora e confirmação de recebimento; o cliente não deverá precisar procurar um contato externo por conta própria. As responsáveis analisarão os pedidos feitos dentro desse período, sem rejeição automática pelo sistema.
+
+O prazo comercial de 24 horas não poderá limitar direitos legais de arrependimento que sejam aplicáveis. O CDC, art. 49, prevê prazo legal em determinadas contratações fora do estabelecimento; para ingressos eletrônicos de eventos abrangidos pelo Decreto nº 13.108/2026, o art. 16 garante o exercício desse direito e exige canal específico, claro e de fácil acesso. A incidência dessas normas sobre as experiências do Artear e o fluxo operacional deverão ser confirmados por assessoria jurídica antes da publicação dos termos.
+
+Esta regra é distinta do cancelamento após check-in e do cancelamento de evento pela organização. O primeiro também será encaminhado às responsáveis; o segundo permanece sujeito à política própria e à validação jurídica.
+
+### 28.2 Regra após check-in
 
 Depois que o check-in for registrado, a plataforma desabilitará o **cancelamento automático pelo cliente**. A reserva continuará exibindo um canal direto, claro e fácil para o participante solicitar atendimento/cancelamento ou conversar com as responsáveis. A solicitação será encaminhada às proprietárias para análise e resposta.
 
 A plataforma não fará estorno nem reembolso proporcional automaticamente apenas porque o participante saiu antes do encerramento. Também não cobrará separadamente os materiais previstos no preço da experiência.
 
-### 28.2 Materiais e preço
+### 28.3 Materiais e preço
+
+Depois que o check-in for registrado, a plataforma desabilitará o **cancelamento automático pelo cliente**. A reserva continuará exibindo um canal direto, claro e fácil para o participante solicitar atendimento/cancelamento ou conversar com as responsáveis. A solicitação será encaminhada às proprietárias para análise e resposta.
+
+A plataforma não fará estorno nem reembolso proporcional automaticamente apenas porque o participante saiu antes do encerramento. Também não cobrará separadamente os materiais previstos no preço da experiência.
+
+### 28.3 Materiais e preço
 
 O preço da experiência será tratado como pacote único, incluindo a participação e os materiais descritos na oferta. A preparação, separação ou disponibilização dos materiais será controlada internamente pelas organizadoras. Não haverá cobrança extra de material ao participante que sair antes do fim, nem cálculo automático de devolução de uma parcela identificada como “material”.
 
 O custo já incorrido com materiais ajuda a explicar a composição operacional do preço, mas não elimina, por si só, direitos legais nem resolve reclamações sobre serviço não prestado conforme a oferta.
 
-### 28.3 Limite do registro de check-in
+### 28.4 Limite do registro de check-in
 
 Na primeira versão, registrar somente:
 - participante/ingresso associado;
@@ -682,7 +698,7 @@ Na primeira versão, registrar somente:
 
 Não criar registro de saída, cronômetro de permanência ou declaração automática de participação integral. O check-in comprova a chegada registrada, não a permanência até o fim.
 
-### 28.3.1 Duas formas de realizar o check-in
+### 28.4.1 Duas formas de realizar o check-in
 
 A operação terá as duas opções no mesmo painel, sem criar dois tipos diferentes de presença:
 
@@ -700,7 +716,7 @@ Diretrizes de segurança e operação:
 - Uma segunda leitura ou tentativa manual para participante já registrado deve mostrar “check-in já realizado”, sem duplicar o registro.
 - Guardar método utilizado, data/hora e responsável para auditoria.
 
-### 28.4 Limite jurídico e canal de atendimento
+### 28.5 Limite jurídico e canal de atendimento
 
 A desativação diz respeito ao cancelamento automático/self-service após o check-in. Ela não deve ser redigida como renúncia do consumidor a direitos legais, nem justificar rejeição automática de qualquer solicitação.
 
