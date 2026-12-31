@@ -959,3 +959,10 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Manter plano de resposta a incidentes e avaliar comunicação à ANPD e aos titulares conforme a regulamentação aplicável.
 - Não compartilhar dados de participantes com parceiros no MVP.
 - Validar privacidade, segurança, contratos, retenção e atendimento aos titulares antes do lançamento.
+
+### 39. Direção técnica
+
+- A proposta técnica está documentada em [ARQUITETURA-TECNICA.md](./ARQUITETURA-TECNICA.md).
+- Priorizar monólito modular, fonte de verdade transacional, integrações substituíveis e processamento assíncrono rastreável.
+- Validar stack e hospedagem por prova técnica e matriz de custo/risco antes de assumir compromissos de produção.
+- Decisões técnicas não devem presumir contratos, custos ou responsabilidades comerciais das proprietárias.
