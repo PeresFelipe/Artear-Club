@@ -1142,6 +1142,24 @@ No momento da compra, guardar uma versão identificável das condições essenci
 - Registrar a ocorrência apenas se houver necessidade operacional e dentro dos recursos já existentes; a primeira versão não terá controle de horário de saída ou duração individual.
 - Encaminhar às responsáveis casos de falha, interrupção ou divergência entre a experiência entregue e a oferta, para avaliação individual.
 
+### 28.3 Duas opções no painel
+
+A solução deverá oferecer as duas modalidades, ambas no painel administrativo autenticado:
+
+- **Manual pela lista:** selecionar a sessão, localizar o participante e confirmar o check-in.
+- **Leitura de QR Code:** abrir o leitor pela câmera do dispositivo e escanear o código individual do participante/ingresso.
+
+As duas modalidades usam a mesma validação no servidor e atualizam o mesmo registro de check-in. Em compras com mais de um participante, cada ingresso/participante terá seu próprio QR Code e seu próprio check-in.
+
+Regras de segurança:
+- O QR Code carrega apenas token aleatório e não previsível, sem CPF, nome ou telefone.
+- O banco armazena somente o hash do token.
+- O servidor confere token, sessão, reserva e situação atual do check-in.
+- A leitura é feita por pessoa autorizada e autenticada; não haverá auto check-in público nesta versão.
+- QR Code inválido, de outra sessão ou já utilizado deve gerar mensagem clara e não registrar nova entrada.
+- A lista manual permanece disponível como contingência.
+- Registrar método, data/hora e responsável, permitindo auditoria.
+
 ### 28.3 O que precisa ser confirmado antes do lançamento
 
 - Qual número/canal oficial será usado para o contato direto com as responsáveis?
@@ -1154,6 +1172,11 @@ No momento da compra, guardar uma versão identificável das condições essenci
 ### 28.4 Evidências e critérios de aceite
 
 - O check-in grava participante, data/hora e responsável.
+- O check-in manual pela lista e o check-in por QR Code funcionam para o mesmo participante e atualizam o mesmo registro.
+- Cada participante de uma compra múltipla possui QR Code individual.
+- QR Code inválido, de outra sessão ou já utilizado não gera novo check-in.
+- A equipe consegue concluir o check-in manualmente quando não puder usar a câmera.
+- O registro identifica se o check-in ocorreu por lista manual ou QR Code.
 - Após check-in, a ação de cancelamento automático deixa de estar disponível.
 - O canal direto para solicitação/contato continua visível, acessível e funcional.
 - A solicitação pode ser encaminhada às responsáveis sem obrigar o cliente a procurar um contato por conta própria.
