@@ -1318,3 +1318,27 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 
 - Validar com as proprietárias os textos das notificações e os procedimentos para falha de entrega, indisponibilidade do checkout e abertura de novas vagas durante uma rodada.
 - Confirmar que os canais disponíveis (WhatsApp/e-mail) estão aptos a cumprir o prazo de 1 hora e que a mensagem informa claramente o horário limite.
+
+
+## 32. Cadastro, autenticação e histórico do cliente — decisões
+
+### 32.1 Decisões registradas
+
+- Permitir navegação pública sem cadastro.
+- Exigir autenticação ao iniciar uma compra ou entrar na lista de espera.
+- Oferecer login sem senha por código de uso único, com escolha entre WhatsApp no telefone ou e-mail.
+- Salvar os dados cadastrais do comprador e permitir que ele os atualize.
+- Não salvar participantes em uma agenda reutilizável; cada compra deve coletar e validar os dados dos participantes novamente.
+- Exibir na área do cliente próximos eventos, ingressos/QR Codes, compras anteriores, cancelamentos, reembolsos e status dos pagamentos.
+
+### 32.2 Critérios de aceite
+
+- Visitante consegue explorar eventos sem criar conta.
+- Checkout e entrada na lista de espera solicitam autenticação antes de concluir a ação.
+- Código de acesso é de uso único, expira e possui proteção contra tentativas e reenvios abusivos.
+- Cliente consegue autenticar por WhatsApp ou e-mail, conforme canal escolhido e disponível.
+- Dados do comprador permanecem salvos e podem ser atualizados pelo próprio cliente.
+- Dados de participantes não são oferecidos como contatos salvos para compras futuras.
+- Histórico apresenta corretamente reservas futuras, ingressos, compras anteriores, cancelamentos, reembolsos e estados de pagamento.
+- QR Codes são exibidos somente a pessoas autorizadas e permanecem credenciais privadas.
+
