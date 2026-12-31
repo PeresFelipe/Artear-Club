@@ -1342,3 +1342,20 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Histórico apresenta corretamente reservas futuras, ingressos, compras anteriores, cancelamentos, reembolsos e estados de pagamento.
 - QR Codes são exibidos somente a pessoas autorizadas e permanecem credenciais privadas.
 
+
+
+### 32.3 Segurança e autonomia do cliente — decisões registradas
+
+- Cliente pode solicitar exclusão da própria conta.
+- Cliente pode alterar telefone e e-mail sem intervenção das proprietárias, após verificar o novo contato por código de uso único.
+- Cliente pode consultar dispositivos/sessões conectados e desconectar uma sessão específica ou todas as demais.
+- Se perder acesso ao telefone/WhatsApp e ao e-mail, pode solicitar recuperação assistida por suporte, mediante procedimento de verificação de identidade.
+
+### 32.4 Critérios de aceite e cuidados
+
+- A exclusão exige confirmação reforçada e informa claramente os efeitos sobre a conta.
+- Registros transacionais/documentos sujeitos a retenção legal ou necessários ao exercício regular de direitos não são apagados indevidamente; dados sem necessidade de retenção são eliminados ou anonimizados.
+- A troca de telefone/e-mail só é concluída após validação do novo contato; o contato anterior não é removido antes disso.
+- O cliente visualiza sessões/dispositivos conectados e consegue encerrar sessões individualmente ou todas as demais.
+- A recuperação sem acesso aos dois canais exige verificação de identidade, registro da solicitação e trilha de auditoria; não pode depender apenas de informações públicas ou facilmente adivinháveis.
+- Alterações relevantes geram notificações aos contatos previamente verificados, quando possível.
