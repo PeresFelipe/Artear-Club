@@ -1226,3 +1226,25 @@ A área autenticada **Minha Conta** deve reunir:
 - Definir limites configuráveis de tamanho e duração para manter desempenho e custos previsíveis.
 - Registrar origem, autor/crédito e situação de autorização dos materiais quando aplicável.
 - Permitir substituir ou retirar mídia de biblioteca conforme permissões e regras de retenção; alterações em eventos com venda confirmada devem respeitar os bloqueios de edição e o fluxo excepcional.
+
+### 37. Relatórios, indicadores e visão financeira
+
+- Disponibilizar painel gerencial para proprietárias e usuários com permissão financeira, com filtros por período e evento.
+- Indicadores gerais: ingressos vendidos/confirmados, quantidade de participantes, capacidade total, ocupação percentual, vagas disponíveis, lista de espera, cancelamentos, ausências e check-ins realizados.
+- Indicadores financeiros separados por conceito: valor bruto de vendas confirmadas, valores efetivamente recebidos, pagamentos pendentes, pagamentos expirados/falhos, reembolsos solicitados/em processamento/concluídos, taxas cobradas pelo provedor quando disponíveis e valor líquido recebido após taxas e reembolsos.
+- Não apresentar reservas pendentes como receita recebida. Não somar reembolsos pendentes aos concluídos. Exibir período, data de atualização e critérios de cálculo de cada indicador.
+- Visão por evento: vendas por período, ingressos confirmados, ocupação, receita bruta, recebimentos, reembolsos, taxas, check-ins e lista de espera.
+- Visão consolidada: comparar eventos e períodos, identificar evolução de vendas e ocupação e visualizar indicadores operacionais.
+- Permitir filtrar por intervalo de datas, evento e estado da transação. Oferecer exportação CSV de relatórios para usuários autorizados.
+- Disponibilizar relatório de transações com identificador interno e do provedor, data, valor, estado, taxas, reembolso e referência da compra, preservando trilha de auditoria.
+- Não expor CPF, telefone, e-mail ou outros dados pessoais em relatórios financeiros por padrão. Dados pessoais só podem ser acessados em telas operacionais com permissão e finalidade justificadas.
+- No MVP, não declarar lucro, margem ou resultado contábil, pois isso exige cadastro completo de custos e despesas. Se futuramente houver módulo de despesas, separar claramente dados informados manualmente de dados obtidos automaticamente.
+- Indicadores devem derivar dos registros transacionais e de check-in, não de planilhas paralelas ou números digitados sem rastreabilidade.
+- Exibir alertas para pagamentos inconclusivos, divergências, reembolsos com falha e inconsistências de reconciliação, com link para a pendência administrativa correspondente.
+
+### 37.1 Acesso e integridade dos relatórios
+
+- Somente proprietárias e perfis explicitamente autorizados podem visualizar valores financeiros, taxas, reembolsos e exportar relatórios financeiros.
+- Perfil de check-in pode visualizar apenas indicadores operacionais necessários ao evento, sem valores financeiros ou dados pessoais além dos necessários à validação.
+- Exportações devem respeitar as mesmas permissões da interface, registrar usuário, data/hora, filtros e tipo de relatório e evitar inclusão de dados pessoais desnecessários.
+- Cálculos devem ser documentados e consistentes entre painel, detalhes do evento e exportações.
