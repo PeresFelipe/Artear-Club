@@ -1429,3 +1429,26 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - A interface alerta que QR Code e link são credenciais privadas.
 - Compartilhar não altera o participante cadastrado nem permite validar duas vezes o mesmo ingresso.
 - Histórico exibe dados da compra e estados de pagamento, cancelamento e reembolso.
+
+### 33. Fluxo de compra — decisões registradas
+
+- Limite padrão de 5 ingressos por compra, configurável por evento.
+- Comprador pode comprar para terceiros e não precisa participar.
+- Cada compra contempla um único evento; carrinho multievento fora do MVP.
+- Cliente pode editar participantes antes de gerar a cobrança.
+- Após gerar o Pix, dados da tentativa ficam congelados. Para alterar participantes, encerrar/cancelar a tentativa e iniciar outra.
+- Pix dinâmico expira em 10 minutos. Após expiração, consultar o provedor antes de liberar vaga; estados inconclusivos seguem para reconciliação.
+- Após expiração sem pagamento, cliente pode iniciar nova compra conforme disponibilidade.
+- Confirmação de pagamento exclusivamente por webhook autenticado e/ou consulta de status ao provedor.
+
+### 33.1 Critérios de aceite
+
+- Sistema impede comprar mais que o limite configurado por evento ou que a capacidade disponível.
+- Comprador pode adquirir ingresso sem ser participante.
+- Não é possível incluir eventos diferentes na mesma compra.
+- Participantes podem ser editados antes da geração da cobrança.
+- Dados vinculados a uma cobrança gerada não podem ser alterados; nova tentativa é necessária.
+- Tela de revisão apresenta evento, participantes, quantidade, total e regras relevantes.
+- Pix apresenta QR Code, código copia e cola e contagem regressiva de 10 minutos.
+- Expiração consulta o provedor antes de liberar capacidade; falha/ambiguidade não libera vaga automaticamente.
+- Pagamento confirmado atualiza reserva e gera ingressos individuais sem depender de comprovante enviado pelo cliente.
