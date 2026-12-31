@@ -1596,3 +1596,11 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Comparar provedores de pagamento, WhatsApp, e-mail, OTP, hospedagem e armazenamento considerando preço, segurança, suporte, disponibilidade, região e portabilidade.
 - Não iniciar produção antes de concluir a prova técnica, revisar contratos, definir responsabilidades e aprovar custos recorrentes.
 - Critério de aceite: arquitetura consegue executar os fluxos críticos sem exceder capacidade, duplicar ingressos ou confirmar pagamento sem validação do provedor.
+
+### 40. Validação de infraestrutura e fornecedores
+
+- Executar o plano de prova técnica e cotação descrito em [INFRAESTRUTURA-E-FORNECEDORES.md](./INFRAESTRUTURA-E-FORNECEDORES.md).
+- Comprovar Pix de uso único e expiração em 600 segundos em sandbox antes de selecionar PSP.
+- Comparar taxas e condições reais de Asaas e Pagar.me, incluindo reembolso parcial, saldo para estorno, prazo de liquidação e suporte.
+- Testar WhatsApp oficial, OTP, entrega de e-mail, armazenamento privado, backup e restauração.
+- Critério de aceite: custos recorrentes e variáveis documentados, contas sob titularidade do negócio, integrações aprovadas e nenhum requisito eliminatório pendente.
