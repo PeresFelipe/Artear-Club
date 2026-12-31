@@ -1088,39 +1088,31 @@ A política de desistência iniciada pelo cliente está registrada na seção 28
 
 **Status:** recomendação de produto registrada a partir da preocupação levantada pelo fornecedor; validar com as proprietárias.
 
-### 27.1 Não bloquear definitivamente todas as configurações
+### 27.1 Antes e depois da primeira venda
 
-Não se recomenda tornar o evento totalmente imutável depois de criado. As proprietárias precisam conseguir corrigir erros e atualizar informações, mas alterações que afetem reservas existentes devem passar por proteções específicas.
+- Antes da primeira venda confirmada, pessoas autorizadas podem editar livremente o evento.
+- Após a primeira venda confirmada, somente correções textuais são permitidas, sem alterar o conteúdo material da oferta.
+- Data, horário, preço, capacidade, local, duração, formato, imagens, logotipos e demais campos não textuais ficam bloqueados.
+- Correções devem ser auditadas, com responsável, data/hora e comparação do texto anterior/novo.
 
-### 27.2 Regras recomendadas por estado
+### 27.2 Publicação e duplicação
 
-| Estado | Comportamento recomendado |
-|---|---|
-| Rascunho | Edição livre por pessoas autorizadas. |
-| Publicado, sem compras | Edição permitida; atualizar conteúdo público e registrar mudanças relevantes. |
-| Publicado, com compras | Edição permitida com análise de impacto; preservar preço e condições aceitas nas compras existentes. |
-| Data, horário ou local alterados com compras | Exigir fluxo próprio, comunicação individual e tratamento das reservas afetadas; nunca alterar silenciosamente. |
-| Encerrado ou realizado | Histórico protegido; somente correções administrativas justificadas e auditadas. |
+- Evento criado pelas pessoas autorizadas é publicado imediatamente, sem aprovação adicional.
+- Duplicar evento cria novo rascunho independente; copiar conteúdo e identidade visual não copia reservas, pagamentos, participantes, QR Codes, check-ins ou lista de espera.
+- A nova edição deve ser revisada antes da publicação.
 
-### 27.3 Versionamento por compra
+### 27.3 Esgotamento e lista de espera
 
-No momento da compra, guardar uma versão identificável das condições essenciais apresentadas ao cliente: preço, data, horário, local, regras de troca, cancelamento e reembolso. Edições posteriores criam uma nova versão para as próximas compras e não sobrescrevem a versão associada aos pedidos já realizados.
+- Evento esgotado permanece visível com indicação clara de indisponibilidade.
+- Cliente pode entrar na lista de espera.
+- Quando uma vaga reabrir, os inscritos recebem aviso por WhatsApp e e-mail disponíveis.
+- Aviso não cria reserva nem cobrança automática; a vaga será adquirida pelo fluxo normal.
+- Impedir cadastros duplicados e permitir saída da lista.
+- Ordem de prioridade e prazo para aproveitar a vaga ainda precisam ser definidos.
 
-### 27.4 Controles administrativos
+### 27.4 Exceções
 
-- Registrar responsável, data, campos alterados e justificativa quando pertinente.
-- Exibir o impacto antes de salvar mudanças que alcancem participantes já inscritos.
-- Notificar os participantes quando houver mudança relevante na experiência ou na reserva.
-- Impedir redução de capacidade abaixo do total de vagas já confirmadas sem procedimento de resolução.
-- Separar correções de conteúdo, mudanças operacionais e cancelamento/reprogramação do evento.
-
-### 27.5 Validações necessárias
-
-- Confirmar com as proprietárias quem poderá editar e cancelar eventos.
-- Definir quais alterações são consideradas relevantes e exigem comunicação.
-- Definir o tratamento de data, horário e local quando já houver pagamentos.
-- Validar a versão das políticas que deverá ser preservada em cada compra.
-- Testar que editar o evento não altera retroativamente o valor, prazo de troca ou regras aceitas por reservas existentes.
+Qualquer necessidade de alterar data, horário ou outro campo bloqueado após a primeira venda deve ser tratada como exceção operacional, com análise das responsáveis, comunicação aos participantes e tratamento das reservas afetadas. Não executar como edição comum.
 
 ## 28. Cancelamentos, reembolsos, check-in e não comparecimento
 
@@ -1282,3 +1274,33 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Os dois lembretes são enviados nos horários definidos, usando fuso da sessão.
 - Mensagens não são enviadas para participantes cancelados ou sessões canceladas.
 - A equipe consegue consultar histórico e falhas de envio por canal.
+
+
+## 31. Publicação, duplicação, lista de espera e edição após venda
+
+### 31.1 Decisões registradas
+
+- Publicar imediatamente eventos criados pelas pessoas autorizadas.
+- Permitir duplicar eventos anteriores como novos rascunhos independentes.
+- Manter eventos esgotados visíveis e oferecer lista de espera.
+- Avisar clientes da lista quando uma vaga reabrir, por WhatsApp e e-mail disponíveis.
+- Permitir identidade visual e conteúdo próprios em cada evento.
+- Depois da primeira venda confirmada, permitir somente correções textuais; data, horário e demais campos não textuais ficam bloqueados.
+
+### 31.2 Critérios de aceite
+
+- Evento criado por pessoa autorizada aparece publicamente sem etapa adicional de aprovação.
+- Duplicação não transfere nenhum dado de cliente, compra ou participação.
+- Evento sem vagas mostra claramente “Esgotado” e opção de lista de espera.
+- Abertura de vaga dispara aviso aos inscritos elegíveis, sem criar reserva ou cobrança automática.
+- Cliente consegue entrar e sair da lista de espera; duplicidade é impedida.
+- Cada evento mantém sua própria descrição, imagens, logotipos e identidade visual.
+- Após a primeira venda, edição de data, horário, preço, capacidade, local, duração, formato, imagens e logotipos é bloqueada.
+- Correções textuais ficam registradas e não alteram materialmente a oferta aceita.
+- Exceções que exijam mudança não textual são tratadas fora da edição comum e comunicadas aos afetados.
+
+### 31.3 Pendências
+
+- Definir ordem de prioridade da lista de espera (por exemplo, ordem de inscrição).
+- Definir quanto tempo a pessoa avisada terá para aproveitar a vaga antes de avisar a próxima.
+- Definir se o aviso será enviado simultaneamente a todos ou sequencialmente conforme a prioridade.
