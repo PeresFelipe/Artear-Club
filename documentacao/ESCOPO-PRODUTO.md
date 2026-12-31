@@ -48,7 +48,6 @@ A plataforma deve substituir processos hoje distribuídos entre conversas, plani
 - Permitir cadastro/login e identificação do cliente.
 - Permitir reservar uma ou mais vagas em uma sessão.
 - Gerar uma cobrança Pix por meio de um provedor de pagamento.
-- Preparar a arquitetura para cartão e outros meios disponibilizados pelo provedor.
 - Confirmar pagamentos por notificação confiável do provedor (webhook).
 - Exibir o estado da reserva e o histórico do cliente.
 - Enviar confirmação, comprovante/recibo operacional e instruções por e-mail e WhatsApp, conforme integrações e consentimentos disponíveis.
@@ -162,7 +161,7 @@ Um usuário pode comprar como cliente e, se autorizado, também ter acesso admin
 - Lista de reservas por sessão.
 - Detalhes de clientes e participantes, com acesso mínimo necessário.
 - Consulta de pagamentos e conciliação de status.
-- Aprovação/rejeição de comprovantes manuais, caso esse meio seja habilitado.
+- Consulta de tentativas de pagamento, estado da cobrança Pix e conciliação com o provedor.
 - Cancelamento de sessão, cancelamento individual e registro de reembolso.
 - Envio de avisos para uma sessão ou reserva.
 - Configuração de modelos e canais de comunicação.
@@ -244,7 +243,7 @@ flowchart TD
 4. Cria uma ou várias sessões com data, hora, duração, local, preço e capacidade.
 5. Publica as sessões.
 6. Acompanha reservas e pagamentos.
-7. Trata exceções: comprovante pendente, pagamento não conciliado, cancelamento ou reembolso.
+7. Trata exceções: cobrança Pix não conciliada, pagamento tardio, cancelamento ou reembolso.
 8. Envia avisos sobre uma sessão.
 9. Consulta lista de participantes e realiza check-in.
 10. Finaliza a sessão e acompanha indicadores.
@@ -301,23 +300,32 @@ sequenceDiagram
 ### 6.6 Regras obrigatórias para pagamentos e vagas
 
 - O bloqueio de vagas deve ser atômico/transacional para impedir que duas compras ocupem a última vaga simultaneamente.
-- A reserva iniciada pode ficar em estado temporário durante um prazo configurável. O tempo exato será decidido após escolher o provedor e validar a experiência de checkout.
-- Ao expirar a cobrança sem pagamento, a reserva temporária deve ser expirada e as vagas liberadas.
+- A vaga ficará retida por **10 minutos**, contados da criação da cobrança Pix e da apresentação dos dados de pagamento ao cliente.
+- O prazo de expiração da cobrança Pix no provedor deverá ser compatível com esses 10 minutos.
+- Ao atingir o limite, o servidor consultará o provedor antes de liberar a vaga, para não confundir atraso de webhook com ausência de pagamento.
+- Se o provedor confirmar o pagamento, a reserva será confirmada mesmo que o webhook tenha chegado depois do prazo.
+- Se o provedor confirmar que não houve pagamento ou que a cobrança expirou, a reserva temporária será expirada e a vaga liberada.
+- Se o estado permanecer inconclusivo por indisponibilidade do provedor, não confirmar a reserva nem liberar a vaga às cegas; gerar alerta e executar conciliação segura.
+- Pagamentos confirmados depois de a reserva ter expirado e a vaga ter sido disponibilizada devem ser tratados como pagamento tardio, sem ultrapassar a capacidade. O sistema deverá gerar exceção para conciliação e solução financeira, sem confirmar uma vaga já ocupada.
+
 - Webhooks podem chegar repetidos ou fora de ordem: processar com idempotência e validar transições de estado.
 - A aplicação deve guardar o identificador externo da cobrança e o histórico dos eventos financeiros relevantes.
 - Um pagamento confirmado não deve ser revertido por um webhook atrasado de falha.
 - Reembolso é uma operação própria, rastreável e vinculada ao pagamento original.
 - O status de pagamento e o status da reserva são conceitos separados.
 - O sistema deve possuir rotina de reconciliação para cobranças que ficaram em estado desconhecido.
-- Nunca armazenar número completo de cartão, CVV ou dados equivalentes. Usar checkout/tokenização do provedor e avaliar o escopo PCI DSS com o fornecedor/adquirente.
+- Nunca armazenar dados de cartão; cartão não será aceito no MVP. Os dados e referências Pix devem ser armazenados somente no mínimo necessário para operação, auditoria e conciliação.
 
-### 6.7 Comprovante enviado pelo cliente: dois cenários distintos
+### 6.7 Pagamento exclusivamente integrado
 
-**Cenário preferencial — pagamento integrado:** o provedor confirma a cobrança e a plataforma gera uma confirmação/recibo operacional. A mensagem pode ser enviada por e-mail e WhatsApp.
+O MVP aceitará **somente Pix por meio de um provedor integrado**. A confirmação da reserva ocorrerá exclusivamente após confirmação autêntica do provedor, por webhook validado e/ou consulta de status no servidor.
 
-**Cenário alternativo — pagamento manual:** o cliente envia um arquivo ou imagem do comprovante. A reserva fica como “aguardando análise”; o proprietário verifica o pagamento na conta financeira e aprova ou rejeita manualmente. O upload, sozinho, nunca comprova liquidação.
+- O cliente não enviará imagem, PDF ou captura de tela de comprovante.
+- Não haverá fila administrativa para aprovar/rejeitar comprovantes manuais.
+- A plataforma exibirá o estado da cobrança e, após confirmação do provedor, a confirmação/recibo operacional definido para o produto.
+- Comprovante gerado pelo banco ou provedor continua sendo distinto de recibo operacional emitido pela plataforma.
+- Pagamentos manuais por chave Pix estática ou transferência fora da cobrança integrada não fazem parte do MVP.
 
-O MVP deve priorizar pagamento integrado. O fluxo manual só será implementado se a operação confirmar que ainda é necessário aceitar transferências fora do provedor.
 
 ---
 
@@ -403,7 +411,7 @@ Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar
 | RF-017 | Permitir ao proprietário enviar avisos por sessão | P1 |
 | RF-018 | Permitir cancelamento total ou parcial até 24 horas antes, com reembolso integral automático e liberação segura das vagas | P1 |
 | RF-019 | Solicitar reembolsos automaticamente ao provedor e acompanhar seus estados, falhas e conciliação | P1 |
-| RF-020 | Permitir upload/análise manual de comprovante, se necessário | P1 |
+| RF-020 | Não oferecer upload/análise manual de comprovantes; confirmar reservas exclusivamente pelo provedor Pix integrado | P0 |
 | RF-021 | Relatório básico de vendas, ocupação e cancelamentos | P1 |
 | RF-022 | Check-in de participantes pela lista manual ou leitura de QR Code individual | P1 |
 | RF-023 | Lista de espera | P2 |
@@ -473,7 +481,6 @@ O Artear deverá mapear os dados pessoais tratados e documentar finalidade, base
 - Permitir correção e atendimento de solicitações aplicáveis aos dados pessoais.
 - Compartilhar dados com provedores apenas quando necessário, com avaliação contratual e de segurança.
 - Não expor lista de participantes ou dados pessoais por meio de links públicos.
-- Proteger arquivos de comprovantes com acesso restrito e prazo de retenção definido.
 
 ### 8.5 Confiabilidade, desempenho e observabilidade
 
@@ -505,7 +512,6 @@ A modelagem abaixo é conceitual e deve ser refinada em um diagrama lógico e mi
 | `booking_attendees` | Participantes/ingressos individuais | id, booking_id, nome, CPF, data_nascimento, telefone, ticket_status, valor_pago_alocado_centavos, check_in_at, check_in_by, check_in_method, check_in_token_hash, attendance_status (presente/não compareceu) |
 | `payment_attempts` | Tentativas/cobranças | id, booking_id, provedor, referência externa, método, valor, status, expiração, paid_at |
 | `payment_events` | Eventos recebidos do provedor | id, payment_attempt_id, referência do evento, tipo, recebido_em, processado_em |
-| `payment_evidence` | Comprovantes submetidos manualmente | id, booking_id, arquivo privado, status de análise, reviewed_by, reviewed_at |
 | `refunds` | Reembolsos | id, payment_attempt_id, booking_attendee_id (quando parcial), referência externa, valor_centavos, status, chave_idempotencia, motivo, datas |
 | `notifications` | Histórico de comunicações | id, user_id, booking_id/session_id, canal, template, status, provider_reference, sent_at |
 | `session_resources` | Informações compartilhadas com participantes | id, session_id, tipo, valor protegido, regra de liberação |
@@ -534,7 +540,6 @@ erDiagram
     BOOKINGS ||--o{ PAYMENT_ATTEMPTS : possui
     PAYMENT_ATTEMPTS ||--o{ PAYMENT_EVENTS : recebe
     PAYMENT_ATTEMPTS ||--o{ REFUNDS : pode_gerar
-    BOOKINGS ||--o{ PAYMENT_EVIDENCE : pode_ter
     USERS ||--o{ NOTIFICATIONS : recebe
     BOOKINGS ||--o{ NOTIFICATIONS : referencia
     SESSIONS ||--o{ SESSION_RESOURCES : disponibiliza
@@ -552,7 +557,7 @@ erDiagram
 
 **Reserva**
 - `pending_payment`: criada e aguardando pagamento.
-- `confirmed`: pagamento confirmado ou aprovação manual válida.
+- `confirmed`: pagamento confirmado pelo provedor Pix integrado.
 - `expired`: prazo de pagamento encerrado sem confirmação.
 - `cancelled`: cancelada conforme regra.
 - `refunded`: reembolso concluído (ou considerar status financeiro separado se houver reembolso parcial).
@@ -577,7 +582,7 @@ As integrações devem ficar atrás de interfaces/adaptadores próprios. Assim, 
 
 ### 10.1 Pagamentos
 
-Recomendação: selecionar um provedor que ofereça Pix dinâmico, QR Code, código copia-e-cola, webhooks, consulta de cobrança, estorno e, idealmente, cartão.
+Selecionar um provedor que ofereça Pix dinâmico, QR Code, código copia-e-cola, expiração configurável em 10 minutos, webhooks assinados, consulta de cobrança, reembolso total/parcial e conciliação. Cartão não faz parte do MVP.
 
 Critérios de avaliação:
 - Taxas e prazo de recebimento.
@@ -873,10 +878,10 @@ Estas perguntas impactam produto, regras e modelagem. Não devem ser resolvidas 
 | Experiências | Cada atividade terá preço fixo por sessão ou preço por participante/tipo de ingresso? |
 | Participantes | Quem compra pode reservar para outras pessoas? Quais dados dos convidados são obrigatórios? |
 | Capacidade | Existe limite mínimo para a sessão acontecer? |
-| Pagamento | Quais meios além do Pix são necessários no lançamento? |
+| Pagamento | Pix integrado será o único meio aceito no MVP; cartão e outros meios ficam fora da primeira versão. |
 | Provedor | Qual PSP oferece melhor custo, suporte e integração? |
-| Prazo | Por quanto tempo uma vaga fica bloqueada enquanto o Pix aguarda pagamento? |
-| Confirmação | A vaga só é confirmada após webhook de pagamento? Há exceção de pagamento manual? |
+| Prazo | A vaga fica retida por 10 minutos a partir da geração da cobrança Pix. |
+| Confirmação | Somente confirmação do provedor Pix integrado (webhook validado/consulta de status); não haverá comprovante nem aprovação manual. |
 | Cancelamento solicitado pelo cliente | Até 24 horas antes: cancelamento total ou parcial, reembolso integral automático e liberação das vagas. Nas últimas 24 horas ou após check-in: contato com as responsáveis. Direitos legais preservados. |
 | Não comparecimento | Sem reembolso automático; exceções e direitos legais aplicáveis poderão ser analisados pelas responsáveis. |
 | Cancelamento pela organização | Quando o Artear cancelar um evento, as reservas pagas terão reembolso integral. Não haverá crédito, saldo para evento futuro ou conversão automática em remarcação. |
