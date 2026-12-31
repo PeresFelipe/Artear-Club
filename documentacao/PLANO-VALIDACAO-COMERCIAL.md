@@ -1242,3 +1242,43 @@ Referências:
 Comparar opções que ofereçam Pix dinâmico, QR Code, código copia-e-cola, cobrança com expiração de 10 minutos, webhooks assinados, consulta de status, reembolso integral/parcial e conciliação. Avaliar taxas, prazo de recebimento, sandbox, documentação e suporte.
 
 O provedor não está escolhido. A contratação/conta financeira será das proprietárias; o fornecedor do software implementará o serviço aprovado.
+
+
+## 30. Confirmação, ingresso, endereço e lembretes
+
+**Status:** decisões informadas pelo fornecedor durante a descoberta; confirmar integração/custos e credenciais com as proprietárias.
+
+### 30.1 Decisões
+
+- Confirmação de pagamento/reserva por **WhatsApp e e-mail**.
+- O comprador recebe a confirmação e todos os ingressos/QR Codes vinculados à compra.
+- Cada participante recebe seu QR Code individual por WhatsApp e por e-mail quando tiver informado e-mail. O e-mail continua opcional; a ausência dele não bloqueia o ingresso.
+- Endereço completo e instruções são liberados imediatamente após pagamento confirmado.
+- Lembretes automáticos em dois momentos: **24 horas e 2 horas antes** do início, por WhatsApp e e-mail.
+
+### 30.2 Regras de envio
+
+- Enviar apenas depois de o pagamento ser confirmado pelo provedor.
+- Destinar a confirmação de compra ao comprador e o ingresso individual ao participante correspondente.
+- Enviar lembretes a participantes ativos e ao comprador, sem duplicar mensagens quando forem a mesma pessoa/destino.
+- Em troca de participante, atualizar o destinatário do ingresso e dos lembretes futuros.
+- Em cancelamento/reembolso, cancelar mensagens futuras daquele ingresso.
+- Registrar estado de envio/entrega e tentativas separadamente para WhatsApp e e-mail.
+- Não incluir dados pessoais no QR Code. Tratá-lo como credencial de acesso privada.
+
+### 30.3 Conteúdo mínimo
+
+Confirmação: status da reserva, experiência, data/horário, valor e ingressos correspondentes. Incluir o endereço completo e as instruções de chegada após o pagamento confirmado.
+
+Lembretes: experiência, data, horário, endereço, mapa e instruções essenciais. O texto deve ser claro e não promocional.
+
+### 30.4 Dependências e critérios de aceite
+
+- Proprietárias disponibilizam número/conta WhatsApp Business oficial, acesso ao provedor autorizado e aprovam templates.
+- Domínio de e-mail autenticado com SPF, DKIM e DMARC.
+- Cada comprador recebe o conjunto de ingressos; cada participante recebe somente o próprio QR Code.
+- Participante sem e-mail recebe seu ingresso por WhatsApp, sem bloqueio.
+- Endereço completo fica disponível imediatamente após confirmação do Pix.
+- Os dois lembretes são enviados nos horários definidos, usando fuso da sessão.
+- Mensagens não são enviadas para participantes cancelados ou sessões canceladas.
+- A equipe consegue consultar histórico e falhas de envio por canal.
