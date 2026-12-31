@@ -1299,8 +1299,18 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Correções textuais ficam registradas e não alteram materialmente a oferta aceita.
 - Exceções que exijam mudança não textual são tratadas fora da edição comum e comunicadas aos afetados.
 
-### 31.3 Pendências
+### 31.3 Regras definidas para a lista de espera
 
-- Definir ordem de prioridade da lista de espera (por exemplo, ordem de inscrição).
-- Definir quanto tempo a pessoa avisada terá para aproveitar a vaga antes de avisar a próxima.
-- Definir se o aviso será enviado simultaneamente a todos ou sequencialmente conforme a prioridade.
+- A lista é gratuita e não implica compromisso de compra.
+- A lista e a posição são privadas; o cliente não visualiza sua posição nem o tamanho da fila.
+- A prioridade segue a ordem cronológica de inscrição.
+- Quando reabrirem várias vagas, notificar simultaneamente pessoas suficientes para preencher a quantidade disponível, respeitando a ordem de entrada.
+- Cada pessoa notificada tem 1 hora para concluir a compra pelo checkout normal. O aviso não reserva a vaga e não gera cobrança.
+- Sem compra concluída dentro de 1 hora, notificar automaticamente a próxima pessoa elegível, respeitando a ordem e as vagas ainda abertas.
+- Repetir o processo até preencher as vagas ou não haver mais pessoas elegíveis.
+- Registrar internamente entrada, prioridade, notificações, prazo e resultado. Permitir saída da lista e impedir duplicidade por cliente/evento.
+
+### 31.4 Validações operacionais restantes
+
+- Validar com as proprietárias os textos das notificações e os procedimentos para falha de entrega, indisponibilidade do checkout e abertura de novas vagas durante uma rodada.
+- Confirmar que os canais disponíveis (WhatsApp/e-mail) estão aptos a cumprir o prazo de 1 hora e que a mensagem informa claramente o horário limite.
