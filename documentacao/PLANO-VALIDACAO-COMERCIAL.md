@@ -1611,3 +1611,11 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Validar constraints, índices, estados e migrations em PostgreSQL real.
 - Testar concorrência de capacidade, idempotência financeira, check-in único, FIFO da lista de espera e permissões.
 - Critério de aceite: nenhum cenário testado excede capacidade, duplica efeitos financeiros ou permite check-in de ingresso inválido.
+
+### 42. Validação dos contratos de API
+
+- Revisar [CONTRATOS-API-E-FLUXOS.md](./CONTRATOS-API-E-FLUXOS.md) contra o escopo e a modelagem lógica.
+- Validar schemas, respostas, erros, autenticação, permissões, idempotência e limites de requisição.
+- Testar fluxos de compra, expiração, cancelamento parcial, reembolso, substituição, lista de espera, compartilhamento e check-in.
+- Gerar e validar OpenAPI e testes de contrato no CI.
+- Critério de aceite: nenhuma operação sensível depende de confiança no cliente e todos os efeitos críticos são auditáveis e idempotentes.
