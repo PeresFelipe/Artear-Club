@@ -1619,3 +1619,9 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Testar fluxos de compra, expiração, cancelamento parcial, reembolso, substituição, lista de espera, compartilhamento e check-in.
 - Gerar e validar OpenAPI e testes de contrato no CI.
 - Critério de aceite: nenhuma operação sensível depende de confiança no cliente e todos os efeitos críticos são auditáveis e idempotentes.
+
+### 43. Validação do plano de implementação
+
+- Usar [PLANO-DE-IMPLEMENTACAO.md](./PLANO-DE-IMPLEMENTACAO.md) para acompanhar fases, dependências e critérios de aceite.
+- Registrar evidências de testes por fase e manter bloqueadores de produção visíveis.
+- Critério de aceite global: fluxos críticos aprovados em homologação, segurança e privacidade revisadas, backup restaurável, custos e contratos aprovados e aceite explícito das proprietárias.
