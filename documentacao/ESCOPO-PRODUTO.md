@@ -1153,3 +1153,27 @@ A área autenticada **Minha Conta** deve reunir:
 4. Revisão dos dados e condições antes de gerar Pix.
 5. Cobrança Pix dinâmica com QR Code, código copia e cola e prazo de 10 minutos.
 6. Confirmação automática do pagamento, emissão dos ingressos individuais e atualização de Minha Conta.
+
+### 34. Tratamento de pagamentos, estornos e reembolsos
+
+- Manter registro financeiro por tentativa de cobrança, com identificador do provedor, valor, estado, datas, eventos recebidos e histórico de reconciliação. Não confiar apenas no retorno visual do navegador.
+- Estados mínimos da cobrança: criada/aguardando pagamento, paga, expirada, cancelada, em análise/reconciliação e falha. Estados de reembolso: solicitado, em processamento, concluído e falhou/necessita intervenção.
+- Webhooks devem ter assinatura/autenticidade verificadas e processamento idempotente. Repetição do mesmo evento não pode criar ingressos, confirmar duas vezes a compra ou executar reembolso duplicado.
+- Se o pagamento chegar após o prazo ou após a vaga ter sido liberada, consultar capacidade e estado real da cobrança. Confirmar somente se ainda houver capacidade disponível e a operação puder ser concluída sem exceder o limite do evento; caso contrário, iniciar reembolso integral do valor recebido. Nunca exceder a capacidade.
+- Se houver pagamento duplicado para a mesma compra ou cobrança, emitir somente os ingressos correspondentes a uma única compra e iniciar reembolso integral dos valores excedentes. Registrar e acompanhar cada transação separadamente.
+- Se o valor recebido divergir do valor esperado, não confirmar automaticamente a compra nem emitir ingressos. Encaminhar para reconciliação; devolver integralmente quando não for possível regularizar com segurança.
+- Cancelamento elegível de ingresso individual deve reembolsar integralmente o valor correspondente àquele ingresso, mantendo os demais ingressos da compra ativos. Cancelamento elegível de toda a compra reembolsa integralmente os valores correspondentes.
+- Reembolso só é apresentado como concluído depois da confirmação do provedor. Enquanto estiver pendente, mostrar claramente “reembolso em processamento”; em falha, abrir pendência para atuação dos responsáveis e informar o cliente.
+- Para cancelamento de evento pela organização, registrar a decisão e processar o reembolso conforme a política aplicável e os direitos legais do consumidor; não oferecer crédito ou remarcação como substitutos automáticos sem escolha válida do cliente quando a legislação exigir alternativas.
+- Não criar saldo interno, carteira ou crédito automático para substituir dinheiro devolvido.
+- Disponibilizar ao cliente, em Minha Conta, o estado do pagamento e do reembolso, valor, data da solicitação e referência/protocolo quando disponível.
+- Casos inconclusivos, falha de provedor, pagamento tardio, divergência de valor e reembolso recusado devem aparecer em fila administrativa de reconciliação, com histórico, responsável e resolução registrada.
+
+### 34.1 Regras operacionais de segurança financeira
+
+- A confirmação de pagamento, emissão de ingresso, cancelamento e reembolso devem ser operações idempotentes e auditáveis.
+- Nunca emitir ingressos apenas porque o cliente retornou à página de sucesso ou apresentou comprovante.
+- Nunca liberar vaga enquanto o provedor indicar pagamento confirmado ou estado inconclusivo.
+- Nunca emitir ingressos acima da capacidade, mesmo diante de pagamento tardio; priorizar devolução integral quando não houver vaga.
+- Não apagar transações financeiras: preservar trilha de auditoria e registros necessários às obrigações legais.
+- A integração com o provedor deve oferecer consulta de status, webhooks autenticados, reembolso total e parcial, identificação de transações duplicadas e ambiente de testes.
