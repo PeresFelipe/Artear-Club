@@ -851,3 +851,11 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Permitir alteração de nome e data de nascimento com validações de formato e consistência.
 - Reaplicar as regras de elegibilidade etária quando a data de nascimento for usada em inscrição ou participação.
 - Preservar a integridade dos registros históricos de compras e participantes quando os dados cadastrais forem atualizados.
+
+### 32.3 Preferências de comunicação e dados do perfil
+
+- Foto de perfil opcional.
+- Permitir alteração de nome e data de nascimento com validações adequadas.
+- Não solicitar nem armazenar endereço residencial, pois não é necessário ao fluxo de compra de ingressos.
+- Oferecer adesão opcional a novidades e ofertas por WhatsApp e/ou e-mail, com escolha por canal.
+- Consentimento promocional separado das mensagens transacionais; registrar evidência e permitir cancelamento da inscrição por canal.
