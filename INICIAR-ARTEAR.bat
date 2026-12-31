@@ -42,7 +42,6 @@ if not errorlevel 1 (
   echo [INFO] Instalando pnpm 12.29.0...
   call npm install --global pnpm@12.29.0
   if errorlevel 1 goto falha
-  set "PM=pnpm"
 )
 
 echo.
@@ -53,11 +52,18 @@ if errorlevel 1 goto falha
 echo.
 echo [INFO] Instalando dependencias...
 if exist "pnpm-lock.yaml" (
+  echo [INFO] Lockfile encontrado. Mantendo as versoes travadas.
   call %PM% install --frozen-lockfile
 ) else (
-  call %PM% install
+  echo [INFO] Primeira instalacao: gerando pnpm-lock.yaml.
+  call %PM% install --no-frozen-lockfile
 )
 if errorlevel 1 goto falha
+
+if not exist "pnpm-lock.yaml" (
+  echo [ERRO] O pnpm terminou sem gerar pnpm-lock.yaml.
+  goto falha
+)
 
 echo.
 echo [INFO] Validando lint, TypeScript, testes e build...
