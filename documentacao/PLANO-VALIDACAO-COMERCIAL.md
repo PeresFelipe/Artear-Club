@@ -1126,7 +1126,22 @@ No momento da compra, guardar uma versão identificável das condições essenci
 
 **Status:** proposta operacional discutida com o fornecedor; confirmar com as proprietárias e validar juridicamente antes do lançamento.
 
-### 28.1 Comportamento proposto para o cliente
+### 28.1 Desistência voluntária antes do evento
+
+- Permitir cancelamento comercial de autoatendimento pela área da reserva até **24 horas antes do horário exato de início** da sessão.
+- Nas últimas 24 horas, retirar a ação de cancelamento comercial automático, mas manter na própria reserva um canal direto e acessível para registrar o pedido e falar com as responsáveis.
+- Registrar data/hora e conteúdo mínimo do pedido, confirmar o recebimento e encaminhar às responsáveis. Não exigir que o cliente procure o contato em outro canal por conta própria.
+- Pedidos feitos dentro das últimas 24 horas serão avaliados pelas responsáveis; não aprovar nem rejeitar automaticamente e não prometer reembolso automático.
+- O prazo de 24 horas é uma regra comercial, não uma redução de direitos legais de arrependimento. Validar a aplicação do CDC, art. 49, e do Decreto nº 13.108/2026, art. 16, antes de bloquear qualquer canal legal ou publicar os termos.
+
+### 28.2 Comportamento após check-in
+
+- Depois do check-in, desabilitar o cancelamento automático/self-service na área do cliente.
+- Manter na mesma área um caminho direto, fácil de localizar e sem etapas desnecessárias para **solicitar cancelamento ou falar com as responsáveis**. O contato oficial será configurado pelas proprietárias.
+- Encaminhar a solicitação às responsáveis; não realizar reembolso proporcional automático por saída antecipada voluntária.
+- Não rejeitar automaticamente solicitações ou reclamações apenas pela existência do check-in.
+
+### 28.3 Materiais e saída antecipada
 
 - Antes do check-in, aplicar a política de cancelamento que vier a ser aprovada e exibida antes da compra.
 - Depois do check-in, desabilitar o cancelamento automático/self-service na área do cliente.
@@ -1134,7 +1149,7 @@ No momento da compra, guardar uma versão identificável das condições essenci
 - Encaminhar a solicitação às responsáveis; não realizar reembolso proporcional automático por saída antecipada voluntária.
 - Não rejeitar automaticamente solicitações ou reclamações apenas pela existência do check-in.
 
-### 28.2 Materiais e saída antecipada
+### 28.3 Materiais e saída antecipada
 
 - Tratar o preço como pacote único da experiência, incluindo os materiais descritos na oferta.
 - Não criar cobrança adicional de materiais quando alguém sair antes do fim.
@@ -1142,7 +1157,7 @@ No momento da compra, guardar uma versão identificável das condições essenci
 - Registrar a ocorrência apenas se houver necessidade operacional e dentro dos recursos já existentes; a primeira versão não terá controle de horário de saída ou duração individual.
 - Encaminhar às responsáveis casos de falha, interrupção ou divergência entre a experiência entregue e a oferta, para avaliação individual.
 
-### 28.3 Duas opções no painel
+### 28.4 Duas opções no painel
 
 A solução deverá oferecer as duas modalidades, ambas no painel administrativo autenticado:
 
@@ -1160,7 +1175,7 @@ Regras de segurança:
 - A lista manual permanece disponível como contingência.
 - Registrar método, data/hora e responsável, permitindo auditoria.
 
-### 28.3 O que precisa ser confirmado antes do lançamento
+### 28.5 O que precisa ser confirmado antes do lançamento
 
 - Qual número/canal oficial será usado para o contato direto com as responsáveis?
 - O canal permitirá registrar claramente uma solicitação de cancelamento/arrependimento, e não apenas abrir uma conversa genérica?
@@ -1169,8 +1184,11 @@ Regras de segurança:
 - A assessoria jurídica confirma a aplicação ou não do art. 16 do Decreto nº 13.108/2026 às experiências do Artear e revisa o fluxo pós-check-in à luz do art. 49 do CDC?
 - Os textos da página de compra, da reserva e do contato deixam claro o que é automático e o que será tratado pelas responsáveis, sem sugerir renúncia a direitos legais?
 
-### 28.4 Evidências e critérios de aceite
+### 28.6 Evidências e critérios de aceite
 
+- O cancelamento comercial pelo cliente fica disponível até 24 horas antes do início, calculado pelo horário exato da sessão.
+- Nas últimas 24 horas, o pedido continua acessível pela própria reserva e é encaminhado às responsáveis, com protocolo/data/hora.
+- O fluxo não confunde a janela comercial com o direito legal de arrependimento; o canal legal aplicável permanece claro e acessível.
 - O check-in grava participante, data/hora e responsável.
 - O check-in manual pela lista e o check-in por QR Code funcionam para o mesmo participante e atualizam o mesmo registro.
 - Cada participante de uma compra múltipla possui QR Code individual.
