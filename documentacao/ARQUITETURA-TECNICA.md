@@ -249,3 +249,16 @@ Direção inicial:
 - Twilio Verify como candidato para OTP por WhatsApp/e-mail, condicionado à cotação e teste com números brasileiros.
 
 Nenhum fornecedor está contratado. A aprovação comercial, titularidade das contas e custos recorrentes pertencem às proprietárias. A stack deve ser revista se a prova técnica ou análise de segurança não atender aos requisitos.
+
+## 17. Modelagem lógica do banco de dados
+
+A modelagem lógica completa, entidades, relacionamentos, estados, invariantes, índices e transações críticas estão em [MODELAGEM-DE-DADOS.md](./MODELAGEM-DE-DADOS.md).
+
+A implementação deve preservar:
+- capacidade protegida por transações/locks e holds;
+- separação entre comprador, participante e snapshots históricos;
+- pagamento, webhook e reembolso idempotentes;
+- um ingresso por participante e um check-in aceito por ingresso;
+- lista de espera FIFO por rodadas e ofertas sem reserva automática;
+- preferências e consentimentos por categoria/canal;
+- auditoria append-only e transactional outbox.
