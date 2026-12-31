@@ -844,3 +844,10 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Disponibilizar consulta de sessões/dispositivos conectados e encerramento individual ou global de sessões.
 - Oferecer recuperação assistida quando o cliente perder acesso simultaneamente ao telefone/WhatsApp e ao e-mail, com verificação de identidade e trilha de auditoria.
 - Registrar eventos de segurança e notificar contatos previamente verificados sobre alterações relevantes, sempre que possível.
+
+### 32.2 Perfil e dados pessoais
+
+- Foto de perfil opcional; não exigir imagem para criar ou usar a conta.
+- Permitir alteração de nome e data de nascimento com validações de formato e consistência.
+- Reaplicar as regras de elegibilidade etária quando a data de nascimento for usada em inscrição ou participação.
+- Preservar a integridade dos registros históricos de compras e participantes quando os dados cadastrais forem atualizados.
