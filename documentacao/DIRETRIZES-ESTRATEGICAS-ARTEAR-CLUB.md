@@ -943,3 +943,19 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Derivar indicadores de registros transacionais e operacionais auditáveis, sem depender de planilhas paralelas.
 - Restringir dados financeiros às proprietárias e aos perfis autorizados; reduzir dados pessoais nos relatórios.
 - Sinalizar pendências de reconciliação, pagamentos inconclusivos e reembolsos com falha.
+
+### 38. Diretrizes de privacidade, LGPD e segurança
+
+- Aplicar privacidade desde a concepção e por padrão: finalidade específica, minimização, transparência, segurança e retenção limitada.
+- Definir e documentar os papéis reais de controladora e operadora entre proprietárias/empresa responsável e fornecedores, incluindo o fornecedor do software e serviços integrados.
+- Manter inventário de dados, finalidades, bases legais, compartilhamentos, retenção e controles.
+- Publicar aviso de privacidade claro, com canal para exercício de direitos.
+- Definir base legal por finalidade; não usar consentimento genérico. Marketing continua opcional e separado.
+- Oferecer processo seguro para solicitações dos titulares, incluindo acesso, correção e exclusão quando aplicável.
+- Excluir ou anonimizar dados sem necessidade de retenção; preservar somente registros exigidos por lei ou necessários às hipóteses legais documentadas.
+- Aplicar menor privilégio, autenticação forte, criptografia, gestão de segredos, backups protegidos e logs restritos.
+- Tratar QR Codes e links de ingresso como credenciais privadas, sem dados pessoais embutidos.
+- Formalizar obrigações de privacidade e segurança com provedores e operadores; avaliar transferências internacionais.
+- Manter plano de resposta a incidentes e avaliar comunicação à ANPD e aos titulares conforme a regulamentação aplicável.
+- Não compartilhar dados de participantes com parceiros no MVP.
+- Validar privacidade, segurança, contratos, retenção e atendimento aos titulares antes do lançamento.
