@@ -18,4 +18,8 @@ export type Experiencia = {
   destaque: string;
   cor: "terracota" | "lavanda" | "oliva" | "azul";
   estado: "disponivel" | "esgotado";
+  local: string;
+  materiais: string[];
+  inclui: string[];
+  nivel: string;
 };

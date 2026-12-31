@@ -75,11 +75,11 @@ export function PaginaInicial() {
           <span className="marca__texto">artear<span>club</span></span>
         </a>
         <nav className="navegacao" aria-label="Navegação principal">
-          <a href="#experiencias">Experiências</a>
+          <a href="/experiencias">Experiências</a>
           <a href="#sobre">Nosso jeito</a>
           <a href="#encontro">Como funciona</a>
         </nav>
-        <a className="botao botao--escuro cabecalho__acao" href="#experiencias">
+        <a className="botao botao--escuro cabecalho__acao" href="/experiencias">
           Encontrar uma experiência <span aria-hidden="true">↗</span>
         </a>
         <button className="menu-mobile" type="button" aria-label="Abrir menu" onClick={() => document.getElementById("experiencias")?.scrollIntoView({ behavior: "smooth" })}>
