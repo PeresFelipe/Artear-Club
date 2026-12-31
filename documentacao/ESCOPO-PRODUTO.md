@@ -1305,3 +1305,9 @@ A área autenticada **Minha Conta** deve reunir:
 - O modelo lógico de entidades, relacionamentos, estados, invariantes e transações críticas está em [MODELAGEM-DE-DADOS.md](./MODELAGEM-DE-DADOS.md).
 - A modelagem deve refletir os requisitos funcionais deste escopo e não introduzir funcionalidades além do MVP.
 - A migration física depende de validar os pontos pendentes do modelo, o provedor Pix escolhido, a política de retenção e os testes de concorrência.
+
+### 42. Contratos de API e fluxos técnicos
+
+- A proposta de endpoints, payloads, respostas, erros, permissões, webhooks e fluxos técnicos está em [CONTRATOS-API-E-FLUXOS.md](./CONTRATOS-API-E-FLUXOS.md).
+- A API deve implementar os requisitos deste escopo, sem criar funcionalidades adicionais por conveniência técnica.
+- A especificação OpenAPI final deve ser validada com os fluxos reais e com os contratos dos fornecedores selecionados antes de estabilizar o cliente frontend.
