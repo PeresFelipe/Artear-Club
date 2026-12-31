@@ -657,9 +657,9 @@ Alterações futuras na configuração do evento devem gerar uma nova versão pa
 
 A política de versionamento e proteção de compras é uma recomendação de produto e arquitetura. Os limites de edição e os procedimentos de exceção deverão ser aprovados pelas proprietárias.
 
-## 28. Check-in, saída antecipada e atendimento ao participante
+## 28. Cancelamento, check-in e saída antecipada
 
-**Status:** diretriz operacional proposta pelo fornecedor da solução a partir da decisão discutida; aprovação das proprietárias e revisão jurídica ainda necessárias.
+**Status:** regra comercial informada pelo fornecedor durante a descoberta; aprovação das proprietárias e revisão jurídica necessárias antes da publicação dos termos.
 
 ### 28.1 Desistência voluntária antes do evento
 
@@ -669,15 +669,7 @@ Nas últimas 24 horas anteriores ao início, o cancelamento comercial automátic
 
 O prazo comercial de 24 horas não poderá limitar direitos legais de arrependimento que sejam aplicáveis. O CDC, art. 49, prevê prazo legal em determinadas contratações fora do estabelecimento; para ingressos eletrônicos de eventos abrangidos pelo Decreto nº 13.108/2026, o art. 16 garante o exercício desse direito e exige canal específico, claro e de fácil acesso. A incidência dessas normas sobre as experiências do Artear e o fluxo operacional deverão ser confirmados por assessoria jurídica antes da publicação dos termos.
 
-Esta regra é distinta do cancelamento após check-in e do cancelamento de evento pela organização. O primeiro também será encaminhado às responsáveis; o segundo permanece sujeito à política própria e à validação jurídica.
-
 ### 28.2 Regra após check-in
-
-Depois que o check-in for registrado, a plataforma desabilitará o **cancelamento automático pelo cliente**. A reserva continuará exibindo um canal direto, claro e fácil para o participante solicitar atendimento/cancelamento ou conversar com as responsáveis. A solicitação será encaminhada às proprietárias para análise e resposta.
-
-A plataforma não fará estorno nem reembolso proporcional automaticamente apenas porque o participante saiu antes do encerramento. Também não cobrará separadamente os materiais previstos no preço da experiência.
-
-### 28.3 Materiais e preço
 
 Depois que o check-in for registrado, a plataforma desabilitará o **cancelamento automático pelo cliente**. A reserva continuará exibindo um canal direto, claro e fácil para o participante solicitar atendimento/cancelamento ou conversar com as responsáveis. A solicitação será encaminhada às proprietárias para análise e resposta.
 
@@ -698,7 +690,7 @@ Na primeira versão, registrar somente:
 
 Não criar registro de saída, cronômetro de permanência ou declaração automática de participação integral. O check-in comprova a chegada registrada, não a permanência até o fim.
 
-### 28.4.1 Duas formas de realizar o check-in
+#### 28.4.1 Duas formas de realizar o check-in
 
 A operação terá as duas opções no mesmo painel, sem criar dois tipos diferentes de presença:
 
@@ -718,9 +710,9 @@ Diretrizes de segurança e operação:
 
 ### 28.5 Limite jurídico e canal de atendimento
 
-A desativação diz respeito ao cancelamento automático/self-service após o check-in. Ela não deve ser redigida como renúncia do consumidor a direitos legais, nem justificar rejeição automática de qualquer solicitação.
+A desativação do cancelamento automático nas últimas 24 horas ou após check-in não deve ser redigida como renúncia do consumidor a direitos legais, nem justificar rejeição automática de qualquer solicitação.
 
-O CDC, art. 49, prevê direito de arrependimento em determinadas contratações fora do estabelecimento comercial. O Decreto nº 13.108/2026, arts. 1º e 16, disciplina a venda eletrônica de ingressos para eventos e exige canal específico, claro e de fácil acesso para o exercício desse direito, vedando procedimentos que dificultem ou retardem o cancelamento. A caracterização das experiências do Artear como eventos/ingressos abrangidos pelo Decreto e o desenho do canal após check-in precisam de validação jurídica antes da publicação.
+O CDC, art. 49, prevê direito de arrependimento em determinadas contratações fora do estabelecimento comercial. O Decreto nº 13.108/2026, arts. 1º e 16, disciplina a venda eletrônica de ingressos para eventos e exige canal específico, claro e de fácil acesso para o exercício desse direito, vedando procedimentos que dificultem ou retardem o cancelamento. A caracterização das experiências do Artear como eventos/ingressos abrangidos pelo Decreto e o desenho do canal devem ser validados juridicamente antes da publicação.
 
 Referências:
 - [Código de Defesa do Consumidor — art. 49](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm).
