@@ -349,6 +349,23 @@ Referências normativas para revisão:
 - [Código de Defesa do Consumidor — art. 49](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm).
 - [Decreto nº 13.108/2026 — arts. 1º e 16](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
 
+
+### 6.9 Desistência voluntária e cancelamento antes da experiência
+
+**Status:** regra comercial informada pelo fornecedor durante a descoberta; confirmar com as proprietárias e validar juridicamente antes de publicar os termos.
+
+- Como política comercial padrão, permitir que o cliente solicite o cancelamento voluntário pela área da reserva até **24 horas antes do horário de início da experiência**.
+- O limite é calculado pelo horário exato da sessão, considerando o fuso do evento. Exemplo: para uma sessão iniciada às 15h de sábado, a janela comercial padrão de autoatendimento encerra às 15h de sexta-feira.
+- A partir das últimas 24 horas anteriores ao início, a ação de cancelamento comercial automático deixa de ser oferecida. A área da reserva deve manter um canal direto, simples e acessível para o cliente registrar a solicitação e entrar em contato com as responsáveis.
+- O canal deverá registrar a data/hora e o conteúdo mínimo da solicitação, confirmar o recebimento ao cliente e encaminhar a ocorrência às responsáveis. Não exigir que o cliente procure telefone, perfil social ou contato externo por conta própria.
+- A solicitação feita dentro das últimas 24 horas será analisada pelas responsáveis. O sistema não deve rejeitá-la automaticamente nem prometer reembolso automático.
+- **Separação obrigatória:** o prazo comercial de 24 horas não limita o exercício de direito legal de arrependimento que seja aplicável. O canal legal deverá permanecer disponível e observar o CDC, art. 49, e, se as experiências forem abrangidas como eventos com ingressos eletrônicos, o Decreto nº 13.108/2026, art. 16. A aplicação e o fluxo exato dependem de validação jurídica.
+- Esta regra trata da desistência iniciada pelo cliente. Cancelamento, adiamento ou alteração relevante promovidos pela organização seguem política separada.
+
+Referências para validação jurídica:
+- [Código de Defesa do Consumidor — art. 49](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm).
+- [Decreto nº 13.108/2026 — arts. 1º e 16](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
+
 ## 7. Requisitos funcionais
 
 Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar após o fluxo principal; **P2** = evolução.
@@ -381,7 +398,7 @@ Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar
 | RF-024 | Integração OAuth bidirecional com Google Calendar | P2 |
 | RF-025 | Cupons, campanhas e automações avançadas | P2 |
 | RF-026 | Restringir inscrições e participação a pessoas com 18 anos ou mais na data da experiência | P0 |
-| RF-027 | Após check-in, desabilitar o cancelamento automático e disponibilizar canal direto para solicitação/contato com as responsáveis | P1 |
+| RF-027 | Aplicar janela comercial de cancelamento até 24 horas antes e, depois do limite ou após check-in, encaminhar solicitações às responsáveis, preservando direitos legais | P1 |
 
 ---
 
@@ -846,7 +863,7 @@ Estas perguntas impactam produto, regras e modelagem. Não devem ser resolvidas 
 | Provedor | Qual PSP oferece melhor custo, suporte e integração? |
 | Prazo | Por quanto tempo uma vaga fica bloqueada enquanto o Pix aguarda pagamento? |
 | Confirmação | A vaga só é confirmada após webhook de pagamento? Há exceção de pagamento manual? |
-| Cancelamento solicitado pelo cliente | Após o check-in, o cancelamento automático ficará indisponível e haverá canal direto para contato/solicitação às responsáveis. As regras antes do check-in e o tratamento jurídico das solicitações permanecem pendentes de validação. |
+| Cancelamento solicitado pelo cliente | Janela comercial de autoatendimento até 24 horas antes do início. Nas últimas 24 horas e após check-in, solicitação segue por canal direto na reserva às responsáveis. Preservar separadamente direitos legais de arrependimento aplicáveis. |
 | Cancelamento pela organização | Quando o Artear cancelar um evento, as reservas pagas terão reembolso integral. Não haverá crédito, saldo para evento futuro ou conversão automática em remarcação. |
 | Endereço | O endereço completo fica público ou só após confirmação? |
 | WhatsApp | O Artear já possui número/API Business e modelos aprovados? |
