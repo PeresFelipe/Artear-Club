@@ -1292,3 +1292,10 @@ A área autenticada **Minha Conta** deve reunir:
 - TypeScript, Next.js, PostgreSQL, Prisma e fila persistida no PostgreSQL são candidatos iniciais, sujeitos a prova técnica antes de fixação.
 - Nenhum provedor de pagamento, autenticação, mensageria, hospedagem ou armazenamento está contratado ou escolhido por esta proposta.
 - A arquitetura deve respeitar os requisitos de produto já registrados neste documento, especialmente capacidade, pagamentos, idempotência, privacidade, permissões, auditoria e comunicação.
+
+### 40. Infraestrutura e seleção de fornecedores
+
+- A avaliação comparativa de hospedagem, banco, armazenamento, Pix, WhatsApp, e-mail, OTP, domínio, custos e contratação está em [INFRAESTRUTURA-E-FORNECEDORES.md](./INFRAESTRUTURA-E-FORNECEDORES.md).
+- Fornecedores permanecem candidatos até prova técnica, análise contratual e aprovação das proprietárias.
+- Requisito eliminatório do PSP: cobrança/QR Code individual, de uso único, com expiração efetiva de 600 segundos, consulta de status, webhooks autenticáveis, idempotência e reembolsos total/parcial.
+- Titularidade das contas e contratos deve permanecer com as proprietárias/empresa responsável; o fornecedor de software recebe acesso técnico mínimo.
