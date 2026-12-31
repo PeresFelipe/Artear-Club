@@ -1177,3 +1177,29 @@ A área autenticada **Minha Conta** deve reunir:
 - Nunca emitir ingressos acima da capacidade, mesmo diante de pagamento tardio; priorizar devolução integral quando não houver vaga.
 - Não apagar transações financeiras: preservar trilha de auditoria e registros necessários às obrigações legais.
 - A integração com o provedor deve oferecer consulta de status, webhooks autenticados, reembolso total e parcial, identificação de transações duplicadas e ambiente de testes.
+
+### 35. Operação e administração dos eventos
+
+- Disponibilizar painel administrativo próprio para as proprietárias, sem depender do fornecedor de software para tarefas rotineiras.
+- Usuários administrativos autorizados podem criar eventos como rascunho, editar antes da primeira venda confirmada, visualizar prévia e publicar diretamente, sem aprovação adicional.
+- Permitir duplicar evento anterior como novo rascunho, reutilizando conteúdo e configuração visual, mas nunca copiar vendas, pagamentos, participantes, ingressos/QR Codes, check-ins ou lista de espera.
+- Painel de eventos deve apresentar estado (rascunho, publicado, esgotado, encerrado ou cancelado), data, capacidade, vagas disponíveis, vendas confirmadas, pagamentos pendentes e lista de espera.
+- Após a primeira venda confirmada, manter os bloqueios de edição já definidos: somente correções textuais não materiais; alterações de data, horário, preço, capacidade, local, duração, formato, imagens, logos e demais condições não textuais não são permitidas como edição comum. Situações excepcionais exigem fluxo administrativo próprio, registro de motivo e comunicação aos participantes.
+- Disponibilizar lista de participantes por evento, com pesquisa por nome/CPF e visualização apenas dos dados necessários à operação. Restringir acesso por perfil administrativo e registrar ações sensíveis.
+- Permitir visualizar estado de cada ingresso (válido, check-in realizado, cancelado, substituído ou reembolsado) e histórico de alterações.
+- Check-in por leitura do QR Code individual. Ao validar, mostrar confirmação clara com nome do participante e evento, registrar data/hora e operador, e impedir reutilização do mesmo ingresso.
+- Se leitura não funcionar, permitir localizar participante por pesquisa manual e validar o ingresso com confirmação explícita. A alternativa manual deve aplicar as mesmas verificações contra duplicidade, cancelamento e substituição.
+- Após check-in, bloquear cancelamento pelo autoatendimento do cliente. Reclamações e situações excepcionais seguem atendimento das proprietárias; check-in não comprova, por si só, entrega de materiais ou qualidade integral da experiência.
+- Operação terá somente check-in, sem check-out, cronômetro de permanência ou marcação automática de conclusão.
+- Disponibilizar visão de acompanhamento no dia do evento: total de ingressos válidos, check-ins realizados, ausências ainda não registradas e ocorrências que exigem atenção.
+- Permitir registrar observações operacionais internas vinculadas ao evento/ingresso, sem expô-las ao cliente e com controle de acesso.
+- Cancelamento do evento deve exigir confirmação reforçada, motivo, registro de responsável e início do fluxo de comunicação e tratamento financeiro definido na seção 34.
+- Não disponibilizar portal administrativo para parceiros no MVP. Parceiros não recebem acesso ao painel nem a dados de participantes.
+
+### 35.1 Perfis e segurança administrativa
+
+- Proprietárias e administradores formalmente autorizados podem gerenciar eventos e consultar dados operacionais conforme suas permissões.
+- Permissões devem seguir menor privilégio: funções de check-in não precisam acessar dados financeiros, configurações de conta ou edição de eventos.
+- Cada ação administrativa relevante deve registrar usuário, ação, data/hora e objeto afetado.
+- Revogar imediatamente o acesso de usuário administrativo desligado ou não autorizado.
+- Proteger exportações e consultas de dados pessoais; disponibilizar somente os campos necessários à finalidade operacional e manter registros de acesso quando aplicável.
