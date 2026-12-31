@@ -868,3 +868,18 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Não presumir que mensagens transacionais são sempre permitidas: respeitar a escolha explícita do cliente. Manter dados, status e ingressos disponíveis dentro da conta.
 - Marketing exige consentimento próprio e revogável, independente das demais categorias.
 - Registrar alterações e aplicar as preferências antes de cada envio.
+
+### 32.5 Experiência da área Minha Conta
+
+- Reunir em uma única área os próximos eventos, ingressos, reservas pendentes, histórico de participações, cancelamentos/reembolsos, perfil e notificações.
+- Oferecer consulta detalhada de cada ingresso, incluindo QR Code individual, situação, informações do evento e orientações de chegada.
+- Permitir solicitar substituição de participante conforme prazo e regras do evento.
+- Apresentar histórico de compras com valores, datas, participantes e estados de pagamento/cancelamento/reembolso.
+- Disponibilizar perfil, contatos verificados, sessões/dispositivos, preferências e exclusão da conta.
+
+### 32.6 Compartilhamento de ingresso
+
+- Disponibilizar compartilhamento tanto da imagem do QR Code quanto de um link individual.
+- QR Code e link são credenciais privadas e individuais. Não incluir dados pessoais na URL.
+- Informar o cliente sobre o risco de encaminhar a credencial a terceiros.
+- Compartilhar não equivale a transferir titularidade nem substitui a troca formal de participante; as regras de transferência continuam aplicáveis.
