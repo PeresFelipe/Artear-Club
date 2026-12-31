@@ -1096,3 +1096,11 @@ O cliente deve conseguir abrir os detalhes da reserva e consultar as informaçõ
 - Permitir que o cliente altere nome e data de nascimento, com validações adequadas.
 - Validar formato e consistência da data de nascimento e aplicar novamente as regras de elegibilidade etária quando ela for relevante para uma inscrição/participação.
 - Alterações de dados pessoais devem ser protegidas por autenticação, registradas quando relevantes para segurança e refletidas nos dados cadastrais sem alterar indevidamente registros históricos de compras e participantes.
+
+### 32.7 Preferências de comunicação e perfil
+
+- Foto de perfil opcional.
+- Cliente pode alterar nome e data de nascimento, com validações de formato, consistência e segurança.
+- Não coletar nem armazenar endereço residencial no perfil.
+- Permitir consentimento opcional e separado para receber novidades e ofertas por WhatsApp e/ou e-mail.
+- Consentimentos de marketing devem ser independentes das comunicações transacionais necessárias à compra, ao ingresso e ao evento. Registrar canal, finalidade, versão do texto de consentimento, data/hora e estado; permitir revogação simples a qualquer momento.
