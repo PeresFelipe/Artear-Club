@@ -1122,16 +1122,16 @@ No momento da compra, guardar uma versão identificável das condições essenci
 - Validar a versão das políticas que deverá ser preservada em cada compra.
 - Testar que editar o evento não altera retroativamente o valor, prazo de troca ou regras aceitas por reservas existentes.
 
-## 28. Check-in, saída antecipada e contato com as responsáveis
+## 28. Cancelamento, check-in e saída antecipada
 
-**Status:** proposta operacional discutida com o fornecedor; confirmar com as proprietárias e validar juridicamente antes do lançamento.
+**Status:** regra comercial informada durante a descoberta; confirmar com as proprietárias e validar juridicamente antes do lançamento.
 
 ### 28.1 Desistência voluntária antes do evento
 
-- Permitir cancelamento comercial de autoatendimento pela área da reserva até **24 horas antes do horário exato de início** da sessão.
+- Permitir cancelamento comercial de autoatendimento pela área da reserva até **24 horas antes do horário exato de início** da sessão, calculado no fuso do evento.
 - Nas últimas 24 horas, retirar a ação de cancelamento comercial automático, mas manter na própria reserva um canal direto e acessível para registrar o pedido e falar com as responsáveis.
 - Registrar data/hora e conteúdo mínimo do pedido, confirmar o recebimento e encaminhar às responsáveis. Não exigir que o cliente procure o contato em outro canal por conta própria.
-- Pedidos feitos dentro das últimas 24 horas serão avaliados pelas responsáveis; não aprovar nem rejeitar automaticamente e não prometer reembolso automático.
+- Pedidos feitos dentro das últimas 24 horas serão avaliados pelas responsáveis; o sistema não deve aprovar nem rejeitar automaticamente nem prometer reembolso automático.
 - O prazo de 24 horas é uma regra comercial, não uma redução de direitos legais de arrependimento. Validar a aplicação do CDC, art. 49, e do Decreto nº 13.108/2026, art. 16, antes de bloquear qualquer canal legal ou publicar os termos.
 
 ### 28.2 Comportamento após check-in
@@ -1143,18 +1143,10 @@ No momento da compra, guardar uma versão identificável das condições essenci
 
 ### 28.3 Materiais e saída antecipada
 
-- Antes do check-in, aplicar a política de cancelamento que vier a ser aprovada e exibida antes da compra.
-- Depois do check-in, desabilitar o cancelamento automático/self-service na área do cliente.
-- Manter na mesma área um caminho direto, fácil de localizar e sem etapas desnecessárias para **solicitar cancelamento ou falar com as responsáveis**. O contato oficial será configurado pelas proprietárias.
-- Encaminhar a solicitação às responsáveis; não realizar reembolso proporcional automático por saída antecipada voluntária.
-- Não rejeitar automaticamente solicitações ou reclamações apenas pela existência do check-in.
-
-### 28.3 Materiais e saída antecipada
-
 - Tratar o preço como pacote único da experiência, incluindo os materiais descritos na oferta.
 - Não criar cobrança adicional de materiais quando alguém sair antes do fim.
 - Não calcular reembolso automático com base no tempo restante ou em uma parcela de materiais.
-- Registrar a ocorrência apenas se houver necessidade operacional e dentro dos recursos já existentes; a primeira versão não terá controle de horário de saída ou duração individual.
+- A primeira versão não terá controle de horário de saída ou duração individual de permanência.
 - Encaminhar às responsáveis casos de falha, interrupção ou divergência entre a experiência entregue e a oferta, para avaliação individual.
 
 ### 28.4 Duas opções no painel
@@ -1178,10 +1170,9 @@ Regras de segurança:
 ### 28.5 O que precisa ser confirmado antes do lançamento
 
 - Qual número/canal oficial será usado para o contato direto com as responsáveis?
-- O canal permitirá registrar claramente uma solicitação de cancelamento/arrependimento, e não apenas abrir uma conversa genérica?
+- O canal escolhido permitirá registrar uma solicitação de cancelamento/arrependimento de forma clara e acessível, e não apenas abrir uma conversa genérica?
 - Quem receberá e responderá às solicitações e qual procedimento interno será seguido?
-- Qual política será aplicada às desistências antes do check-in?
-- A assessoria jurídica confirma a aplicação ou não do art. 16 do Decreto nº 13.108/2026 às experiências do Artear e revisa o fluxo pós-check-in à luz do art. 49 do CDC?
+- A assessoria jurídica confirma a aplicação ou não do art. 16 do Decreto nº 13.108/2026 às experiências do Artear e revisa o fluxo pós-check-in e a janela comercial de 24 horas à luz do art. 49 do CDC?
 - Os textos da página de compra, da reserva e do contato deixam claro o que é automático e o que será tratado pelas responsáveis, sem sugerir renúncia a direitos legais?
 
 ### 28.6 Evidências e critérios de aceite
