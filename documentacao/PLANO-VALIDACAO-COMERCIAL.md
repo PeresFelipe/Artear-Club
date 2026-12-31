@@ -1309,6 +1309,7 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - - Cada notificação concede direito de compra de apenas 1 ingresso; a lista não coleta quantidade desejada e não permite compra de múltiplos ingressos pela oportunidade liberada.
 - O prazo de 1 hora começa no registro do envio da notificação pelo sistema/provedor; não depende de confirmação de entrega, abertura ou leitura pelo cliente.
 - Sem compra concluída dentro de 1 hora, notificar automaticamente a próxima pessoa elegível, respeitando a ordem e as vagas ainda abertas.
+- Quem não comprar dentro do prazo perde somente aquela oportunidade e permanece na lista. Só poderá receber uma nova oportunidade depois que todas as pessoas elegíveis que ainda não tiveram sua vez naquela rodada forem notificadas; depois disso, a fila poderá iniciar nova rodada, preservando a ordem de prioridade.
 - Repetir o processo até preencher as vagas ou não haver mais pessoas elegíveis.
 - Registrar internamente entrada, prioridade, notificações, prazo e resultado. Permitir saída da lista e impedir duplicidade por cliente/evento.
 - Quem sair voluntariamente da lista poderá se inscrever novamente, mas a nova inscrição será registrada no final da fila, com novo horário de entrada e sem recuperar a prioridade anterior.
