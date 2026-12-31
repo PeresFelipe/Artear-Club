@@ -77,7 +77,7 @@ export function PaginaInicial() {
           <span className="marca__texto">artear<span>club</span></span>
         </a>
         <nav className="navegacao" aria-label="Navegação principal">
-          <a href="/experiencias">Experiências</a>
+          <Link href="/experiencias">Experiências</Link>
           <a href="#sobre">Nosso jeito</a>
           <a href="#encontro">Como funciona</a>
         </nav>
