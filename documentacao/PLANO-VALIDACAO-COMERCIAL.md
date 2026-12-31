@@ -1210,7 +1210,7 @@ Referências:
 
 ### 29.1 Decisões
 
-- **Meio único no MVP:** Pix por provedor integrado.
+- **Meio único no MVP:** o Artear Club aceitará somente Pix, por provedor integrado. Cartão e outros meios ficam fora da primeira versão.
 - **Retenção de vaga:** 10 minutos a partir da geração da cobrança Pix e apresentação ao cliente.
 - **Comprovante manual:** não aceitar upload de imagem/PDF nem criar aprovação manual.
 - **Confirmação:** reserva somente é confirmada por retorno autenticado do provedor, via webhook validado e/ou consulta de status.
