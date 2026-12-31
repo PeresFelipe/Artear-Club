@@ -1557,3 +1557,34 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Exportação CSV respeita filtros e permissões e não inclui dados pessoais desnecessários.
 - Perfil sem permissão financeira não acessa valores, taxas ou exportações financeiras.
 - Pendências de reconciliação aparecem com acesso ao respectivo registro administrativo.
+
+### 38. LGPD e privacidade — decisões registradas
+
+- Tratamento orientado pela LGPD, com finalidade, necessidade, transparência, segurança e retenção limitada.
+- Papéis de controladora e operadora serão definidos conforme as atividades reais e formalizados entre empresa/proprietárias e fornecedores.
+- Inventário de dados pessoais com finalidade, base legal, origem, compartilhamentos e retenção.
+- Aviso de privacidade acessível nos pontos de coleta e na área do cliente.
+- Base legal definida por finalidade; marketing com consentimento opcional, específico por canal e revogável.
+- Canal para solicitações de titulares, com verificação de identidade proporcional ao risco e registro do atendimento.
+- Exclusão de conta remove ou anonimiza dados não necessários, preservando registros cuja retenção tenha fundamento legal documentado.
+- Política de retenção por categoria, com eliminação ou anonimização ao fim do prazo.
+- Acesso por função, menor privilégio, autenticação forte, criptografia, gestão segura de segredos, backups protegidos e auditoria de operações sensíveis.
+- QR Codes e links não contêm dados pessoais; são credenciais privadas.
+- Dados de pagamento limitados a identificadores e informações necessárias; não armazenar credenciais financeiras completas.
+- Contratos com fornecedores devem cobrir confidencialidade, segurança, subcontratação, incidentes, retenção, eliminação e apoio aos direitos dos titulares.
+- Transferências internacionais devem ser avaliadas e protegidas por mecanismo válido.
+- Procedimento de resposta a incidentes e avaliação de comunicação à ANPD e aos titulares conforme regras aplicáveis.
+- Parceiros não acessam dados pessoais de participantes no MVP.
+
+### 38.1 Critérios de aceite
+
+- Inventário de dados e bases legais revisado antes do lançamento.
+- Aviso de privacidade disponível nos pontos de coleta.
+- Canal de privacidade funcional e solicitações registradas com status e resposta.
+- Acesso, correção e exclusão tratados conforme direitos e hipóteses legais aplicáveis.
+- Retenção e justificativas de preservação documentadas.
+- Perfis administrativos respeitam menor privilégio e operações sensíveis são auditadas.
+- QR Codes, links e exportações não expõem dados pessoais desnecessários.
+- Contratos e avaliações dos fornecedores concluídos antes da produção.
+- Plano de resposta a incidentes documentado e validado.
+- Restauração de backup e controles de acesso testados antes do lançamento.
