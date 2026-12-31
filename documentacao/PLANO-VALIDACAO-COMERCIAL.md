@@ -1404,3 +1404,28 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Revogar marketing interrompe mensagens promocionais no canal correspondente.
 - Desativar uma categoria não apaga nem altera compras, pagamentos, reservas ou ingressos; esses dados continuam disponíveis na conta.
 - Não enviar por um canal que o cliente desativou, mesmo para confirmações ou avisos transacionais.
+
+### 32.11 Minha Conta — decisões registradas
+
+- Página inicial reúne próximos eventos/ingressos, reservas pendentes, histórico de participações, cancelamentos/reembolsos, perfil e notificações.
+- Cliente consulta cada ingresso, seu QR Code, situação, dados e orientações do evento.
+- Cliente pode solicitar substituição de participante dentro do prazo aplicável.
+- Histórico de compras apresenta evento, data, valor, participantes e situação de pagamento, cancelamento e reembolso.
+- Funções de perfil, contatos, sessões/dispositivos, notificações e exclusão da conta ficam acessíveis na área.
+
+### 32.12 Compartilhamento de ingressos — decisões registradas
+
+- Cliente pode compartilhar o ingresso como imagem do QR Code ou por link individual.
+- Cada ingresso possui credencial individual; compartilhar um não expõe os outros ingressos da compra.
+- Link não deve expor dados pessoais e deve utilizar credencial individual.
+- Compartilhamento não altera titularidade nem substitui a troca formal de participante.
+
+### 32.13 Critérios de aceite
+
+- A página inicial apresenta as áreas e estados definidos para Minha Conta.
+- Cliente consegue abrir os detalhes e QR Code de cada ingresso individual.
+- Cliente consegue compartilhar a imagem do QR Code e copiar/compartilhar o link individual.
+- Link e QR Code não expõem dados pessoais desnecessários.
+- A interface alerta que QR Code e link são credenciais privadas.
+- Compartilhar não altera o participante cadastrado nem permite validar duas vezes o mesmo ingresso.
+- Histórico exibe dados da compra e estados de pagamento, cancelamento e reembolso.
