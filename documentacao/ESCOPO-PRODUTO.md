@@ -1203,3 +1203,26 @@ A área autenticada **Minha Conta** deve reunir:
 - Cada ação administrativa relevante deve registrar usuário, ação, data/hora e objeto afetado.
 - Revogar imediatamente o acesso de usuário administrativo desligado ou não autorizado.
 - Proteger exportações e consultas de dados pessoais; disponibilizar somente os campos necessários à finalidade operacional e manter registros de acesso quando aplicável.
+
+### 36. Editor de conteúdo e identidade visual dos eventos
+
+- Disponibilizar editor visual em blocos, sem exigir conhecimento de programação e sem permitir inserção livre de HTML, CSS ou JavaScript.
+- Oferecer modelos iniciais reutilizáveis e seções configuráveis para: capa, título, resumo, descrição, galeria de fotos/vídeos, programação, informações do local, o que está incluído, preço/vagas, perguntas frequentes, regras e chamada para inscrição.
+- Permitir adicionar, remover, reordenar e ocultar blocos, respeitando estrutura e acessibilidade do modelo.
+- Permitir personalizar por evento cores dentro de paletas aprovadas, tipografia entre opções pré-definidas, imagens, logos, emojis, alinhamento e variantes de layout. Preservar legibilidade, contraste e consistência da marca.
+- Oferecer pré-visualização responsiva para celular e computador antes da publicação.
+- Disponibilizar biblioteca de mídia e conteúdo reutilizável, com organização, busca e indicação de onde cada item é utilizado.
+- Permitir upload de imagens e vídeos curtos com validação de formato, tamanho, resolução e duração; otimizar imagens e gerar variantes responsivas. Não aceitar arquivos executáveis ou formatos não permitidos.
+- Registrar autor, data e alterações relevantes no conteúdo. Permitir salvar rascunho e recuperar alterações não publicadas.
+- Exigir confirmação de que a organização possui direitos de uso dos materiais enviados e autorizações necessárias para imagens de participantes. Oferecer sinalização de conteúdo com autorização pendente e impedir publicação de mídia marcada como não autorizada.
+- Permitir texto alternativo em imagens, legendas/transcrições quando aplicável a vídeos e garantir navegação por teclado, contraste e hierarquia semântica.
+- Conteúdo e identidade visual podem ser ajustados livremente antes da primeira venda confirmada. Após a primeira venda, aplicar os bloqueios definidos: somente correções textuais não materiais em edição comum; imagens, logos, layout e demais elementos não textuais ficam bloqueados.
+- Duplicar evento pode reutilizar blocos, textos e mídia como base de um novo rascunho, respeitando permissões e direitos de uso, sem copiar dados transacionais.
+
+### 36.1 Governança de mídia e armazenamento
+
+- Armazenar mídia em serviço apropriado, separado do banco transacional, com controle de acesso e URLs seguras quando necessário.
+- Validar arquivos no servidor, não apenas no navegador; remover metadados desnecessários e gerar versões otimizadas.
+- Definir limites configuráveis de tamanho e duração para manter desempenho e custos previsíveis.
+- Registrar origem, autor/crédito e situação de autorização dos materiais quando aplicável.
+- Permitir substituir ou retirar mídia de biblioteca conforme permissões e regras de retenção; alterações em eventos com venda confirmada devem respeitar os bloqueios de edição e o fluxo excepcional.
