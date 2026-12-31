@@ -63,7 +63,7 @@ A plataforma deve substituir processos hoje distribuídos entre conversas, plani
 - Planos de assinatura, clube de membros ou recorrência.
 - Programa de pontos, gamificação e indicação.
 - Cupons complexos, campanhas automatizadas e precificação dinâmica.
-- Lista de espera automatizada, transferência de titularidade e venda secundária de vagas.
+- Transferência de titularidade e venda secundária de vagas.
 - Integração bidirecional completa com Google Calendar via OAuth.
 - Chat interno.
 - Emissão fiscal integrada. A necessidade de nota fiscal deve ser levantada com a contabilidade e tratada em escopo próprio.
@@ -1022,12 +1022,16 @@ Cada evento poderá ter identidade própria, incluindo textos, descrição, imag
 
 ### 31.3 Evento esgotado e lista de espera
 
-- Quando a capacidade se esgotar, manter a página do evento visível com estado **Esgotado**.
-- Exibir opção para o cliente entrar na lista de espera.
-- Quando uma vaga voltar a ficar disponível, avisar os clientes inscritos na lista de espera pelos canais de comunicação disponíveis (WhatsApp e e-mail).
-- Não confirmar nem cobrar uma reserva automaticamente apenas por estar na lista de espera. A notificação informa que uma vaga abriu; a compra segue pelo fluxo normal, sujeita à disponibilidade.
-- Registrar data/hora de entrada, contato, evento e estado da inscrição na lista; permitir sair da lista e impedir cadastros duplicados para o mesmo cliente/evento.
-- O critério de ordem da lista e o tempo de prioridade para cada pessoa ainda precisam ser definidos antes da implementação.
+- Quando a capacidade se esgotar, manter a página do evento visível com estado **Esgotado** e opção para entrar na lista de espera.
+- A lista será privada: o cliente não verá sua posição nem a quantidade de pessoas à sua frente.
+- A prioridade será definida pela ordem cronológica de entrada. Quem se inscrever primeiro será notificado primeiro.
+- A entrada será gratuita e não criará compromisso de compra.
+- Quando uma ou mais vagas reabrirem, notificar simultaneamente pessoas suficientes para preencher a quantidade de vagas disponíveis, respeitando a ordem da fila.
+- Cada pessoa notificada terá **1 hora** para concluir a compra pelo checkout normal. A notificação não reserva a vaga nem inicia cobrança.
+- Se o prazo terminar sem compra concluída, a oportunidade passa automaticamente à próxima pessoa elegível da fila, respeitando a quantidade de vagas ainda disponível.
+- Se várias pessoas notificadas não concluírem a compra, continuar avançando na fila até que as vagas sejam ocupadas ou não haja mais pessoas elegíveis.
+- Registrar posição/prioridade internamente, data/hora de entrada, notificações, prazo, resultado e histórico. A posição interna não será exposta ao cliente.
+- Permitir sair da lista e impedir inscrições duplicadas do mesmo cliente no mesmo evento.
 
 ### 31.4 Edição depois da primeira venda confirmada
 
