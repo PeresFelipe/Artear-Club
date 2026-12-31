@@ -966,3 +966,9 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Priorizar monólito modular, fonte de verdade transacional, integrações substituíveis e processamento assíncrono rastreável.
 - Validar stack e hospedagem por prova técnica e matriz de custo/risco antes de assumir compromissos de produção.
 - Decisões técnicas não devem presumir contratos, custos ou responsabilidades comerciais das proprietárias.
+
+### 40. Infraestrutura e fornecedores
+
+- Consultar [INFRAESTRUTURA-E-FORNECEDORES.md](./INFRAESTRUTURA-E-FORNECEDORES.md) para alternativas, preços, riscos e critérios de contratação.
+- Não assumir compromissos comerciais nem contratar serviços em nome das proprietárias.
+- Priorizar portabilidade, titularidade das contas pelo negócio, custos previsíveis e prova técnica antes de produção.
