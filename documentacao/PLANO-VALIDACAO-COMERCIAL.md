@@ -1058,7 +1058,7 @@ Quando o Artear Club cancelar um evento, os clientes com reservas pagas receber�
 
 Para esse cenário, haverá somente reembolso. Não oferecer crédito para eventos futuros, saldo no cadastro, carteira digital, cupom de compensação ou remarcação usando o valor da compra cancelada. O cliente não será obrigado a aceitar outra experiência em substituição ao dinheiro pago.
 
-Essa decisão não define a desistência iniciada pelo próprio cliente, que permanece como política separada e ainda não foi decidida.
+A política de desistência iniciada pelo cliente está consolidada na seção 28 deste plano e ainda depende de confirmação das proprietárias e validação jurídica.
 
 ### 26.2 Fluxo e comportamento esperado
 
