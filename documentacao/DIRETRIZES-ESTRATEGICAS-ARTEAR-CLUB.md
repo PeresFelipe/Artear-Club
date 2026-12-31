@@ -682,6 +682,24 @@ Na primeira versão, registrar somente:
 
 Não criar registro de saída, cronômetro de permanência ou declaração automática de participação integral. O check-in comprova a chegada registrada, não a permanência até o fim.
 
+### 28.3.1 Duas formas de realizar o check-in
+
+A operação terá as duas opções no mesmo painel, sem criar dois tipos diferentes de presença:
+
+1. **Check-in manual pela lista:** a responsável seleciona a sessão, localiza o participante e confirma a entrada.
+2. **Check-in por QR Code:** a responsável abre o leitor no dispositivo autenticado e escaneia o QR Code individual daquele participante/ingresso.
+
+As duas opções geram o mesmo registro no sistema. O check-in é individual por participante, inclusive quando várias pessoas estão vinculadas a uma única compra.
+
+Diretrizes de segurança e operação:
+- O QR Code não deve expor nome, CPF, telefone ou outros dados pessoais. Deve transportar apenas um token aleatório, único e não previsível.
+- O servidor valida o token, a reserva, a sessão e o estado do check-in. A imagem do QR Code não é, por si só, prova de autorização.
+- Armazenar apenas o hash do token; nunca o token em texto puro no banco.
+- A leitura é realizada por uma responsável/colaboradora autorizada e autenticada. Não permitir auto check-in por link público nesta versão.
+- Manter o check-in manual como alternativa quando o QR Code não estiver disponível, estiver ilegível ou houver problema com a câmera.
+- Uma segunda leitura ou tentativa manual para participante já registrado deve mostrar “check-in já realizado”, sem duplicar o registro.
+- Guardar método utilizado, data/hora e responsável para auditoria.
+
 ### 28.4 Limite jurídico e canal de atendimento
 
 A desativação diz respeito ao cancelamento automático/self-service após o check-in. Ela não deve ser redigida como renúncia do consumidor a direitos legais, nem justificar rejeição automática de qualquer solicitação.
