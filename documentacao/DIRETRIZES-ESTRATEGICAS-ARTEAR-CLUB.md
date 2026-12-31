@@ -985,3 +985,9 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Usar [CONTRATOS-API-E-FLUXOS.md](./CONTRATOS-API-E-FLUXOS.md) como referência inicial de integração entre frontend, backend e provedores.
 - Validar autorização no servidor, idempotência, minimização de dados e rastreabilidade.
 - Não tratar retorno do navegador como confirmação de pagamento nem permitir efeitos financeiros sem reconciliação com o PSP.
+
+### 43. Diretrizes de implementação
+
+- Seguir [PLANO-DE-IMPLEMENTACAO.md](./PLANO-DE-IMPLEMENTACAO.md) como sequência de execução e validação.
+- Priorizar fluxos ponta a ponta, critérios de aceite, testes e segurança desde a fundação.
+- Não desenvolver diretamente em main nem habilitar produção sem aprovação e gates concluídos.
