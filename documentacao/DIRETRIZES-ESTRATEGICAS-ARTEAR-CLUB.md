@@ -645,6 +645,7 @@ Correções textuais devem manter o sentido da oferta e das condições aceitas,
 - Se não concluir a compra em 1 hora, a oportunidade passa automaticamente à próxima pessoa elegível. Repetir o avanço da fila até preencher as vagas ou esgotar os inscritos.
 - Registrar internamente posição/prioridade, horário de entrada, notificações, prazos e resultados; não mostrar posição ao cliente.
 - Impedir inscrições duplicadas e permitir sair da lista.
+- Quem sair voluntariamente da lista poderá se inscrever novamente, mas a nova inscrição será registrada no final da fila, com novo horário de entrada e sem recuperar a prioridade anterior.
 
 ### 27.4 Exceções após a venda
 
