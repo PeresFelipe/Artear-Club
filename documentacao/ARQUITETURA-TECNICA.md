@@ -235,3 +235,17 @@ Se algum ponto falhar, revisar a escolha tecnológica antes de construir os mód
 - Papéis contratuais de privacidade, propriedade do código, dados, contas e responsabilidades operacionais.
 
 Essas escolhas devem ser comparadas em matriz técnica/comercial e aprovadas antes da produção. A arquitetura não presume fornecedor ou contrato em nome das proprietárias.
+
+## 16. Infraestrutura e fornecedores
+
+A avaliação comparativa, preços consultados, ressalvas de contratação e plano de prova técnica estão em [INFRAESTRUTURA-E-FORNECEDORES.md](./INFRAESTRUTURA-E-FORNECEDORES.md).
+
+Direção inicial:
+- Render para aplicação web, worker e primeira avaliação de PostgreSQL gerenciado.
+- Cloudflare R2 para mídia.
+- Asaas como primeiro candidato a prova técnica Pix, condicionado a comprovar QR Code individual de uso único com expiração de 600 segundos; Pagar.me como alternativa com suporte documentado a `expires_in` em segundos.
+- Meta WhatsApp Cloud API direta para mensagens transacionais.
+- Resend para e-mail transacional.
+- Twilio Verify como candidato para OTP por WhatsApp/e-mail, condicionado à cotação e teste com números brasileiros.
+
+Nenhum fornecedor está contratado. A aprovação comercial, titularidade das contas e custos recorrentes pertencem às proprietárias. A stack deve ser revista se a prova técnica ou análise de segurança não atender aos requisitos.
