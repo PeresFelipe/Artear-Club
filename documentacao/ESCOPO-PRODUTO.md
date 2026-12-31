@@ -350,21 +350,33 @@ Referências normativas para revisão:
 - [Decreto nº 13.108/2026 — arts. 1º e 16](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
 
 
-### 6.9 Desistência voluntária e cancelamento antes da experiência
+### 6.9 Cancelamento voluntário, reembolso e liberação de vagas
 
-**Status:** regra comercial informada pelo fornecedor durante a descoberta; confirmar com as proprietárias e validar juridicamente antes de publicar os termos.
+**Status:** decisões informadas pelo fornecedor durante a descoberta; confirmar com as proprietárias e validar juridicamente antes de publicar os termos.
 
-- Como política comercial padrão, permitir que o cliente solicite o cancelamento voluntário pela área da reserva até **24 horas antes do horário de início da experiência**.
-- O limite é calculado pelo horário exato da sessão, considerando o fuso do evento. Exemplo: para uma sessão iniciada às 15h de sábado, a janela comercial padrão de autoatendimento encerra às 15h de sexta-feira.
-- A partir das últimas 24 horas anteriores ao início, a ação de cancelamento comercial automático deixa de ser oferecida. A área da reserva deve manter um canal direto, simples e acessível para o cliente registrar a solicitação e entrar em contato com as responsáveis.
-- O canal deverá registrar a data/hora e o conteúdo mínimo da solicitação, confirmar o recebimento ao cliente e encaminhar a ocorrência às responsáveis. Não exigir que o cliente procure telefone, perfil social ou contato externo por conta própria.
-- A solicitação feita dentro das últimas 24 horas será analisada pelas responsáveis. O sistema não deve rejeitá-la automaticamente nem prometer reembolso automático.
-- **Separação obrigatória:** o prazo comercial de 24 horas não limita o exercício de direito legal de arrependimento que seja aplicável. O canal legal deverá permanecer disponível e observar o CDC, art. 49, e, se as experiências forem abrangidas como eventos com ingressos eletrônicos, o Decreto nº 13.108/2026, art. 16. A aplicação e o fluxo exato dependem de validação jurídica.
-- Esta regra trata da desistência iniciada pelo cliente. Cancelamento, adiamento ou alteração relevante promovidos pela organização seguem política separada.
+#### 6.9.1 Prazo e cancelamento pelo cliente
 
-Referências para validação jurídica:
-- [Código de Defesa do Consumidor — art. 49](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm).
-- [Decreto nº 13.108/2026 — arts. 1º e 16](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
+- Permitir cancelamento comercial pelo autoatendimento da área da reserva até **24 horas antes do horário exato de início** da sessão, considerando o fuso do evento.
+- Ao confirmar o cancelamento dentro do prazo, o sistema cancela a(s) vaga(s) selecionada(s), solicita automaticamente o reembolso integral do valor pago correspondente e libera a capacidade para nova compra.
+- Permitir cancelamento total ou parcial: em uma compra com várias vagas, o cliente pode selecionar quais participantes/ingressos deseja cancelar. As demais vagas permanecem ativas.
+- Em cancelamento parcial, o reembolso corresponde ao valor efetivamente pago e alocado à(s) vaga(s) cancelada(s), conforme a discriminação registrada na compra. O valor atribuído a cada ingresso deve ser preservado para evitar recálculos com preços ou regras posteriores.
+- A confirmação do cancelamento deve atualizar os estados das vagas e a capacidade em uma única operação transacional. A vaga é liberada uma única vez, sem risco de venda duplicada.
+- O reembolso é solicitado automaticamente ao provedor, mas seu processamento financeiro possui estado próprio: solicitado, em processamento, concluído ou com falha. A interface não deve prometer que o dinheiro estará disponível instantaneamente.
+- Se o provedor falhar ou não confirmar o reembolso, a reserva continua cancelada e a vaga permanece liberada; o sistema gera alerta administrativo, mantém o reembolso pendente/ com falha e permite conciliação e nova tentativa controlada, sem duplicar estorno.
+- Todas as ações devem ser idempotentes e auditáveis: pedido, confirmação, ingressos afetados, valor, responsável (quando houver ação administrativa), resposta do provedor e liberação da capacidade.
+
+#### 6.9.2 Últimas 24 horas e direitos legais
+
+- Nas últimas 24 horas anteriores ao início, o cancelamento comercial automático deixa de ser oferecido. A reserva mantém um canal direto e acessível para registrar o pedido e encaminhá-lo às responsáveis.
+- O prazo comercial de 24 horas não limita direitos legais de arrependimento que sejam aplicáveis. O canal legal deve permanecer claro e acessível, observando o CDC, art. 49, e, se as experiências forem abrangidas pelo Decreto nº 13.108/2026, seu art. 16. A incidência e o fluxo exato precisam de validação jurídica.
+- Esta política trata da desistência iniciada pelo cliente. Cancelamento, adiamento ou alteração relevante promovidos pela organização seguem política própria e revisão jurídica separada.
+
+#### 6.9.3 Não comparecimento
+
+- Se o participante não tiver check-in até o encerramento da sessão, poderá ser registrado como não comparecimento (*no-show*), com possibilidade de correção administrativa auditada em caso de falha no registro de entrada.
+- Não gerar reembolso automático por não comparecimento.
+- Solicitações excepcionais e direitos legais aplicáveis continuam podendo ser avaliados pelas responsáveis; a ausência não deve ser usada pelo sistema como motivo para rejeição automática de todo e qualquer pedido.
+
 
 ## 7. Requisitos funcionais
 
@@ -389,8 +401,8 @@ Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar
 | RF-015 | Enviar confirmação e lembretes por WhatsApp por provedor oficial | P1 |
 | RF-016 | Permitir configurar link do grupo de WhatsApp por sessão | P1 |
 | RF-017 | Permitir ao proprietário enviar avisos por sessão | P1 |
-| RF-018 | Permitir cancelamento conforme política configurada | P1 |
-| RF-019 | Registrar reembolsos e seus status | P1 |
+| RF-018 | Permitir cancelamento total ou parcial até 24 horas antes, com reembolso integral automático e liberação segura das vagas | P1 |
+| RF-019 | Solicitar reembolsos automaticamente ao provedor e acompanhar seus estados, falhas e conciliação | P1 |
 | RF-020 | Permitir upload/análise manual de comprovante, se necessário | P1 |
 | RF-021 | Relatório básico de vendas, ocupação e cancelamentos | P1 |
 | RF-022 | Check-in de participantes pela lista manual ou leitura de QR Code individual | P1 |
@@ -398,7 +410,9 @@ Prioridade: **P0** = indispensável para o MVP; **P1** = importante, pode entrar
 | RF-024 | Integração OAuth bidirecional com Google Calendar | P2 |
 | RF-025 | Cupons, campanhas e automações avançadas | P2 |
 | RF-026 | Restringir inscrições e participação a pessoas com 18 anos ou mais na data da experiência | P0 |
-| RF-027 | Aplicar janela comercial de cancelamento até 24 horas antes e, depois do limite ou após check-in, encaminhar solicitações às responsáveis, preservando direitos legais | P1 |
+| RF-027 | Nas últimas 24 horas ou após check-in, encaminhar solicitações às responsáveis, preservando o canal e os direitos legais aplicáveis | P1 |
+| RF-028 | Permitir cancelamento parcial de participantes/ingressos, mantendo as demais vagas da compra ativas | P1 |
+| RF-029 | Registrar não comparecimento após encerramento da sessão, sem reembolso automático | P1 |
 
 ---
 
@@ -488,11 +502,11 @@ A modelagem abaixo é conceitual e deve ser refinada em um diagrama lógico e mi
 | `venues` | Locais físicos | id, nome, endereço, CEP, complemento, referência, link de mapa |
 | `sessions` | Data/ocorrência da experiência | id, experience_id, venue_id, início, fim, capacidade, preço, status, instruções |
 | `bookings` | Reserva de vagas | id, código público aleatório, customer_id, session_id, quantidade, total, status, expires_at |
-| `booking_attendees` | Participantes da reserva | id, booking_id, nome, CPF, data_nascimento, telefone, check_in_at, check_in_by, check_in_method, check_in_token_hash |
+| `booking_attendees` | Participantes/ingressos individuais | id, booking_id, nome, CPF, data_nascimento, telefone, ticket_status, valor_pago_alocado_centavos, check_in_at, check_in_by, check_in_method, check_in_token_hash, attendance_status (presente/não compareceu) |
 | `payment_attempts` | Tentativas/cobranças | id, booking_id, provedor, referência externa, método, valor, status, expiração, paid_at |
 | `payment_events` | Eventos recebidos do provedor | id, payment_attempt_id, referência do evento, tipo, recebido_em, processado_em |
 | `payment_evidence` | Comprovantes submetidos manualmente | id, booking_id, arquivo privado, status de análise, reviewed_by, reviewed_at |
-| `refunds` | Reembolsos | id, payment_attempt_id, referência externa, valor, status, motivo, datas |
+| `refunds` | Reembolsos | id, payment_attempt_id, booking_attendee_id (quando parcial), referência externa, valor_centavos, status, chave_idempotencia, motivo, datas |
 | `notifications` | Histórico de comunicações | id, user_id, booking_id/session_id, canal, template, status, provider_reference, sent_at |
 | `session_resources` | Informações compartilhadas com participantes | id, session_id, tipo, valor protegido, regra de liberação |
 | `audit_logs` | Ações administrativas relevantes | id, actor_user_id, ação, entidade, entity_id, dados mínimos da alteração, created_at |
@@ -863,7 +877,8 @@ Estas perguntas impactam produto, regras e modelagem. Não devem ser resolvidas 
 | Provedor | Qual PSP oferece melhor custo, suporte e integração? |
 | Prazo | Por quanto tempo uma vaga fica bloqueada enquanto o Pix aguarda pagamento? |
 | Confirmação | A vaga só é confirmada após webhook de pagamento? Há exceção de pagamento manual? |
-| Cancelamento solicitado pelo cliente | Janela comercial de autoatendimento até 24 horas antes do início. Nas últimas 24 horas e após check-in, solicitação segue por canal direto na reserva às responsáveis. Preservar separadamente direitos legais de arrependimento aplicáveis. |
+| Cancelamento solicitado pelo cliente | Até 24 horas antes: cancelamento total ou parcial, reembolso integral automático e liberação das vagas. Nas últimas 24 horas ou após check-in: contato com as responsáveis. Direitos legais preservados. |
+| Não comparecimento | Sem reembolso automático; exceções e direitos legais aplicáveis poderão ser analisados pelas responsáveis. |
 | Cancelamento pela organização | Quando o Artear cancelar um evento, as reservas pagas terão reembolso integral. Não haverá crédito, saldo para evento futuro ou conversão automática em remarcação. |
 | Endereço | O endereço completo fica público ou só após confirmação? |
 | WhatsApp | O Artear já possui número/API Business e modelos aprovados? |
