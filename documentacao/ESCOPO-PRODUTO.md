@@ -1028,6 +1028,7 @@ Cada evento poderá ter identidade própria, incluindo textos, descrição, imag
 - A entrada será gratuita e não criará compromisso de compra.
 - Quando uma ou mais vagas reabrirem, notificar simultaneamente pessoas suficientes para preencher a quantidade de vagas disponíveis, respeitando a ordem da fila.
 - Cada pessoa notificada terá **1 hora** para concluir a compra pelo checkout normal. A notificação não reserva a vaga nem inicia cobrança.
+- O prazo de 1 hora começa no registro do envio da notificação pelo sistema/provedor; não depende de confirmação de entrega, abertura ou leitura pelo cliente.
 - Se o prazo terminar sem compra concluída, a oportunidade passa automaticamente à próxima pessoa elegível da fila, respeitando a quantidade de vagas ainda disponível.
 - Se várias pessoas notificadas não concluírem a compra, continuar avançando na fila até que as vagas sejam ocupadas ou não haja mais pessoas elegíveis.
 - Registrar posição/prioridade internamente, data/hora de entrada, notificações, prazo, resultado e histórico. A posição interna não será exposta ao cliente.
