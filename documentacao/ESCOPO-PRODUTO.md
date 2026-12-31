@@ -1078,3 +1078,14 @@ A conta deverá apresentar:
 
 O cliente deve conseguir abrir os detalhes da reserva e consultar as informações necessárias à participação. O histórico deve refletir os estados reais do sistema e do provedor, sem indicar reembolso concluído antes da confirmação.
 
+
+
+### 32.4 Segurança, dados de acesso e exclusão da conta
+
+- O cliente poderá solicitar a exclusão da própria conta pela área autenticada.
+- Antes de executar a exclusão, exigir confirmação reforçada de identidade e explicar o impacto sobre acesso, reservas e histórico.
+- A exclusão da conta não deverá apagar registros de compras, pagamentos, reembolsos, ingressos ou documentos que precisem ser preservados por obrigação legal, fiscal, regulatória ou para exercício regular de direitos. Aplicar retenção pelo prazo necessário e, quando possível, eliminar ou anonimizar dados que não precisem mais ser identificáveis.
+- O cliente poderá alterar telefone e e-mail pela própria conta, mediante verificação do novo contato por código de uso único. Manter o contato anterior até a validação do novo, evitando perda acidental de acesso.
+- Disponibilizar área de gerenciamento de sessões/dispositivos autenticados, com informações úteis para reconhecimento e opção de encerrar sessões individualmente ou todas as demais sessões.
+- Se perder acesso aos dois canais (WhatsApp/telefone e e-mail), oferecer recuperação por atendimento. A equipe deverá seguir procedimento de verificação de identidade, registrar a solicitação e não liberar acesso apenas com dados facilmente conhecidos por terceiros.
+- Alterações de contato, recuperação de conta, exclusão e encerramento de sessões devem gerar registros de segurança e notificações aos contatos previamente verificados, quando possível.
