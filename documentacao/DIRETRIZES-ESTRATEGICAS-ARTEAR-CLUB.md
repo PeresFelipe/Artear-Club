@@ -859,3 +859,12 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Não solicitar nem armazenar endereço residencial, pois não é necessário ao fluxo de compra de ingressos.
 - Oferecer adesão opcional a novidades e ofertas por WhatsApp e/ou e-mail, com escolha por canal.
 - Consentimento promocional separado das mensagens transacionais; registrar evidência e permitir cancelamento da inscrição por canal.
+
+### 32.4 Controle de notificações pelo cliente
+
+- Centralizar as preferências em **Minha Conta → Notificações**.
+- Todas as categorias de comunicação podem ser ativadas ou desativadas pelo cliente, incluindo confirmações de compra/ingresso, lembretes, avisos operacionais, lista de espera e marketing.
+- O controle deve existir separadamente para WhatsApp e e-mail em cada categoria.
+- Não presumir que mensagens transacionais são sempre permitidas: respeitar a escolha explícita do cliente. Manter dados, status e ingressos disponíveis dentro da conta.
+- Marketing exige consentimento próprio e revogável, independente das demais categorias.
+- Registrar alterações e aplicar as preferências antes de cada envio.
