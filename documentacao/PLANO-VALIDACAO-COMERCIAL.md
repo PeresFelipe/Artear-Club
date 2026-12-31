@@ -1082,7 +1082,7 @@ Reservas ainda não pagas são canceladas sem gerar reembolso. O fluxo deve evit
 - Definir responsáveis financeiros e operacionais; o fornecedor do software não deve ser presumido como responsável por financiar ou aprovar reembolsos.
 - Revisar os termos de compra e a política com orientação jurídica/contábil pertinente.
 
-A política de desistência iniciada pelo cliente permanece em aberto e deverá ser definida separadamente.
+A política de desistência iniciada pelo cliente está registrada na seção 28 e aguarda confirmação das proprietárias e validação jurídica.
 
 ## 27. Edição do evento e proteção das condições já compradas
 
@@ -1122,77 +1122,84 @@ No momento da compra, guardar uma versão identificável das condições essenci
 - Validar a versão das políticas que deverá ser preservada em cada compra.
 - Testar que editar o evento não altera retroativamente o valor, prazo de troca ou regras aceitas por reservas existentes.
 
-## 28. Cancelamento, check-in e saída antecipada
+## 28. Cancelamentos, reembolsos, check-in e não comparecimento
 
-**Status:** regra comercial informada durante a descoberta; confirmar com as proprietárias e validar juridicamente antes do lançamento.
+**Status:** decisões propostas pelo fornecedor com base nas respostas da descoberta; confirmar com as proprietárias e validar juridicamente antes do lançamento.
 
-### 28.1 Desistência voluntária antes do evento
+### 28.1 Cancelamento até 24 horas antes
 
-- Permitir cancelamento comercial de autoatendimento pela área da reserva até **24 horas antes do horário exato de início** da sessão, calculado no fuso do evento.
-- Nas últimas 24 horas, retirar a ação de cancelamento comercial automático, mas manter na própria reserva um canal direto e acessível para registrar o pedido e falar com as responsáveis.
-- Registrar data/hora e conteúdo mínimo do pedido, confirmar o recebimento e encaminhar às responsáveis. Não exigir que o cliente procure o contato em outro canal por conta própria.
-- Pedidos feitos dentro das últimas 24 horas serão avaliados pelas responsáveis; o sistema não deve aprovar nem rejeitar automaticamente nem prometer reembolso automático.
-- O prazo de 24 horas é uma regra comercial, não uma redução de direitos legais de arrependimento. Validar a aplicação do CDC, art. 49, e do Decreto nº 13.108/2026, art. 16, antes de bloquear qualquer canal legal ou publicar os termos.
+- O cliente poderá cancelar pela área da reserva até **24 horas antes do horário exato de início**.
+- O cancelamento poderá ser total ou parcial, selecionando um ou mais participantes/ingressos.
+- Ao confirmar, o sistema cancela as vagas selecionadas, solicita automaticamente o reembolso integral do valor pago correspondente e libera as vagas para nova compra.
+- Em cancelamento parcial, os ingressos não selecionados continuam ativos.
+- O valor pago alocado a cada ingresso deve ser preservado desde a compra para calcular o reembolso sem recalcular valores posteriores.
+- A alteração da reserva e a liberação da capacidade devem ser transacionais e idempotentes, sem liberar a mesma vaga duas vezes.
 
-### 28.2 Comportamento após check-in
+### 28.2 Processamento do reembolso
 
-- Depois do check-in, desabilitar o cancelamento automático/self-service na área do cliente.
-- Manter na mesma área um caminho direto, fácil de localizar e sem etapas desnecessárias para **solicitar cancelamento ou falar com as responsáveis**. O contato oficial será configurado pelas proprietárias.
-- Encaminhar a solicitação às responsáveis; não realizar reembolso proporcional automático por saída antecipada voluntária.
-- Não rejeitar automaticamente solicitações ou reclamações apenas pela existência do check-in.
+- Solicitar automaticamente o reembolso ao provedor assim que o cancelamento for confirmado.
+- Acompanhar separadamente os estados: solicitado, em processamento, concluído e com falha.
+- Não prometer crédito instantâneo: prazo efetivo depende do provedor e do meio de pagamento.
+- Se o provedor falhar, manter a reserva cancelada e a vaga liberada; gerar alerta no painel para conciliação e nova tentativa controlada.
+- Usar idempotência para impedir reembolsos duplicados e registrar valor, ingressos afetados, referência externa e histórico.
 
-### 28.3 Materiais e saída antecipada
+### 28.3 Últimas 24 horas e após check-in
 
-- Tratar o preço como pacote único da experiência, incluindo os materiais descritos na oferta.
-- Não criar cobrança adicional de materiais quando alguém sair antes do fim.
-- Não calcular reembolso automático com base no tempo restante ou em uma parcela de materiais.
-- A primeira versão não terá controle de horário de saída ou duração individual de permanência.
-- Encaminhar às responsáveis casos de falha, interrupção ou divergência entre a experiência entregue e a oferta, para avaliação individual.
+- Nas últimas 24 horas, desabilitar o cancelamento comercial automático e manter canal direto na reserva para registrar o pedido e falar com as responsáveis.
+- Após check-in, manter a mesma regra: sem cancelamento automático, com canal direto e acessível às responsáveis.
+- Não rejeitar automaticamente solicitações por prazo ou por existência de check-in.
+- A janela comercial de 24 horas não reduz direitos legais de arrependimento. Validar o CDC, art. 49, e, quando aplicável, o Decreto nº 13.108/2026, art. 16, antes de publicar os termos.
 
-### 28.4 Duas opções no painel
+### 28.4 Não comparecimento (*no-show*)
 
-A solução deverá oferecer as duas modalidades, ambas no painel administrativo autenticado:
+- Participante sem check-in até o encerramento da sessão poderá ser registrado como não comparecimento.
+- Não gerar reembolso automático por não comparecimento.
+- Permitir análise de exceções pelas responsáveis e preservar direitos legais aplicáveis.
+- Permitir correção administrativa auditada se o check-in não tiver sido registrado por falha operacional.
 
-- **Manual pela lista:** selecionar a sessão, localizar o participante e confirmar o check-in.
-- **Leitura de QR Code:** abrir o leitor pela câmera do dispositivo e escanear o código individual do participante/ingresso.
+### 28.5 Materiais e saída antecipada
 
-As duas modalidades usam a mesma validação no servidor e atualizam o mesmo registro de check-in. Em compras com mais de um participante, cada ingresso/participante terá seu próprio QR Code e seu próprio check-in.
+- Tratar o preço como pacote único, incluindo os materiais descritos na oferta.
+- Não cobrar materiais separadamente nem calcular reembolso proporcional automático por saída antecipada voluntária.
+- Encaminhar às responsáveis casos de falha, interrupção ou divergência entre a experiência entregue e a oferta.
 
-Regras de segurança:
-- O QR Code carrega apenas token aleatório e não previsível, sem CPF, nome ou telefone.
-- O banco armazena somente o hash do token.
-- O servidor confere token, sessão, reserva e situação atual do check-in.
-- A leitura é feita por pessoa autorizada e autenticada; não haverá auto check-in público nesta versão.
-- QR Code inválido, de outra sessão ou já utilizado deve gerar mensagem clara e não registrar nova entrada.
-- A lista manual permanece disponível como contingência.
-- Registrar método, data/hora e responsável, permitindo auditoria.
+### 28.6 Check-in manual e por QR Code
 
-### 28.5 O que precisa ser confirmado antes do lançamento
+O painel administrativo deve oferecer as duas opções, usando a mesma validação e o mesmo registro:
 
-- Qual número/canal oficial será usado para o contato direto com as responsáveis?
-- O canal escolhido permitirá registrar uma solicitação de cancelamento/arrependimento de forma clara e acessível, e não apenas abrir uma conversa genérica?
-- Quem receberá e responderá às solicitações e qual procedimento interno será seguido?
-- A assessoria jurídica confirma a aplicação ou não do art. 16 do Decreto nº 13.108/2026 às experiências do Artear e revisa o fluxo pós-check-in e a janela comercial de 24 horas à luz do art. 49 do CDC?
-- Os textos da página de compra, da reserva e do contato deixam claro o que é automático e o que será tratado pelas responsáveis, sem sugerir renúncia a direitos legais?
+- Manual pela lista: selecionar sessão, localizar participante e confirmar entrada.
+- QR Code: escanear o código individual pela câmera do dispositivo autenticado.
 
-### 28.6 Evidências e critérios de aceite
+Regras:
+- QR Code individual por ingresso/participante.
+- Código contém token aleatório, sem CPF, nome ou telefone; banco guarda somente hash.
+- Validar token, sessão, reserva e estado do check-in no servidor.
+- Impedir duplicidade e rejeitar código inválido, de outra sessão ou já utilizado.
+- Manter a lista manual como contingência.
+- Registrar método, data/hora e responsável.
 
-- O cancelamento comercial pelo cliente fica disponível até 24 horas antes do início, calculado pelo horário exato da sessão.
-- Nas últimas 24 horas, o pedido continua acessível pela própria reserva e é encaminhado às responsáveis, com protocolo/data/hora.
-- O fluxo não confunde a janela comercial com o direito legal de arrependimento; o canal legal aplicável permanece claro e acessível.
-- O check-in grava participante, data/hora e responsável.
-- O check-in manual pela lista e o check-in por QR Code funcionam para o mesmo participante e atualizam o mesmo registro.
-- Cada participante de uma compra múltipla possui QR Code individual.
-- QR Code inválido, de outra sessão ou já utilizado não gera novo check-in.
-- A equipe consegue concluir o check-in manualmente quando não puder usar a câmera.
-- O registro identifica se o check-in ocorreu por lista manual ou QR Code.
-- Após check-in, a ação de cancelamento automático deixa de estar disponível.
-- O canal direto para solicitação/contato continua visível, acessível e funcional.
-- A solicitação pode ser encaminhada às responsáveis sem obrigar o cliente a procurar um contato por conta própria.
-- Não existe estorno proporcional automático, cobrança extra de materiais ou marcação automática de participação integral.
-- O sistema não rejeita automaticamente reclamações por falha na experiência.
-- Os termos e o fluxo foram revisados juridicamente antes de serem publicados.
+### 28.7 Critérios de aceite
 
-**Referências para revisão jurídica:**
+- Cancelamento total e parcial disponível até 24 horas antes do início.
+- Cancelamento confirmado dispara automaticamente reembolso integral do valor atribuído aos ingressos cancelados.
+- Ingressos restantes continuam ativos em cancelamento parcial.
+- Vagas canceladas são liberadas uma única vez e ficam disponíveis para nova compra.
+- Reembolso tem estados próprios e falhas geram alerta administrativo, sem reativar a vaga ou duplicar a operação.
+- Nas últimas 24 horas e após check-in, o canal direto continua acessível.
+- O canal legal de arrependimento aplicável permanece claro e acessível, sem ser limitado pelo prazo comercial.
+- Não comparecimento não gera reembolso automático.
+- Check-in manual e QR Code atualizam o mesmo registro e impedem duplicidade.
+- Os termos e fluxos foram revisados juridicamente e aprovados pelas proprietárias antes da publicação.
+
+### 28.8 Pendências para fechamento
+
+- Confirmar com as proprietárias a política comercial registrada.
+- Definir como será alocado o valor pago a cada ingresso em compras parciais, inclusive diante de descontos futuros.
+- Escolher o provedor e confirmar suporte a reembolso total/parcial, estados, prazos e conciliação.
+- Definir responsáveis e canal de atendimento para solicitações nas últimas 24 horas e após check-in.
+- Validar juridicamente CDC art. 49, Decreto nº 13.108/2026 art. 16 e a política de não comparecimento.
+- Revisar cancelamento, adiamento ou alteração relevante pela organização: para eventos abrangidos pelo Decreto nº 13.108/2026, arts. 20 a 22, há opções legalmente previstas ao consumidor; a política anterior de somente reembolso necessita de revisão.
+
+Referências:
 - [Código de Defesa do Consumidor — art. 49](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm).
-- [Decreto nº 13.108/2026 — arts. 1º e 16](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
+- [Decreto nº 13.108/2026 — arts. 1º, 16 e 20 a 22](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
