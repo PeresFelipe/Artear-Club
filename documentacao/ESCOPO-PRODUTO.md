@@ -1248,3 +1248,39 @@ A área autenticada **Minha Conta** deve reunir:
 - Perfil de check-in pode visualizar apenas indicadores operacionais necessários ao evento, sem valores financeiros ou dados pessoais além dos necessários à validação.
 - Exportações devem respeitar as mesmas permissões da interface, registrar usuário, data/hora, filtros e tipo de relatório e evitar inclusão de dados pessoais desnecessários.
 - Cálculos devem ser documentados e consistentes entre painel, detalhes do evento e exportações.
+
+### 38. LGPD, privacidade e proteção de dados
+
+- Tratar dados pessoais conforme a Lei nº 13.709/2018 (LGPD), observando finalidade, adequação, necessidade, transparência, segurança, prevenção, não discriminação e responsabilização.
+- Antes da operação, formalizar contratualmente os papéis de controladora e operadora entre proprietárias/empresa responsável pelo Artear Club, fornecedor do software, provedor de pagamento, mensageria, hospedagem e demais terceiros. Os papéis devem refletir as decisões e atividades reais, não apenas o nome dado no contrato.
+- Manter inventário de dados pessoais com categorias, titulares, finalidades, base legal, origem, sistemas, compartilhamentos, prazos de retenção e medidas de proteção.
+- Coletar somente dados necessários para conta, compra, validação de participante, emissão de ingresso, check-in, atendimento, segurança e obrigações legais. Não coletar endereço residencial no MVP.
+- Separar dados do comprador e de cada participante, limitando o uso de cada conjunto à finalidade correspondente. Não reutilizar dados de participantes em compras futuras como agenda ou cadastro permanente sem finalidade e base legal adequadas.
+- Disponibilizar aviso de privacidade claro e acessível antes da coleta, informando controlador, finalidades, bases legais, compartilhamentos, retenção, direitos, canal de contato e eventual transferência internacional.
+- Não usar consentimento como base genérica para todo tratamento. Definir base legal por finalidade; consentimento de marketing permanece opcional, específico por canal e revogável, conforme seção 32.
+- Implementar canal para solicitações dos titulares: confirmação de tratamento, acesso, correção, informação sobre compartilhamento, oposição quando cabível, revogação de consentimento, anonimização/bloqueio/eliminação quando aplicável e demais direitos legais. Verificar identidade proporcionalmente ao risco e registrar pedido, prazo, análise, resposta e eventual justificativa de retenção.
+- Solicitações de exclusão de conta devem remover ou anonimizar dados que não precisem ser mantidos, preservando apenas registros necessários para cumprimento de obrigação legal/regulatória, exercício regular de direitos, prevenção a fraude e outras hipóteses legais aplicáveis. Explicar ao titular o que será eliminado e o que será retido e por quê.
+- Definir tabela de retenção por categoria de dado e finalidade, com prazos aprovados pelas responsáveis e revisão periódica. Não manter dados indefinidamente por conveniência. Ao fim do prazo, eliminar ou anonimizar de forma segura, inclusive em cópias e sistemas de terceiros conforme viabilidade e obrigações contratuais.
+- Restringir acesso por função e menor privilégio, exigir autenticação forte para administração, proteger sessões, aplicar criptografia em trânsito e em repouso quando suportada, armazenar segredos fora do código, manter atualizações e backups protegidos e testar restauração.
+- Registrar acesso e operações sensíveis sobre dados pessoais, especialmente consulta, exportação, alteração, exclusão, recuperação de conta e ações administrativas. Logs devem evitar armazenar dados pessoais desnecessários e ter acesso restrito.
+- Proteger QR Codes, links de ingresso e tokens como credenciais. Não incluir CPF, telefone, e-mail ou outros dados pessoais diretamente no QR Code ou na URL. Utilizar tokens aleatórios, revogáveis quando necessário e não previsíveis.
+- Não armazenar dados completos de cartão ou credenciais bancárias. Para Pix, manter apenas identificadores e informações de transação estritamente necessários à operação e auditoria.
+- Formalizar contratos com operadores e fornecedores, incluindo instruções de tratamento, confidencialidade, controles de segurança, subcontratação, apoio a direitos dos titulares, retenção, eliminação, auditoria e comunicação de incidentes.
+- Avaliar transferências internacionais e localização de dados dos fornecedores; quando ocorrerem, adotar mecanismo válido nos termos da LGPD e regulamentação da ANPD.
+- Manter procedimento de resposta a incidentes: identificar, conter, preservar evidências, avaliar risco/dano relevante, documentar decisões, corrigir causa e comunicar ANPD e titulares nos prazos e condições da regulamentação aplicável.
+- Disponibilizar canal de privacidade para titulares e ponto de contato interno responsável por receber e coordenar solicitações e incidentes. A necessidade de encarregado formal e suas atribuições deve ser avaliada conforme porte, enquadramento e regulamentação aplicável.
+- Não usar dados pessoais de clientes para publicidade, perfilamento ou compartilhamento com parceiros sem finalidade, base legal, transparência e salvaguardas apropriadas. Parceiros não recebem acesso a dados de participantes no MVP.
+- Antes do lançamento, realizar avaliação de riscos de privacidade e segurança, revisar contratos, aviso de privacidade, tabela de retenção, controles de acesso, backups e plano de incidentes.
+
+### 38.1 Critérios mínimos de conformidade e validação
+
+- Cada campo de cadastro possui finalidade documentada e é necessário ao fluxo correspondente.
+- Aviso de privacidade está acessível no cadastro, compra e área da conta.
+- Cliente consegue localizar o canal de privacidade e registrar solicitação de titular.
+- Correção de dados atualiza cadastro sem corromper registros históricos e transacionais.
+- Exclusão de conta aplica a política de retenção e registra justificativas para dados preservados.
+- Exportações e consultas administrativas respeitam permissões e deixam trilha de auditoria.
+- Tokens de ingresso e QR Codes não revelam dados pessoais.
+- Acesso administrativo exige autenticação forte e menor privilégio.
+- Existe procedimento documentado de resposta a incidentes e avaliação de comunicação.
+- Fornecedores que tratam dados possuem contratos e controles compatíveis com suas funções.
