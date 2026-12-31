@@ -908,3 +908,17 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Cancelamento pela organização deve respeitar a legislação aplicável e as opções legalmente devidas ao consumidor; não presumir que crédito ou remarcação substituam automaticamente o reembolso.
 - Não criar carteira ou saldo interno como substituto automático de reembolso.
 - Manter trilha de auditoria e painel de reconciliação para pagamentos tardios, duplicados, divergentes e reembolsos com falha.
+
+### 35. Operação dos eventos pelas proprietárias
+
+- O painel deve permitir autonomia para criar, duplicar, editar, pré-visualizar e publicar eventos, sem intervenção técnica em tarefas comuns.
+- Publicação por usuário autorizado é imediata. Duplicação gera rascunho e copia apenas conteúdo/configuração visual, nunca dados transacionais ou de participantes.
+- Exibir em um único painel status, capacidade, vagas, vendas, pagamentos pendentes e lista de espera.
+- Respeitar bloqueio de campos não textuais após a primeira venda confirmada. Correções textuais devem ser auditáveis e não podem alterar promessas ou condições materiais.
+- Oferecer gestão de participantes e estados de ingressos, com acesso mínimo aos dados pessoais.
+- Check-in por QR Code individual, com busca manual como contingência. Ambos verificam validade e impedem duplicidade.
+- Registrar operador e horário de cada check-in. Não haverá check-out nem controle de duração da permanência.
+- Depois do check-in, cancelamento pelo autoatendimento fica desabilitado; exceções são tratadas diretamente pelas proprietárias.
+- Painel do dia do evento apresenta ingressos válidos, check-ins e ocorrências.
+- Parceiros não terão acesso administrativo no MVP.
+- Separar permissões de gestão, finanças e check-in; auditar ações administrativas relevantes.
