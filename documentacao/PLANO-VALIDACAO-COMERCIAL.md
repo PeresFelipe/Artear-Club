@@ -390,7 +390,7 @@ Um fluxo digital futuro pode avaliar:
 1. cliente escolhe experiência e sessão;
 2. sistema verifica disponibilidade e inicia uma reserva temporária;
 3. sistema apresenta instruções de pagamento associadas àquela reserva;
-4. o pagamento é identificado por integração ou, se necessário, conferido manualmente em uma área administrativa;
+4. o pagamento é identificado exclusivamente pela integração com o provedor Pix;
 5. a reserva é confirmada apenas quando a regra acordada for satisfeita;
 6. a reserva temporária expira caso o pagamento não seja concluído dentro do prazo definido.
 
@@ -1203,3 +1203,42 @@ Regras:
 Referências:
 - [Código de Defesa do Consumidor — art. 49](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm).
 - [Decreto nº 13.108/2026 — arts. 1º, 16 e 20 a 22](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13108.htm).
+
+## 29. Pagamento Pix integrado — decisões registradas
+
+**Origem:** respostas do fornecedor durante a descoberta. Condições, taxas e contratação do provedor ainda precisam ser validadas pelas proprietárias.
+
+### 29.1 Decisões
+
+- **Meio único no MVP:** Pix por provedor integrado.
+- **Retenção de vaga:** 10 minutos a partir da geração da cobrança Pix e apresentação ao cliente.
+- **Comprovante manual:** não aceitar upload de imagem/PDF nem criar aprovação manual.
+- **Confirmação:** reserva somente é confirmada por retorno autenticado do provedor, via webhook validado e/ou consulta de status.
+- Cartão, dinheiro presencial, transferência avulsa e chave Pix estática não fazem parte do MVP.
+
+### 29.2 Fluxo esperado
+
+1. Cliente seleciona a experiência e informa os participantes.
+2. Sistema valida capacidade e cria retenção temporária de 10 minutos.
+3. Sistema gera cobrança Pix vinculada à reserva e exibe QR Code, código copia-e-cola e contador.
+4. Provedor confirma o pagamento por webhook; a plataforma valida origem, assinatura, idempotência e valor.
+5. Sistema confirma a reserva e envia a comunicação transacional.
+6. Se não houver pagamento, ao final dos 10 minutos a plataforma consulta o provedor e expira/libera a vaga quando o estado de não pagamento estiver confirmado.
+7. Se o pagamento tiver sido feito dentro do prazo e o webhook chegar atrasado, a consulta ao provedor evita expiração incorreta.
+8. Se o pagamento chegar depois da expiração e a vaga já tiver sido disponibilizada, registrar ocorrência de pagamento tardio, sem exceder a capacidade, e encaminhar para conciliação/solução financeira.
+
+### 29.3 Critérios técnicos e de segurança
+
+- Cobranças Pix individuais, com identificador único associado à reserva.
+- Prazo de expiração do provedor compatível com os 10 minutos definidos.
+- Webhooks autenticados, idempotentes e tolerantes a duplicidade/ordem incorreta.
+- Consulta de status no servidor antes da liberação de vagas no vencimento.
+- Nenhuma confirmação baseada em captura de tela, comprovante anexado ou retorno visual do navegador.
+- Falha/indisponibilidade do provedor gera estado de conciliação e alerta; não marcar como pago por suposição.
+- Não permitir que eventos repetidos confirmem, expirem ou liberem a mesma reserva mais de uma vez.
+
+### 29.4 Seleção do provedor
+
+Comparar opções que ofereçam Pix dinâmico, QR Code, código copia-e-cola, cobrança com expiração de 10 minutos, webhooks assinados, consulta de status, reembolso integral/parcial e conciliação. Avaliar taxas, prazo de recebimento, sandbox, documentação e suporte.
+
+O provedor não está escolhido. A contratação/conta financeira será das proprietárias; o fornecedor do software implementará o serviço aprovado.
