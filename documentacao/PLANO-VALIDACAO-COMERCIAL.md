@@ -1309,6 +1309,7 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Sem compra concluída dentro de 1 hora, notificar automaticamente a próxima pessoa elegível, respeitando a ordem e as vagas ainda abertas.
 - Repetir o processo até preencher as vagas ou não haver mais pessoas elegíveis.
 - Registrar internamente entrada, prioridade, notificações, prazo e resultado. Permitir saída da lista e impedir duplicidade por cliente/evento.
+- Quem sair voluntariamente da lista poderá se inscrever novamente, mas a nova inscrição será registrada no final da fila, com novo horário de entrada e sem recuperar a prioridade anterior.
 
 ### 31.4 Validações operacionais restantes
 
