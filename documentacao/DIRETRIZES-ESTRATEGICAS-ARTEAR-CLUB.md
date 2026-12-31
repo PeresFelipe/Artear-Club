@@ -883,3 +883,15 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - QR Code e link são credenciais privadas e individuais. Não incluir dados pessoais na URL.
 - Informar o cliente sobre o risco de encaminhar a credencial a terceiros.
 - Compartilhar não equivale a transferir titularidade nem substitui a troca formal de participante; as regras de transferência continuam aplicáveis.
+
+### 33. Diretrizes da experiência de compra
+
+- Manter o fluxo curto e transparente: evento → quantidade → comprador/participantes → revisão → Pix → confirmação.
+- Uma compra por evento; não misturar eventos no mesmo carrinho no MVP.
+- Limite padrão de 5 ingressos, ajustável por evento.
+- Comprador pode comprar para terceiros e não precisa constar como participante.
+- Permitir correção dos participantes antes da geração da cobrança Pix. Após gerar a cobrança, não alterar os dados vinculados a ela; encerrar a tentativa e iniciar outra para fazer alterações.
+- Pix dinâmico válido por 10 minutos, com QR Code e código copia e cola.
+- Expiração não significa liberação imediata e cega da vaga: consultar o provedor primeiro. Estados inconclusivos exigem reconciliação.
+- Pagamento só é confirmado por retorno autenticado do provedor.
+- Mostrar claramente preço total, participantes, regras de cancelamento e substituição antes do pagamento.
