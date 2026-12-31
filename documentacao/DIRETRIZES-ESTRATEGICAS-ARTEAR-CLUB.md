@@ -642,6 +642,7 @@ Correções textuais devem manter o sentido da oferta e das condições aceitas,
 - Priorizar por ordem cronológica de inscrição; quem entrou primeiro será avisado primeiro.
 - Quando reabrirem várias vagas, avisar simultaneamente pessoas suficientes para preencher a quantidade disponível, respeitando a ordem da fila.
 - Cada pessoa notificada terá 1 hora para concluir a compra pelo fluxo normal. O aviso não reserva a vaga nem gera cobrança.
+- O prazo de 1 hora começa no registro do envio da notificação pelo sistema/provedor; não depende de confirmação de entrega, abertura ou leitura pelo cliente.
 - Se não concluir a compra em 1 hora, a oportunidade passa automaticamente à próxima pessoa elegível. Repetir o avanço da fila até preencher as vagas ou esgotar os inscritos.
 - Registrar internamente posição/prioridade, horário de entrada, notificações, prazos e resultados; não mostrar posição ao cliente.
 - Impedir inscrições duplicadas e permitir sair da lista.
