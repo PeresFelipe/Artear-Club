@@ -1311,3 +1311,9 @@ A área autenticada **Minha Conta** deve reunir:
 - A proposta de endpoints, payloads, respostas, erros, permissões, webhooks e fluxos técnicos está em [CONTRATOS-API-E-FLUXOS.md](./CONTRATOS-API-E-FLUXOS.md).
 - A API deve implementar os requisitos deste escopo, sem criar funcionalidades adicionais por conveniência técnica.
 - A especificação OpenAPI final deve ser validada com os fluxos reais e com os contratos dos fornecedores selecionados antes de estabilizar o cliente frontend.
+
+### 43. Plano de implementação
+
+- A sequência de implementação e seus critérios de aceite estão em [PLANO-DE-IMPLEMENTACAO.md](./PLANO-DE-IMPLEMENTACAO.md).
+- O plano organiza as entregas sem alterar o escopo funcional definido neste documento.
+- Nenhuma venda em produção deve ocorrer antes dos gates de segurança, pagamentos, privacidade, restauração e aceite operacional.
