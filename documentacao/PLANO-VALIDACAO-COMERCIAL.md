@@ -1371,3 +1371,19 @@ Lembretes: experiência, data, horário, endereço, mapa e instruções essencia
 - Nome e data de nascimento podem ser atualizados pelo titular autenticado.
 - Data de nascimento passa por validações de formato e consistência; regras etárias são reaplicadas quando relevantes.
 - Atualização do perfil não sobrescreve indevidamente dados históricos de compras, ingressos ou participantes.
+
+### 32.7 Preferências e privacidade — decisões registradas
+
+- Foto de perfil opcional.
+- Cliente pode alterar nome e data de nascimento mediante validações.
+- Endereço residencial não será coletado nem armazenado no perfil.
+- Cliente pode optar por receber novidades e ofertas por WhatsApp e/ou e-mail, separadamente por canal.
+
+### 32.8 Critérios de aceite
+
+- Conta e perfil funcionam sem foto.
+- Nome e data de nascimento podem ser alterados pelo titular autenticado; os dados passam por validação.
+- Formulários e perfil não solicitam endereço residencial.
+- Consentimento de marketing é opcional, específico por canal e separado das mensagens transacionais.
+- Sistema registra evidência do consentimento e da revogação, com data/hora e versão do texto apresentado.
+- Revogar consentimento interrompe comunicações promocionais daquele canal, sem bloquear mensagens transacionais necessárias ao serviço.
