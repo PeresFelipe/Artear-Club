@@ -822,3 +822,15 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Depois da primeira venda confirmada, somente correções textuais sem mudança material da oferta. Data e horário, assim como os demais campos não textuais, ficam bloqueados.
 - Validar com as proprietárias os textos das notificações e a operação de exceções (falhas de entrega, indisponibilidade do checkout e vagas que reabrem durante uma rodada).
 
+
+
+## 32. Conta do cliente e experiência autenticada
+
+- Navegação pública sem cadastro; autenticação passa a ser exigida ao iniciar compra ou entrar na lista de espera.
+- Disponibilizar autenticação sem senha por código de uso único, com escolha entre WhatsApp no telefone ou e-mail.
+- Proteger o fluxo contra abuso: validade curta do código, uso único, limite de tentativas e controles de reenvio.
+- Salvar e permitir atualização dos dados do comprador para facilitar compras futuras.
+- Não manter agenda reutilizável de participantes. Os dados dos participantes permanecem vinculados à respectiva compra/ingresso e devem ser informados/validados novamente em novas compras.
+- A área do cliente apresenta próximos eventos, reservas, ingressos/QR Codes, compras anteriores, cancelamentos, reembolsos e status dos pagamentos.
+- Exibir estados financeiros de forma fiel à confirmação do provedor e manter separação entre comprador e participantes.
+
