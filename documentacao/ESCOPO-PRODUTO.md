@@ -1031,6 +1031,7 @@ Cada evento poderá ter identidade própria, incluindo textos, descrição, imag
 - - Cada pessoa notificada poderá comprar **apenas 1 ingresso** naquela oportunidade; não haverá campo para informar quantidade desejada na lista de espera.
 - O prazo de 1 hora começa no registro do envio da notificação pelo sistema/provedor; não depende de confirmação de entrega, abertura ou leitura pelo cliente.
 - Se o prazo terminar sem compra concluída, a oportunidade passa automaticamente à próxima pessoa elegível da fila, respeitando a quantidade de vagas ainda disponível.
+- Quem não comprar dentro do prazo perde somente aquela oportunidade e permanece na lista. Só poderá receber uma nova oportunidade depois que todas as pessoas elegíveis que ainda não tiveram sua vez naquela rodada forem notificadas; depois disso, a fila poderá iniciar nova rodada, preservando a ordem de prioridade.
 - Se várias pessoas notificadas não concluírem a compra, continuar avançando na fila até que as vagas sejam ocupadas ou não haja mais pessoas elegíveis.
 - Registrar posição/prioridade internamente, data/hora de entrada, notificações, prazo, resultado e histórico. A posição interna não será exposta ao cliente.
 - Permitir sair da lista e impedir inscrições duplicadas do mesmo cliente no mesmo evento.
