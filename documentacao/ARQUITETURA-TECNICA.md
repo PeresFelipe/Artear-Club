@@ -274,3 +274,7 @@ A implementação deve manter:
 - Webhooks autenticados, deduplicados e processados de forma assíncrona.
 - OpenAPI gerada/validada no CI e contratos tipados entre frontend e backend.
 - Nenhuma confirmação financeira ou liberação de capacidade baseada somente em estado informado pelo navegador.
+
+## 19. Plano de implementação
+
+A sequência de fases, dependências, critérios de aceite, gates de produção e Definition of Done estão em [PLANO-DE-IMPLEMENTACAO.md](./PLANO-DE-IMPLEMENTACAO.md). A execução deve começar com auditoria do repositório e prova técnica, não presumindo que a stack ou infraestrutura já estejam implementadas.
