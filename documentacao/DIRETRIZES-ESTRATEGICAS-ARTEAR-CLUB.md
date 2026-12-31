@@ -895,3 +895,16 @@ Mensagens transacionais devem ser separadas de marketing e ter histórico por ca
 - Expiração não significa liberação imediata e cega da vaga: consultar o provedor primeiro. Estados inconclusivos exigem reconciliação.
 - Pagamento só é confirmado por retorno autenticado do provedor.
 - Mostrar claramente preço total, participantes, regras de cancelamento e substituição antes do pagamento.
+
+### 34. Diretrizes financeiras e reconciliação
+
+- A plataforma deve tratar o provedor Pix como fonte de confirmação financeira, com webhooks autenticados e consulta de status.
+- Processar eventos de forma idempotente: evento repetido não pode duplicar compra, ingresso ou reembolso.
+- Pagamento tardio só pode confirmar a compra se ainda houver capacidade. Se não houver vaga, devolver integralmente o valor recebido; nunca exceder a lotação.
+- Pagamento duplicado gera apenas uma compra/um conjunto de ingressos; valores excedentes devem ser integralmente reembolsados.
+- Valor divergente ou situação inconclusiva exige reconciliação antes de confirmar, emitir ingresso ou liberar vaga.
+- Cancelamento elegível de ingresso individual reembolsa integralmente o valor daquele ingresso, preservando os demais. Cancelamento integral reembolsa todos os valores correspondentes.
+- Só informar reembolso como concluído após confirmação do provedor. Falhas devem gerar pendência administrativa e comunicação transparente ao cliente.
+- Cancelamento pela organização deve respeitar a legislação aplicável e as opções legalmente devidas ao consumidor; não presumir que crédito ou remarcação substituam automaticamente o reembolso.
+- Não criar carteira ou saldo interno como substituto automático de reembolso.
+- Manter trilha de auditoria e painel de reconciliação para pagamentos tardios, duplicados, divergentes e reembolsos com falha.
