@@ -34,8 +34,8 @@ export function TelaPagamento({ reservaId }: { reservaId: string }) {
   const estadoFinal = reserva.estado === "confirmada" || reserva.estado === "expirada" || reserva.estado === "cancelada";
 
   function executarCenario() {
-    definirPagamento(reserva.id, selecionado);
-    if (selecionado === "aprovado") roteador.push("/confirmacao/" + reserva.id);
+    definirPagamento(reservaId, selecionado);
+    if (selecionado === "aprovado") roteador.push("/confirmacao/" + reservaId);
   }
 
   return (

@@ -23,7 +23,6 @@ import {
   type IngressoDemo,
   type PapelDemo,
   type ParticipanteDemo,
-  type ReservaDemo,
 } from "@/domain/demonstracao";
 import { criarEstadoInicial, inicioDasSessoes } from "./dados";
 
