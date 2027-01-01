@@ -25,17 +25,21 @@ const participanteAdulto = { id: "p-1", nome: "Pessoa fictícia", nascimento: "2
 const participanteMenor = { id: "p-2", nome: "Pessoa fictícia", nascimento: "2009-02-08" };
 
 function criarReservaTeste(overrides: Partial<ReservaDemo> = {}): ReservaDemo {
-  return criarReserva({
-    id: "reserva-teste",
-    experienciaId: "aquarela-calma",
-    quantidade: 1,
-    participantes: [participanteAdulto],
-    totalCentavos: 11000,
-    criadaEm: 1000,
-    expiraEm: 1000 + PRAZO_RESERVA_MS,
-    inicioSessao: inicio,
-    ...overrides,
+  const reserva = criarReserva({
+    id: overrides.id ?? "reserva-teste",
+    experienciaId: overrides.experienciaId ?? "aquarela-calma",
+    quantidade: overrides.quantidade ?? 1,
+    participantes: overrides.participantes ?? [participanteAdulto],
+    totalCentavos: overrides.totalCentavos ?? 11000,
+    criadaEm: overrides.criadaEm ?? 1000,
+    expiraEm: overrides.expiraEm ?? 1000 + PRAZO_RESERVA_MS,
+    inicioSessao: overrides.inicioSessao ?? inicio,
   });
+  return {
+    ...reserva,
+    estado: overrides.estado ?? reserva.estado,
+    pagamento: overrides.pagamento ?? reserva.pagamento,
+  };
 }
 
 function criarEstado(overrides: Partial<EstadoDemo> = {}): EstadoDemo {
