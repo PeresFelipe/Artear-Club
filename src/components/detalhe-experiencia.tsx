@@ -43,9 +43,16 @@ export function DetalheExperiencia({ experiencia }: Props) {
             <span aria-hidden="true">✳</span>
             <p><strong>{experiencia.nivel}</strong><br />Você não precisa trazer experiência anterior. A proposta é experimentar no seu ritmo.</p>
           </div>
-          <Link className="botao botao--terracota" href="/experiencias">
-            Explorar outras experiências <span aria-hidden="true">↗</span>
-          </Link>
+          {experiencia.estado === "disponivel" ? (
+            <Link className="botao botao--terracota" href={`/checkout/${experiencia.id}`}>
+              Continuar para reserva demonstrativa <span aria-hidden="true">↗</span>
+            </Link>
+          ) : (
+            <Link className="botao botao--terracota" href={`/lista-de-espera/${experiencia.id}`}>
+              Entrar na lista de espera demo <span aria-hidden="true">↗</span>
+            </Link>
+          )}
+          <Link className="demo-link detalhe-experiencia__voltar" href="/experiencias">Explorar outras experiências ↗</Link>
           <small className="detalhe-experiencia__aviso">Demonstração: nenhuma reserva ou cobrança será realizada.</small>
         </article>
       </div>

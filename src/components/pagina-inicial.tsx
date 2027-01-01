@@ -80,9 +80,10 @@ export function PaginaInicial() {
           <Link href="/experiencias">Experiências</Link>
           <a href="#sobre">Nosso jeito</a>
           <a href="#encontro">Como funciona</a>
+          <Link href="/login">Minha conta</Link>
         </nav>
-        <Link className="botao botao--escuro cabecalho__acao" href="/experiencias">
-          Encontrar uma experiência <span aria-hidden="true">↗</span>
+        <Link className="botao botao--escuro cabecalho__acao" href="/demonstracao">
+          Testar demonstração <span aria-hidden="true">↗</span>
         </Link>
         <button className="menu-mobile" type="button" aria-label="Abrir menu" onClick={() => document.getElementById("experiencias")?.scrollIntoView({ behavior: "smooth" })}>
           <span />
@@ -229,7 +230,7 @@ export function PaginaInicial() {
           <span className="marca__texto">artear<span>club</span></span>
         </a>
         <p>Feito para criar memórias, não pressa.</p>
-        <span>© 2026 ARTEAR CLUB · DEMONSTRAÇÃO</span>
+        <span>© 2027 ARTEAR CLUB · DEMONSTRAÇÃO</span>
       </footer>
 
       {experienciaSelecionada && (
@@ -254,9 +255,9 @@ export function PaginaInicial() {
                 <strong>{formatarMoeda(experienciaSelecionada.preco)}</strong>
                 <span>por pessoa · valor ilustrativo</span>
               </div>
-              <button className="botao botao--terracota botao--largo" type="button" onClick={() => setExperienciaSelecionada(null)}>
-                Fechar detalhes <span aria-hidden="true">↗</span>
-              </button>
+              <Link className="botao botao--terracota botao--largo" href={`/experiencias/${experienciaSelecionada.id}`}>
+                Ver experiência e sessões <span aria-hidden="true">↗</span>
+              </Link>
               <small>Nenhuma reserva ou cobrança será realizada.</small>
             </div>
           </section>

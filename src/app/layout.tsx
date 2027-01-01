@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { AvisoDemonstracao } from "@/components/aviso-demonstracao";
+import { DemonstracaoProvider } from "@/demo/contexto";
 
 export const metadata: Metadata = {
   title: "Artear Club — experiências para criar e sentir",
@@ -21,7 +22,7 @@ type LayoutProps = Readonly<{ children: ReactNode }>;
 export default function RootLayout({ children }: LayoutProps) {
   return (
     <html lang="pt-BR">
-      <body><AvisoDemonstracao />{children}</body>
+      <body><AvisoDemonstracao /><DemonstracaoProvider>{children}</DemonstracaoProvider></body>
     </html>
   );
 }

@@ -1,9 +1,9 @@
 export function AvisoDemonstracao() {
   return (
-    <div className="aviso-demo" role="status">
+    <div className="aviso-demo" role="status" aria-live="polite">
       <span className="aviso-demo__ponto" />
       <span>
-        Ambiente de demonstração <b>·</b> dados e operações fictícios
+        AMBIENTE DE DEMONSTRAÇÃO — DADOS E OPERAÇÕES FICTÍCIOS. NENHUMA COMPRA, COBRANÇA OU RESERVA REAL É REALIZADA.
       </span>
     </div>
   );
