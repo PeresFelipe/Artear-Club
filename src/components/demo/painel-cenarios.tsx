@@ -71,7 +71,7 @@ export function PainelCenarios() {
           </div>
           <div className="demo-acoes-linha">
             <BotaoDemo onClick={() => alterarCapacidade(experienciaId, Number(capacidade))}>Aplicar capacidade</BotaoDemo>
-            <strong className="demo-destaque">{estado.capacidades[experienciaId] ?? 0} vagas restantes: {Math.max(0, (estado.capacidades[experienciaId] ?? 0) - estado.reservas.filter((r) => r.experienciaId === experienciaId && ["aguardando_pagamento", "em_reconciliacao", "confirmada"].includes(r.estado)).reduce((soma, r) => soma + r.quantidade, 0))}</strong>
+            <strong className="demo-destaque">Capacidade: {estado.capacidades[experienciaId] ?? 0} · Disponíveis: {vagasRestantes(estado, experienciaId)}</strong>
           </div>
         </CartaoDemo>
       </section>
