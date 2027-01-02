@@ -13,7 +13,12 @@ async function loginComo(page: Page, papel: "cliente" | "proprietaria" | "financ
 }
 
 async function abrirLoginDaNavegacao(page: Page) {
-  await page.goto("/login");
+  const trocarPerfil = page.getByRole("link", { name: "Trocar perfil", exact: true });
+  if (await trocarPerfil.count()) {
+    await trocarPerfil.click();
+  } else {
+    await page.goto("/login");
+  }
   await expect(page.getByRole("heading", { name: /Entre para experimentar/ })).toBeVisible();
 }
 
@@ -195,6 +200,9 @@ test.describe("jornadas completas do protótipo simbólico", () => {
     await expect(page.locator(":focus")).toBeVisible();
     await page.emulateMedia({ reducedMotion: "reduce" });
     expect(await page.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
+    await page.goto("/login");
+    const duracaoTransicao = await page.locator(".demo-botao").first().evaluate((el) => getComputedStyle(el).transitionDuration);
+    expect(duracaoTransicao.split(",").every((item) => Number.parseFloat(item) <= 0.01)).toBe(true);
 
     for (const rota of ["/experiencias", "/login"]) {
       await page.goto(rota);

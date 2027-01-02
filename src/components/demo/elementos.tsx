@@ -20,6 +20,7 @@ export function CabecalhoDemo({ secao, titulo, descricao }: CabecalhoProps) {
           <Link href="/minha-conta">Minha conta</Link>
           <Link href="/admin">Administração</Link>
           <Link href="/demonstracao">Cenários</Link>
+          <Link href="/login">Trocar perfil</Link>
         </nav>
       </header>
       <section className="demo-titulo">
