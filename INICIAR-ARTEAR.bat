@@ -30,25 +30,11 @@ if %NODE_MAJOR% LSS 24 (
 )
 
 set "PM=pnpm"
-where corepack >nul 2>nul
-if not errorlevel 1 (
-  echo [INFO] Preparando pnpm 12.29.0 pelo Corepack...
-  call corepack prepare pnpm@12.29.0 --activate
-  if errorlevel 1 (
-    echo [AVISO] Corepack falhou. Verificando pnpm instalado...
-    where pnpm >nul 2>nul
-    if errorlevel 1 (
-      call npm install --global pnpm@12.29.0
-      if errorlevel 1 goto falha
-    )
-  )
-) else (
-  where pnpm >nul 2>nul
-  if errorlevel 1 (
-    echo [INFO] Instalando pnpm 12.29.0...
-    call npm install --global pnpm@12.29.0
-    if errorlevel 1 goto falha
-  )
+where pnpm >nul 2>nul
+if errorlevel 1 (
+  echo [INFO] Instalando pnpm 12.29.0...
+  call npm install --global pnpm@12.29.0
+  if errorlevel 1 goto falha
 )
 
 echo.
@@ -87,7 +73,7 @@ echo.
 echo [OK] Validacoes concluidas.
 echo [INFO] Iniciando o servidor de desenvolvimento...
 
-start "Artear Club - Servidor" cmd /k "cd /d ""%~dp0"" && call pnpm dev -- --hostname 127.0.0.1 --port 3000"
+start "Artear Club - Servidor" cmd /k "pnpm dev --hostname 127.0.0.1 --port 3000"
 
 echo [INFO] Aguardando o Next.js responder em http://localhost:3000 ...
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$ok=$false; for($i=0;$i -lt 60;$i++){ try { $r=Invoke-WebRequest -Uri 'http://127.0.0.1:3000' -UseBasicParsing -TimeoutSec 2; if($r.StatusCode -ge 200 -and $r.StatusCode -lt 500){$ok=$true; break} } catch {}; Start-Sleep -Seconds 1 }; if(-not $ok){exit 1}"
