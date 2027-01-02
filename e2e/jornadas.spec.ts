@@ -84,9 +84,9 @@ test.describe("jornadas completas do protótipo simbólico", () => {
     await page.getByLabel("Preço fictício (R$)").fill("85");
     await page.getByLabel("Capacidade").fill("3");
     await page.getByRole("link", { name: "Experiências", exact: true }).click();
+    await expect(page.getByRole("heading", { name: /Encontre algo/ })).toBeVisible();
     await expect(page.getByRole("link", { name: "Oficina dinâmica E2E", exact: true })).toHaveCount(0);
-    await page.getByRole("link", { name: "Administração", exact: true }).click();
-    await page.getByRole("link", { name: /Abrir editor visual/ }).click();
+    await page.goBack();
     await expect(page.getByRole("heading", { name: "Editar evento" })).toBeVisible();
     await page.locator(".demo-cartao").filter({ hasText: "SELECIONAR EVENTO" }).locator("select").selectOption({ label: "Oficina dinâmica E2E · rascunho" });
     await expect(page.getByRole("button", { name: /Publicar no catálogo demo/ })).toBeVisible();
