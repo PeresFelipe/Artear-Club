@@ -364,6 +364,12 @@ describe("correções pós-revisão: eventos e proteção da oferta", () => {
     }));
   });
 
+  it("não trata a remoção de pontuação interna como correção ortográfica", () => {
+    const evento = { ...eventoTeste, descricao: "Não, pode cancelar mediante reembolso.", vendasSimuladas: true };
+    const estado = criarEstado({ eventos: [evento] });
+    expect(atualizarEventoNoDominio(estado, evento.id, { descricao: "Não pode cancelar mediante reembolso." }, "proprietaria", 123459).valido).toBe(false);
+  });
+
   it("audita correções textuais permitidas e rejeita mudança de promessa", () => {
     const evento = { ...eventoTeste, vendasSimuladas: true };
     const estado = criarEstado({ eventos: [evento] });
