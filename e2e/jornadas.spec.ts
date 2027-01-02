@@ -31,7 +31,7 @@ async function entrarComoProprietaria(page: Page) {
 async function entrarComoCliente(page: Page) {
   const headingConta = page.getByRole("heading", { name: /Seu espaço para continuar/ });
   if (await headingConta.isVisible().catch(() => false)) return;
-  const linkConta = page.getByRole("link", { name: "Minha conta", exact: true });
+  const linkConta = page.getByRole("navigation", { name: "Navegação da demonstração" }).getByRole("link", { name: "Minha conta", exact: true });
   if (await linkConta.count()) await linkConta.click();
   const tituloLoginOuConta = page.getByRole("heading", { name: /Entre para experimentar|Seu espaço para continuar/ });
   await expect(tituloLoginOuConta).toBeVisible();
