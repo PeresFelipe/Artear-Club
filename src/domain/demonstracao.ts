@@ -150,11 +150,11 @@ export const PRAZO_CANCELAMENTO_MS = 24 * 60 * 60 * 1000;
 function normalizarTextoParaAuditoria(texto: string): string {
   return texto
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("pt-BR")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
-    .replace(/\\s+/g, " ");
+    .replace(/\s+/g, " ");
 }
 
 export function calcularIdade(nascimento: string, inicioEvento: number): number {
