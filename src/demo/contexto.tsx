@@ -192,7 +192,7 @@ export function DemonstracaoProvider({ children }: { children: ReactNode }) {
   function definirPagamento(reservaId: string, pagamento: EstadoPagamentoDemo) {
     const reservaAtual = estado.reservas.find((reserva) => reserva.id === reservaId);
     const clienteResponsavel = estado.papel === "cliente" && reservaAtual?.clienteId === CLIENTE_DEMO_ID;
-    const reconciliaçãoAutorizada = (estado.papel === "proprietaria" || estado.papel === "financeiro") && reservaAtual?.estado === "em_reconciliacao";
+    const reconciliaçãoAutorizada = estado.papel === "proprietaria" && reservaAtual?.estado === "em_reconciliacao";
     if (!reservaAtual || (!clienteResponsavel && !reconciliaçãoAutorizada)) {
       setMensagem("Acesso negado a esta reserva.");
       return;
@@ -232,8 +232,8 @@ export function DemonstracaoProvider({ children }: { children: ReactNode }) {
   }
 
   function resolverReconciliacao(reservaId: string, pago: boolean) {
-    if (estado.papel !== "proprietaria" && estado.papel !== "financeiro") {
-      setMensagem("Somente proprietária ou financeiro pode reconciliar uma reserva.");
+    if (estado.papel !== "proprietaria") {
+      setMensagem("Somente as proprietárias podem reconciliar uma reserva no Administrativo.");
       return;
     }
     const reserva = estado.reservas.find((item) => item.id === reservaId);
@@ -400,8 +400,8 @@ export function DemonstracaoProvider({ children }: { children: ReactNode }) {
   }
 
   function registrarCheckin(codigo: string): boolean {
-    if (estado.papel !== "checkin" && estado.papel !== "proprietaria") {
-      setMensagem("Acesso negado. O perfil atual não pode operar check-in.");
+    if (estado.papel !== "proprietaria") {
+      setMensagem("Acesso negado. O check-in está disponível apenas no Administrativo das proprietárias.");
       return false;
     }
     const ingressoAtual = estado.ingressos.find((item) => item.codigo.toLowerCase() === codigo.trim().toLowerCase());

@@ -8,9 +8,7 @@ import { AvisoSimulado, BotaoDemo, CabecalhoDemo, CartaoDemo, MensagemDemo } fro
 
 const rotulosPapeis: Record<PapelDemo, string> = {
   cliente: "Cliente",
-  proprietaria: "Proprietária",
-  financeiro: "Financeiro",
-  checkin: "Operação de check-in",
+  proprietaria: "Administrativo",
 };
 
 export function PainelCenarios() {
@@ -27,16 +25,16 @@ export function PainelCenarios() {
     return Math.max(0, Math.ceil((expiraEm - agora) / 1000)) + " s";
   }
 
-  if (estado.papel !== "proprietaria") return <main className="demo-pagina"><CabecalhoDemo secao="Acesso restrito" titulo={<>Laboratório de <em>cenários.</em></>} descricao="Entre como proprietária para controlar o ambiente demonstrativo." /><Link className="demo-botao demo-botao--principal" href="/login">Entrar como proprietária ↗</Link></main>;
+  if (estado.papel !== "proprietaria") return <main className="demo-pagina"><CabecalhoDemo secao="Acesso restrito" titulo={<>Laboratório de <em>cenários.</em></>} descricao="Entre no Administrativo para controlar o ambiente demonstrativo." /><Link className="demo-botao demo-botao--principal" href="/login">Entrar no Administrativo ↗</Link></main>;
 
   return (
     <main className="demo-pagina">
-      <CabecalhoDemo secao="Laboratório de cenários" titulo={<>Teste os fluxos <em>por inteiro.</em></>} descricao="Controle os papéis, o relógio, as vagas e os resultados fictícios. Tudo fica em memória e pode ser reiniciado." />
+      <CabecalhoDemo secao="Laboratório de cenários" titulo={<>Teste os fluxos <em>por inteiro.</em></>} descricao="Alterne entre Cliente e Administrativo, controle o relógio, as vagas e os resultados fictícios. Tudo fica em memória e pode ser reiniciado." />
       <div className="demo-grade demo-grade--metade">
         <CartaoDemo>
-          <span className="demo-etiqueta">PAPEL ATUAL</span>
+          <span className="demo-etiqueta">ÁREA ATUAL</span>
           <h2>{estado.papel ? rotulosPapeis[estado.papel] : "Visitante"}</h2>
-          <label className="demo-campo">Trocar perfil de demonstração
+          <label className="demo-campo">Trocar área de demonstração
             <select value={estado.papel} onChange={(evento) => definirPapel(evento.target.value as PapelDemo)}>
               {Object.entries(rotulosPapeis).map(([valor, nome]) => <option key={valor} value={valor}>{nome}</option>)}
             </select>

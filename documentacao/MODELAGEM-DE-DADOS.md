@@ -48,9 +48,10 @@
 - Token secreto só é entregue ao cliente; banco armazena hash.
 
 **admin_memberships**
-- id, user_id, role (owner, administrator, finance, checkin), status, invited_by_user_id, created_at, revoked_at.
-- **admin_event_scopes** (membership_id, event_id) limita o acesso por evento quando aplicável.
-- Ações autorizadas são avaliadas no servidor; papel check-in não herda permissões financeiras.
+- id, user_id, role (owner), status, invited_by_user_id, created_at, revoked_at.
+- No lançamento, apenas proprietárias recebem associação administrativa. A associação aponta para o ID da conta; e-mail verificado pode identificar o convite, mas não concede permissão sozinho. Aceitar convite exige autenticação da conta correspondente.
+- Financeiro e check-in são funções dentro da área Administrativo, não papéis ou áreas acessíveis a colaboradores.
+- Ações autorizadas são avaliadas no servidor em cada operação.
 
 ### 3.2 Eventos, sessões e conteúdo
 
@@ -99,6 +100,8 @@
 **attendees**
 - id, full_name, cpf_encrypted, cpf_lookup_hash, birth_date, phone_encrypted, email_encrypted nullable, created_at.
 - Dados do participante são coletados para a compra/evento; não criar agenda reutilizável por padrão.
+- O ingresso pode ser comprado antes da ativação da conta do participante. Quando o participante ativar a própria conta, associá-la ao ingresso por um fluxo de reivindicação autenticado, com token de uso único, expiração e auditoria; não vincular contas só por coincidência de nome ou telefone.
+- Definir finalidade, base legal, retenção e campos obrigatórios com revisão apropriada antes da produção. A demonstração não coleta valores reais.
 - CPF deve ser validado no servidor. Hash de busca deve usar HMAC com segredo separado; não usar hash simples vulnerável a enumeração.
 - Guardar somente dados necessários; snapshots e retenção precisam de política definida.
 

@@ -8,9 +8,7 @@ import { AvisoSimulado, BotaoDemo, CabecalhoDemo, CartaoDemo, MensagemDemo } fro
 
 const papeis: { valor: PapelDemo; nome: string; explicacao: string }[] = [
   { valor: "cliente", nome: "Cliente", explicacao: "Explorar, reservar e consultar ingressos fictícios." },
-  { valor: "proprietaria", nome: "Proprietária", explicacao: "Acessar eventos, sessões e operação demonstrativa." },
-  { valor: "financeiro", nome: "Financeiro", explicacao: "Consultar indicadores e estados de pagamento simulados." },
-  { valor: "checkin", nome: "Operação de check-in", explicacao: "Validar códigos fictícios sem acesso financeiro." },
+  { valor: "proprietaria", nome: "Administrativo", explicacao: "Acessar gestão, pagamentos, relatórios e check-in demonstrativos." },
 ];
 
 export function TelaLogin() {
@@ -36,15 +34,15 @@ export function TelaLogin() {
     setErro("");
     definirPapel(papel);
     limparMensagem();
-    roteador.replace(retorno ?? (papel === "cliente" ? "/minha-conta" : papel === "checkin" ? "/admin/checkin" : "/admin"));
+    roteador.replace(retorno ?? (papel === "cliente" ? "/minha-conta" : "/admin"));
   }
 
   return (
     <main className="demo-pagina">
-      <CabecalhoDemo secao="Acesso de demonstração" titulo={<>Entre para <em>experimentar.</em></>} descricao="Escolha um perfil fictício. Não informe telefone, e-mail, senha ou qualquer dado pessoal." />
+      <CabecalhoDemo secao="Acesso de demonstração" titulo={<>Entre para <em>experimentar.</em></>} descricao="Escolha a área Cliente ou Administrativo. Não informe telefone, e-mail, senha ou qualquer dado pessoal." />
       <div className="demo-coluna-central">
         <CartaoDemo>
-          <span className="demo-etiqueta">PERFIL DE ACESSO</span>
+          <span className="demo-etiqueta">ÁREA DE ACESSO</span>
           <div className="demo-opcoes-papel">
             {papeis.map((item) => (
               <label key={item.valor} className={papel === item.valor ? "demo-opcao demo-opcao--ativa" : "demo-opcao"}>

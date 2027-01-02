@@ -1,4 +1,4 @@
-export type PapelDemo = "cliente" | "proprietaria" | "financeiro" | "checkin";
+export type PapelDemo = "cliente" | "proprietaria";
 export type EstadoPagamentoDemo = "pendente" | "aprovado" | "falhou" | "expirado" | "inconclusivo";
 export type EstadoReservaDemo = "aguardando_pagamento" | "confirmada" | "expirada" | "em_reconciliacao" | "cancelada";
 export type EstadoIngressoDemo = "valido" | "cancelado" | "substituido" | "utilizado";
