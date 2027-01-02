@@ -890,8 +890,8 @@ Os itens marcados como pendentes impactam produto, regras e modelagem e não dev
 | Experiências | Definido: um preço uniforme por participante dentro de cada sessão; o preço pode variar entre sessões. |
 | Participantes | Definido: o comprador pode comprar para terceiros. Cada participante terá nome, CPF, telefone e data de nascimento próprios; a conta do convidado pode ser ativada depois da compra. Validar 18 anos completos na data da sessão. Revisar necessidade, finalidade e proteção dos dados antes de produção. |
 | Capacidade | Definido: não há quantidade mínima de participantes para uma sessão acontecer. |
-| Pagamento | Pendente: confirmar se Pix integrado será o único meio aceito no MVP; cartão e outros meios ficam fora da primeira versão se essa opção for aprovada. |
-| Provedor | Qual PSP oferece melhor custo, suporte e integração? |
+| Pagamento | Definido: o MVP aceitará somente Pix integrado. Cartão e outros meios ficam para uma fase posterior. |
+| Provedor | Pendente: Pix integrado para pessoa física com tarifa zero. Nubank sem API PF comprovada; Banrisul documenta Pix Cobrança/API PF, mas tarifa zero e requisitos técnicos ainda precisam confirmação. |
 | Prazo | A vaga fica retida por 10 minutos a partir da geração da cobrança Pix. |
 | Confirmação | Somente confirmação do provedor Pix integrado (webhook validado/consulta de status); não haverá comprovante nem aprovação manual. |
 | Cancelamento solicitado pelo cliente | Definido: até 24 horas antes, cancelamento com reembolso integral; dentro das últimas 24 horas, contato com as responsáveis. Direitos legais preservados. |
@@ -903,8 +903,16 @@ Os itens marcados como pendentes impactam produto, regras e modelagem e não dev
 | Esgotamento | Manter evento visível como esgotado e permitir lista de espera com aviso quando houver vaga. |
 | Edição após venda | Após a primeira venda confirmada, permitir somente correções textuais; data, horário e demais campos não textuais ficam bloqueados. |
 | Canais | Definido: autenticação por código de uso único poderá usar WhatsApp ou e-mail. Pendente: contratação/configuração de provedores e definição de canais, avisos e templates transacionais. |
-| Grupo | Toda sessão terá grupo? O acesso será opcional? |
-| Comunicação | Quais avisos são obrigatórios e com quantos dias/horas de antecedência? |
+| Grupo | Existe grupo oficial. Pendentes: grupos por sessão, participação opcional e momento do convite. |
+| Comunicação | Aprovados: pagamento, ingresso individual, lembretes 24h/2h, cancelamento/reembolso e lista de espera. Suporte por WhatsApp e e-mail. Templates/provedores pendentes. |
+
+Decisões operacionais complementares:
+- Priorizar infraestrutura gratuita; Cloudflare somente para demonstração. Produção ainda não escolhida.
+- Proprietárias responsáveis pelas contas e custos; domínio, e-mail do negócio e número dedicado ainda não definidos.
+- Duas proprietárias: a primeira convida a segunda por e-mail verificado; permissão vinculada ao usuário autenticado.
+- Convidado deve ativar a conta antes do check-in, admitindo exceção pelas proprietárias com registro de responsável e motivo e preservação das validações do ingresso.
+- Sem prazo de lançamento ou volume estimado. Revisão de privacidade/termos e enquadramento fiscal pendentes; integração fiscal permanece para fase posterior.
+- Pesquisa e responsáveis: [Pix e infraestrutura gratuita](./AVALIACAO-PIX-E-INFRAESTRUTURA-GRATUITA.md).
 
 ---
 

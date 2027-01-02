@@ -1,5 +1,7 @@
 # Artear Club — Arquitetura Técnica de Referência
 
+> Atualização de 02/01/2027: propostas de fornecedores abaixo não constituem seleção. A exigência atual é Pix PF sem tarifas e infraestrutura inicialmente gratuita. Consultar a [pesquisa atual](./AVALIACAO-PIX-E-INFRAESTRUTURA-GRATUITA.md) antes de escolher serviços.
+
 > **Documento de arquitetura proposta.** As tecnologias abaixo são recomendações para validação técnica, não contratos com fornecedores nem decisões comerciais definitivas.
 >
 > Branch de trabalho: `produto/consolidacao-estrategica`  

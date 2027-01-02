@@ -1,5 +1,7 @@
 # Artear Club — Infraestrutura e Avaliação de Fornecedores
 
+> Atualização de 02/01/2027: a exigência atual é Pix para pessoa física sem tarifas e infraestrutura inicialmente gratuita. As recomendações abaixo não constituem seleção; consultar a [pesquisa atual e pendências](./AVALIACAO-PIX-E-INFRAESTRUTURA-GRATUITA.md) antes de contratar.
+
 > Avaliação preliminar de serviços e fornecedores para o MVP. Preços e condições consultados em 31/12/2026; podem mudar, depender de elegibilidade, volume, contrato, câmbio e impostos. Nenhuma conta foi criada ou contratada.
 >
 > Branch: `produto/consolidacao-estrategica`  

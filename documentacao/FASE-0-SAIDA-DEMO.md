@@ -2,6 +2,21 @@
 
 Este documento consolida o que precisa ser aprovado ou comprovado antes de receber clientes, pagamentos ou reservas reais. Ele organiza as pendências existentes; não escolhe fornecedores nem altera regras do produto por conta própria.
 
+## Atualização da pesquisa — 02/01/2027
+
+Pesquisa na branch `fase-0/pix-mvp`. A [avaliação de Pix e infraestrutura gratuita](./AVALIACAO-PIX-E-INFRAESTRUTURA-GRATUITA.md) contém fontes, limitações e pendências por responsável e momento de decisão. Esta atualização prevalece sobre as propostas históricas de fornecedores abaixo; não houve contratação.
+
+- Recebimento como pessoa física pelo Nubank, exigência de tarifa zero; API PF compatível ainda não comprovada.
+- Infraestrutura inicialmente gratuita; Cloudflare somente demo. Produção não escolhida.
+- Proprietárias responsáveis por contas e custos. Domínio/e-mail do negócio e número dedicado ainda não definidos.
+- Grupo oficial existente; grupos por sessão, participação opcional e liberação do convite seguem pendentes.
+- Avisos aprovados: pagamento, ingresso individual, lembretes 24h/2h, cancelamento/reembolso e lista de espera. Suporte por WhatsApp e e-mail; faltam templates/provedores.
+- Duas proprietárias: primeira convida a segunda por e-mail verificado; autorização vinculada à conta autenticada.
+- Ativação do convidado antes do check-in, com exceção pelas proprietárias mediante registro e validação do ingresso.
+- Revisão de privacidade/termos e enquadramento fiscal pendentes; sem prazo de lançamento ou volume estimado.
+
+Essas pendências não impedem especificações e testes locais com dados sintéticos. A integração real depende de fornecedor aprovado e prova técnica; recomendações pagas anteriores não atendem automaticamente à exigência atual de tarifa zero.
+
 ## Estado atual
 
 - A aplicação navegável é uma demonstração: estado local, dados sintéticos, sem banco, backend, autenticação real, pagamentos ou comunicações externas.
@@ -23,7 +38,7 @@ Este documento consolida o que precisa ser aprovado ou comprovado antes de receb
 ## Bloqueios para implementação de produção
 
 - Definir privacidade por finalidade: necessidade, base legal, retenção e acesso para os dados pessoais solicitados de participantes.
-- Confirmar meio(s) de pagamento e escolher PSP para prova em sandbox.
+- Escolher o provedor de Pix para prova em sandbox.
 - Definir detalhes de comunicação transacional e grupos por sessão.
 - Selecionar e validar hospedagem, banco, worker, armazenamento e autenticação antes de criar infraestrutura ou migrations de produção.
 
@@ -32,6 +47,7 @@ Este documento consolida o que precisa ser aprovado ou comprovado antes de receb
 As decisões abaixo foram respondidas pelas responsáveis durante o planejamento da Fase 0 em 2 de janeiro de 2027 e registradas também na seção 16 de `ESCOPO-PRODUTO.md`:
 
 - Local configurado por sessão.
+- Pix integrado é o único meio de pagamento do MVP.
 - Preço uniforme para todos os participantes de uma sessão, podendo variar de uma sessão para outra.
 - Compra para terceiros permitida. Cada participante informa nome, CPF, telefone e data de nascimento; deve ter conta própria, mas pode ativá-la depois da compra. A regra de 18 anos completos será validada pela data de nascimento na data da sessão.
 - Sem mínimo de participantes para a sessão acontecer.
@@ -47,12 +63,11 @@ Os dados pessoais definidos para participantes são requisitos de produção, n�
 
 | Tema | O que precisa ficar decidido | Referência existente | Responsável pela decisão |
 |---|---|---|---|
-| Pagamento | Se Pix será o único meio de pagamento no MVP | Escopo, seção 16 | Responsáveis do Artear |
 | Provedor | PSP para sandbox e produção, após avaliação de custo, suporte, segurança e requisitos | Escopo, seção 16; infraestrutura | Responsáveis do Artear |
 | Grupo | Se cada sessão terá grupo, se a participação será opcional e quando liberar o convite | Escopo, seções 16 e 30 | Responsáveis do Artear |
-| Comunicação | Cronograma e templates operacionais, além da contratação e configuração dos canais | Escopo, seções 16 e 30 | Responsáveis do Artear |
+| Comunicação | Cronograma aprovado acima; faltam templates, contratação e configuração dos canais | Escopo, seções 16 e 30 | Responsáveis do Artear |
 | Privacidade | Controladora/operadores, finalidades e bases legais, retenção por categoria, aviso de privacidade e processo para direitos dos titulares | Escopo, seção 38; plano de implementação, seção 2 | Responsáveis do Artear, com assessoria apropriada |
-| Titularidade e orçamento | Titulares de domínio, hospedagem, PSP, Meta/WABA, e-mail e armazenamento; responsáveis financeiros; orçamento e limites de custo | Infraestrutura, seções 1, 12 e 13 | Responsáveis do Artear |
+| Titularidade e orçamento | Proprietárias responsáveis; faltam titular formal por conta, fornecedores e limites. Priorizar infraestrutura gratuita e Pix sem tarifa | Infraestrutura, seções 1, 12 e 13 | Responsáveis do Artear |
 
 Itens definidos e pendentes ficam no documento funcional. As decisões jurídicas, fiscais e comerciais devem ser revisadas por quem responde por elas; a implementação não deve preencher essas lacunas por suposição.
 

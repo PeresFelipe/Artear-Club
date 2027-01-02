@@ -43,6 +43,8 @@
 
 ## 6. Dependências e escopo
 
+Atualização de 02/01/2027: a exigência de Pix PF integrado e sem tarifas ainda não tem fornecedor comprovado. Nubank é o banco atual. Banrisul documenta Pix Cobrança/API para PF, porém sem comprovação de gratuidade e de todos os critérios. Preservar cobrança de 600 segundos e confirmação pelo provedor; não substituir por comprovantes ou aprovação manual. Recomendações anteriores de PSP pago dependem de decisão comercial. Ver [pesquisa e pendências](./AVALIACAO-PIX-E-INFRAESTRUTURA-GRATUITA.md).
+
 - Reaproveitam-se Next.js, React, TypeScript, Vitest e CSS existentes. Não foi adicionada dependência externa.
 - Não foram implementados Asaas, Pagar.me, Mercado Pago, WhatsApp Business, e-mail, Google Agenda, mapas, analytics ou autenticação real.
 - Upload seguro, biblioteca de mídia e armazenamento privado de objetos continuam pendentes para fase posterior.
