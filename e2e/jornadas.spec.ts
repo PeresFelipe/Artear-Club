@@ -1,11 +1,9 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-async function loginComo(page: Page, papel: "cliente" | "proprietaria" | "financeiro" | "checkin") {
+async function loginComo(page: Page, papel: "cliente" | "proprietaria") {
   const radio = page.getByRole("radio", {
-    name: papel === "cliente" ? /Cliente/ :
-      papel === "proprietaria" ? /Proprietária/ :
-        papel === "financeiro" ? /Financeiro/ : /Operação de check-in/,
+    name: papel === "cliente" ? /Cliente/ : /Administrativo/,
   });
   if (await radio.count()) await radio.check();
   await page.getByLabel("Digite o código demonstrativo").fill("246810");
@@ -52,7 +50,7 @@ test.describe("jornadas completas do protótipo simbólico", () => {
     await page.getByRole("link", { name: "Cerâmica de mãos dadas", exact: true }).click();
     await page.getByRole("link", { name: /Continuar para reserva demonstrativa/ }).click();
     await expect(page).toHaveURL(/\/login\?returnTo=/);
-    await page.getByRole("radio", { name: /Proprietária/ }).check();
+    await page.getByRole("radio", { name: /Administrativo/ }).check();
     await page.getByLabel("Digite o código demonstrativo").fill("246810");
     await page.getByRole("button", { name: /Entrar na demonstração/ }).click();
     await expect(page.getByText(/fluxo exige o perfil Cliente/)).toBeVisible();
@@ -152,9 +150,10 @@ test.describe("jornadas completas do protótipo simbólico", () => {
     await expect(page.locator(".demo-qr-wrap code")).toHaveCount(1);
     const codigoIngressoOferta = await page.locator(".demo-qr-wrap code").first().textContent();
 
-    // 10. Check-in por funcionário; o cliente volta a enxergar apenas suas reservas.
+    // 10. Check-in dentro do Administrativo; o cliente volta a enxergar apenas suas reservas.
     await abrirLoginDaNavegacao(page);
-    await loginComo(page, "checkin");
+    await loginComo(page, "proprietaria");
+    await page.goto("/admin/checkin");
     await expect(page.getByRole("heading", { name: /Receba cada pessoa/ })).toBeVisible();
     await page.getByLabel("Código fictício").fill(codigoIngressoOferta ?? "");
     await page.getByRole("button", { name: /Validar e registrar presença/ }).click();

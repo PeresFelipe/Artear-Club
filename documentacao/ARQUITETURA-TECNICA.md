@@ -154,7 +154,7 @@ PostgreSQL é a fonte de verdade para dados transacionais. Entidades mínimas:
 - Sessões com cookies HttpOnly, Secure e SameSite, rotação e revogação no servidor.
 - MFA para administradores, preferencialmente obrigatório.
 - Autorização no servidor em cada operação; esconder botão na interface não é controle de acesso.
-- RBAC por função e escopo de evento: proprietária, administradora, financeiro e check-in, com menor privilégio.
+- RBAC com dois tipos de acesso no lançamento: cliente e proprietária. Apenas proprietárias acessam a área Administrativo e suas ações; não criar visões ou papéis administrativos separados de financeiro e check-in no MVP.
 - Toda exportação e ação administrativa sensível gera auditoria.
 
 ## 10. Segurança, privacidade e arquivos

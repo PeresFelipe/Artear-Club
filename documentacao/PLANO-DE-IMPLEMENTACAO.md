@@ -22,7 +22,7 @@ Antes de produção:
 ## 3. Fases de implementação
 
 ### Fase 0 — Preparação do repositório
-**Entregas:** auditar estrutura e branch base; criar branch de implementação; fixar Node/pnpm; configurar TypeScript strict, lint, formatação, testes, scripts, CI, .env.example, gestão de segredos e proteção de branches.
+**Entregas:** auditar estrutura e branch base; criar branch de implementação; fixar Node/pnpm; configurar TypeScript strict, lint, formatação, testes, scripts, CI com instalação `pnpm install --frozen-lockfile`, `.env.example`, gestão de segredos e proteção de branches.
 
 **Aceite:** instalação e build limpos; CI executa lint, tipos, testes e build; nenhum segredo/dado real no repositório.
 
@@ -37,7 +37,7 @@ Antes de produção:
 **Aceite:** migrations aplicam em banco vazio; constraints e transições inválidas testadas; esquema confere com MODELAGEM-DE-DADOS.md; OpenAPI validada.
 
 ### Fase 3 — Identidade e autorização
-**Entregas:** OTP por e-mail/WhatsApp via adaptadores; hash, expiração, limites e rate limit; sessões e revogação; perfil e contatos verificados; papéis proprietária, administradora, financeiro e check-in; preferências e consentimentos; solicitações de privacidade.
+**Entregas:** OTP por e-mail/WhatsApp via adaptadores; hash, expiração, limites e rate limit; sessões e revogação; perfil e contatos verificados; acesso Cliente e associação administrativa de proprietária ligada à conta autenticada (e-mail verificado pode identificar convite); preferências e consentimentos; solicitações de privacidade.
 
 **Aceite:** OTP não enumerável, expirado/reutilizado recusado; troca de contato só após verificação; permissões testadas no servidor; cliente gerencia sessões.
 

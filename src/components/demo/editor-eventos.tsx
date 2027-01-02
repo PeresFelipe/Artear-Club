@@ -28,7 +28,7 @@ export function EditorEventos() {
   const auditorias = estado.auditoriaCorrecoes.filter((item) => item.eventoId === eventoSelecionado);
 
   if (estado.papel !== "proprietaria") {
-    return <main className="demo-pagina"><CabecalhoDemo secao="Acesso restrito" titulo={<>Editor de <em>eventos.</em></>} descricao="Somente o perfil de proprietária pode criar, editar ou publicar eventos na demonstração." /><Link className="demo-botao demo-botao--principal" href="/login">Selecionar perfil de proprietária ↗</Link></main>;
+    return <main className="demo-pagina"><CabecalhoDemo secao="Acesso restrito" titulo={<>Editor de <em>eventos.</em></>} descricao="A criação, edição e publicação ficam no Administrativo das proprietárias." /><Link className="demo-botao demo-botao--principal" href="/login">Entrar no Administrativo ↗</Link></main>;
   }
 
   function selecionar(id: string) {

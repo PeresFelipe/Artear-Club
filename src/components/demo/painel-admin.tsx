@@ -8,26 +8,22 @@ import { formatarMoeda } from "@/domain/formatacao";
 import { AvisoSimulado, CabecalhoDemo, CartaoDemo, MensagemDemo } from "./elementos";
 
 export function PainelAdmin() {
-  const { estado, definirPapel, mensagem } = useDemonstracao();
+  const { estado, mensagem } = useDemonstracao();
   const [aba, setAba] = useState<"operacao" | "financeiro">("operacao");
-  const abaVisivel = estado.papel === "financeiro" ? "financeiro" : aba;
+  const abaVisivel = aba;
   const confirmadas = estado.reservas.filter((item) => item.estado === "confirmada");
   const relatorioFinanceiro = calcularRelatorioDemo(estado);
   const ingressos = estado.ingressos.length;
 
-  if (estado.papel === "checkin") {
-    return <main className="demo-pagina"><CabecalhoDemo secao="Acesso limitado" titulo={<>Operação de <em>entrada.</em></>} descricao="O perfil de check-in não acessa dados financeiros ou configurações." /><CartaoDemo><Link className="demo-botao demo-botao--principal" href="/admin/checkin">Abrir leitor de check-in ↗</Link></CartaoDemo></main>;
-  }
-
   if (estado.papel === "cliente" || estado.papel === null) {
-    return <main className="demo-pagina"><CabecalhoDemo secao="Acesso restrito" titulo={<>Entre na área de <em>administração.</em></>} descricao="Escolha o perfil de proprietária ou financeiro para continuar." /><Link className="demo-botao demo-botao--principal" href="/login">Selecionar perfil ↗</Link></main>;
+    return <main className="demo-pagina"><CabecalhoDemo secao="Acesso restrito" titulo={<>Entre na área <em>Administrativo.</em></>} descricao="Selecione Administrativo no acesso demonstrativo para continuar." /><Link className="demo-botao demo-botao--principal" href="/login">Selecionar área ↗</Link></main>;
   }
 
   return (
     <main className="demo-pagina">
-      <CabecalhoDemo secao="Administração demonstrativa" titulo={<>Visão geral do <em>Artear.</em></>} descricao="Indicadores gerados a partir de reservas e pagamentos fictícios. Nenhuma operação comercial está ativa." />
+      <CabecalhoDemo secao="Administrativo demonstrativo" titulo={<>Visão geral do <em>Artear.</em></>} descricao="Indicadores gerados a partir de reservas e pagamentos fictícios. Nenhuma operação comercial está ativa." />
       <div className="demo-admin-abas">
-        {estado.papel === "proprietaria" && <button className={abaVisivel === "operacao" ? "demo-chip demo-chip--ativo" : "demo-chip"} onClick={() => setAba("operacao")} type="button">Operação</button>}
+        <button className={abaVisivel === "operacao" ? "demo-chip demo-chip--ativo" : "demo-chip"} onClick={() => setAba("operacao")} type="button">Operação</button>
         <button className={abaVisivel === "financeiro" ? "demo-chip demo-chip--ativo" : "demo-chip"} onClick={() => setAba("financeiro")} type="button">Financeiro demonstrativo</button>
       </div>
       {abaVisivel === "operacao" ? (
@@ -62,7 +58,6 @@ export function PainelAdmin() {
           </section>
         </>
       )}
-      {estado.papel === "proprietaria" && <CartaoDemo className="demo-rodape-admin"><span className="demo-etiqueta">PERFIL DE ACESSO</span><p>Proprietária pode alternar perfis para testar restrições de acesso.</p><label className="demo-campo">Visualizar como<select value={estado.papel} onChange={(evento) => definirPapel(evento.target.value as "proprietaria" | "financeiro")}><option value="proprietaria">Proprietária</option><option value="financeiro">Financeiro</option></select></label></CartaoDemo>}
       <MensagemDemo texto={mensagem} /><AvisoSimulado />
     </main>
   );

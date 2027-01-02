@@ -11,9 +11,13 @@ export function CabecalhoDemo({ secao, titulo, descricao }: CabecalhoProps) {
   return (
     <>
       <header className="demo-cabecalho">
-        <Link className="demo-marca" href="/">
-          <span className="demo-marca__selo">a.</span>
-          <span>artear<em>club</em></span>
+        <Link className="demo-marca" href="/" aria-label="Artear Club, início">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo-artear.png"
+            alt="Artear"
+            className="demo-marca__logo"
+          />
         </Link>
         <nav className="demo-navegacao" aria-label="Navegação da demonstração">
           <Link href="/experiencias">Experiências</Link>

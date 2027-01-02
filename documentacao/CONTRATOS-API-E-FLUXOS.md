@@ -154,8 +154,9 @@ Resposta proposta:
 Regras obrigatórias:
 - Exigir autenticação ao iniciar checkout.
 - Uma reserva contém ingressos de uma única sessão e um ingresso por participante.
+- O comprador autenticado pode informar participantes convidados sem conta. A compra e os ingressos são registrados antes da ativação da conta do convidado; a associação posterior exige reivindicação autenticada, token de uso único com expiração e auditoria. Não vincular contas automaticamente apenas por dados coincidentes.
 - Limite de ingressos por compra: 5 por padrão, configurável na sessão.
-- Validar CPF, data de nascimento e idade mínima de 18 anos na data do evento para todos os participantes.
+- Para cada participante, validar os campos aprovados e a idade mínima de 18 anos completos na data do evento. A lista de campos de produção exige revisão de privacidade antes de implementação; testes e demonstração usam exclusivamente dados sintéticos.
 - Criar reserva e hold de capacidade atomicamente.
 - A cobrança deve corresponder ao total congelado e usar idempotência.
 - Não manter transação de banco aberta durante chamada ao PSP.
@@ -172,10 +173,12 @@ Regras obrigatórias:
 | GET `/me/tickets` | Listar ingressos da conta compradora. |
 | GET `/tickets/{ticketId}` | Consultar ingresso autorizado, status e QR Code. |
 | POST `/tickets/{ticketId}/share` | Criar compartilhamento seguro de ingresso, quando permitido. |
+| POST `/me/tickets/{ticketId}/claim` | Associar à conta autenticada um ingresso comprado para o cliente, mediante token de reivindicação de uso único. |
 | POST `/tickets/{ticketId}/replace-attendee` | Solicitar substituição do participante. |
 | GET `/tickets/{ticketId}/history` | Consultar histórico autorizado de alterações. |
 
 Regras:
+- Reivindicar um ingresso não transfere a titularidade financeira da compra; exige conta autenticada do participante, prova de posse do convite e token de uso único com expiração. Revogar o token após sucesso e registrar auditoria.
 - QR Code contém token opaco, aleatório e revogável; nunca PII.
 - Compartilhamento não transfere propriedade financeira da reserva nem revela dados de outros participantes.
 - A substituição é permitida até o limite configurado (padrão T-24h), valida CPF, nascimento e regra 18+ na data do evento.
@@ -246,8 +249,7 @@ Regras:
 | GET `/admin/reports/financial/export` | Exportar relatório financeiro autorizado. |
 
 Regras:
-- Somente proprietárias e perfis financeiros autorizados acessam valores, taxas e reembolsos.
-- Perfil check-in não vê dados financeiros.
+- Somente proprietárias acessam os recursos financeiros e administrativos no lançamento. Financeiro e check-in são funções dentro da área Administrativo, sem papéis separados para colaboradores.
 - Reembolso é iniciado no servidor e só muda para concluído após confirmação do PSP.
 - Não exceder valor pago, mesmo com pedidos concorrentes.
 - Exportação registra ator, data, filtros e tipo; PII omitida por padrão.

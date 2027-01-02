@@ -25,8 +25,11 @@ export function DetalheExperiencia({ experienciaId }: Props) {
 
       <div className="detalhe-experiencia__grade">
         <div className="detalhe-experiencia__visual">
-          <IlustracaoExperiencia cor={experiencia.cor} />
-          <span className="detalhe-experiencia__selo">{experiencia.destaque}</span>
+          <IlustracaoExperiencia
+            cor={experiencia.cor}
+            experienciaId={experiencia.id}
+            titulo={experiencia.titulo}
+          />
         </div>
 
         <article className="detalhe-experiencia__conteudo">

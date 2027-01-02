@@ -1,9 +1,9 @@
 # Artear Club — Escopo do Produto e Fundação Técnica
 
-> **Documento de escopo inicial (v0.1)**
+> **Documento de escopo funcional (v0.2)**
 >
-> Data: 29/12/2026  
-> Status: proposta para validação e base de planejamento  
+> Data: 02/01/2027
+> Status: decisões de produto registradas; pendências identificadas na seção 16
 > Repositório: https://github.com/PeresFelipe/Artear-Club
 
 ---
@@ -121,6 +121,8 @@ As personas abaixo são hipóteses iniciais de produto. Devem ser confirmadas co
 
 **Necessidade principal:** consultar apenas a lista e as informações necessárias para executar o evento.
 
+Este perfil é uma possibilidade futura, sem acesso ou área própria no lançamento. A decisão aprovada para o MVP mantém o Administrativo acessível somente às proprietárias.
+
 ---
 
 ## 4. Perfis, permissões e áreas do sistema
@@ -131,8 +133,7 @@ A plataforma deve separar claramente a experiência pública/cliente da experiê
 |---|---|
 | Visitante | Ver páginas públicas, experiências, sessões, preços e disponibilidade aproximada. |
 | Cliente autenticado | Gerenciar seus dados, criar reservas, pagar, consultar reservas e acessar instruções liberadas para suas reservas. |
-| Proprietário/administrador | Acesso total à operação, configurações, catálogo, agenda, reservas, pagamentos, clientes e relatórios. |
-| Colaborador (futuro) | Acesso limitado por função, por exemplo, consultar sessões e realizar check-in. |
+| Proprietárias | Acesso total à área Administrativo, incluindo operação, configurações, catálogo, agenda, reservas, pagamentos, clientes e relatórios. |
 
 Um usuário pode comprar como cliente e, se autorizado, também ter acesso administrativo. O sistema deve permitir múltiplos papéis sem confundir permissões.
 
@@ -151,7 +152,9 @@ Um usuário pode comprar como cliente e, se autorizado, também ter acesso admin
 - Ações de adicionar à agenda, abrir rota, compartilhar e acessar grupo de WhatsApp quando liberado.
 - Central de avisos ou histórico de comunicações (pode ser simplificado no MVP).
 
-### 4.2 Área do proprietário
+### 4.2 Área Administrativo
+
+A área Administrativo é exclusiva das proprietárias no lançamento. A permissão fica vinculada à conta autenticada da proprietária; um contato de e-mail verificado pode ser usado para convidar e identificar a conta, mas digitar um endereço não concede acesso. Cliente e Administrativo são as duas áreas principais do produto; não haverá uma terceira visão para financeiro ou check-in. As informações e ações administrativas abaixo ficam reunidas nessa área. A autorização deve ser aplicada no servidor, não apenas ocultando controles na interface.
 
 - Visão geral da operação: próximas sessões, ocupação, pagamentos pendentes e alertas.
 - Calendário administrativo por dia/semana/mês.
@@ -877,21 +880,21 @@ A linha de base deve ser levantada com a operação atual antes de definir metas
 
 ---
 
-## 16. Decisões em aberto para fechar o escopo
+## 16. Decisões aprovadas e pendências do escopo
 
-Estas perguntas impactam produto, regras e modelagem. Não devem ser resolvidas por suposição durante a implementação.
+Os itens marcados como pendentes impactam produto, regras e modelagem e não devem ser resolvidos por suposição durante a implementação.
 
 | Tema | Decisão necessária |
 |---|---|
-| Operação | O Artear terá um único endereço ou vários locais? |
-| Experiências | Cada atividade terá preço fixo por sessão ou preço por participante/tipo de ingresso? |
-| Participantes | Quem compra pode reservar para outras pessoas? Quais dados dos convidados são obrigatórios? |
-| Capacidade | Existe limite mínimo para a sessão acontecer? |
-| Pagamento | Pix integrado será o único meio aceito no MVP; cartão e outros meios ficam fora da primeira versão. |
+| Operação | Definido: uma sessão pode ter seu próprio local/endereço. |
+| Experiências | Definido: um preço uniforme por participante dentro de cada sessão; o preço pode variar entre sessões. |
+| Participantes | Definido: o comprador pode comprar para terceiros. Cada participante terá nome, CPF, telefone e data de nascimento próprios; a conta do convidado pode ser ativada depois da compra. Validar 18 anos completos na data da sessão. Revisar necessidade, finalidade e proteção dos dados antes de produção. |
+| Capacidade | Definido: não há quantidade mínima de participantes para uma sessão acontecer. |
+| Pagamento | Pendente: confirmar se Pix integrado será o único meio aceito no MVP; cartão e outros meios ficam fora da primeira versão se essa opção for aprovada. |
 | Provedor | Qual PSP oferece melhor custo, suporte e integração? |
 | Prazo | A vaga fica retida por 10 minutos a partir da geração da cobrança Pix. |
 | Confirmação | Somente confirmação do provedor Pix integrado (webhook validado/consulta de status); não haverá comprovante nem aprovação manual. |
-| Cancelamento solicitado pelo cliente | Até 24 horas antes: cancelamento total ou parcial, reembolso integral automático e liberação das vagas. Nas últimas 24 horas ou após check-in: contato com as responsáveis. Direitos legais preservados. |
+| Cancelamento solicitado pelo cliente | Definido: até 24 horas antes, cancelamento com reembolso integral; dentro das últimas 24 horas, contato com as responsáveis. Direitos legais preservados. |
 | Não comparecimento | Sem reembolso automático; exceções e direitos legais aplicáveis poderão ser analisados pelas responsáveis. |
 | Cancelamento pela organização | Quando o Artear cancelar um evento, as reservas pagas terão reembolso integral. Não haverá crédito, saldo para evento futuro ou conversão automática em remarcação. |
 | Endereço | Liberar endereço completo imediatamente após confirmação do pagamento. |
@@ -899,12 +902,9 @@ Estas perguntas impactam produto, regras e modelagem. Não devem ser resolvidas 
 | Duplicação | Permitir duplicar evento anterior como novo rascunho, sem copiar dados transacionais ou participantes. |
 | Esgotamento | Manter evento visível como esgotado e permitir lista de espera com aviso quando houver vaga. |
 | Edição após venda | Após a primeira venda confirmada, permitir somente correções textuais; data, horário e demais campos não textuais ficam bloqueados. |
-| WhatsApp | WhatsApp oficial será usado junto ao e-mail para confirmações, ingressos e lembretes; número/API e templates devem ser providenciados/validados pelas proprietárias. |
+| Canais | Definido: autenticação por código de uso único poderá usar WhatsApp ou e-mail. Pendente: contratação/configuração de provedores e definição de canais, avisos e templates transacionais. |
 | Grupo | Toda sessão terá grupo? O acesso será opcional? |
 | Comunicação | Quais avisos são obrigatórios e com quantos dias/horas de antecedência? |
-| Conta | O cliente precisa criar senha ou pode usar login por código/e-mail? |
-| Fiscal | É necessária emissão de nota fiscal integrada no MVP? |
-| Operação | Haverá colaboradores com permissões limitadas no lançamento? |
 
 ---
 
@@ -956,7 +956,7 @@ Fontes oficiais consultadas para orientar os princípios deste documento. A apli
 
 ## 20. Status deste documento
 
-Este documento registra uma **proposta inicial de escopo**, não uma especificação final aprovada. Ele deve evoluir com as respostas às decisões em aberto, entrevistas e validação do fluxo real do Artear.
+Este documento registra o escopo funcional e as decisões aprovadas pelas responsáveis no histórico do projeto. As linhas da seção 16 marcadas como pendentes ainda precisam de decisão; requisitos legais, fiscais, de privacidade e segurança precisam de revisão apropriada antes da produção.
 
 Próximo passo recomendado: concluir a Fase 0, decidir as regras comerciais e selecionar os provedores externos antes de iniciar a implementação do sistema.
 
@@ -1056,6 +1056,7 @@ Antes da primeira venda confirmada, as pessoas autorizadas poderão editar a con
 
 - O visitante poderá navegar pelo site, consultar experiências, sessões, preços e disponibilidade sem criar conta.
 - Exigir identificação/autenticação ao iniciar uma compra ou ao entrar na lista de espera.
+- O comprador pode incluir participantes convidados sem que eles já tenham conta. A compra pode ser concluída antes; cada convidado ativa sua própria conta depois, com um vínculo seguro ao ingresso e sem compartilhar a conta do comprador.
 - Oferecer duas formas de autenticação, à escolha do cliente: código de uso único enviado ao telefone por WhatsApp ou código de uso único enviado por e-mail.
 - Não exigir senha no fluxo inicial. Os códigos devem ter validade limitada, uso único, proteção contra tentativas abusivas e registro seguro.
 - O cliente poderá escolher o canal disponível e validado para sua conta; a falta de e-mail não impede o acesso por WhatsApp.
@@ -1065,6 +1066,7 @@ Antes da primeira venda confirmada, as pessoas autorizadas poderão editar a con
 - Salvar os dados cadastrais do comprador para facilitar compras futuras e permitir que ele atualize seus próprios dados.
 - Manter os dados dos participantes vinculados à compra/ingresso, mas **não criar uma agenda reutilizável de participantes** nem sugerir automaticamente pessoas de compras anteriores.
 - Em cada nova compra, solicitar e validar novamente os dados de cada participante conforme os requisitos do evento e as regras de idade.
+- Para cada participante, coletar nome, CPF, telefone e data de nascimento. A data de nascimento é necessária para validar que a pessoa terá 18 anos completos na data da sessão. Definir finalidade, retenção, acesso e base legal desses dados antes de habilitar compras reais.
 - Separar claramente os dados e permissões do comprador dos dados de cada participante.
 
 ### 32.3 Histórico e área do cliente
@@ -1198,8 +1200,8 @@ A área autenticada **Minha Conta** deve reunir:
 
 ### 35.1 Perfis e segurança administrativa
 
-- Proprietárias e administradores formalmente autorizados podem gerenciar eventos e consultar dados operacionais conforme suas permissões.
-- Permissões devem seguir menor privilégio: funções de check-in não precisam acessar dados financeiros, configurações de conta ou edição de eventos.
+- No lançamento, somente as proprietárias acessam o Administrativo e executam ações administrativas, inclusive operação financeira e check-in. Financeiro e check-in organizam funções dentro dessa área; não são áreas ou perfis de acesso para colaboradores.
+- Qualquer perfil operacional limitado é evolução futura e exige decisão explícita antes de implementação.
 - Cada ação administrativa relevante deve registrar usuário, ação, data/hora e objeto afetado.
 - Revogar imediatamente o acesso de usuário administrativo desligado ou não autorizado.
 - Proteger exportações e consultas de dados pessoais; disponibilizar somente os campos necessários à finalidade operacional e manter registros de acesso quando aplicável.
@@ -1229,7 +1231,7 @@ A área autenticada **Minha Conta** deve reunir:
 
 ### 37. Relatórios, indicadores e visão financeira
 
-- Disponibilizar painel gerencial para proprietárias e usuários com permissão financeira, com filtros por período e evento.
+- Disponibilizar painel gerencial na área Administrativo, acessível somente às proprietárias, com filtros por período e evento.
 - Indicadores gerais: ingressos vendidos/confirmados, quantidade de participantes, capacidade total, ocupação percentual, vagas disponíveis, lista de espera, cancelamentos, ausências e check-ins realizados.
 - Indicadores financeiros separados por conceito: valor bruto de vendas confirmadas, valores efetivamente recebidos, pagamentos pendentes, pagamentos expirados/falhos, reembolsos solicitados/em processamento/concluídos, taxas cobradas pelo provedor quando disponíveis e valor líquido recebido após taxas e reembolsos.
 - Não apresentar reservas pendentes como receita recebida. Não somar reembolsos pendentes aos concluídos. Exibir período, data de atualização e critérios de cálculo de cada indicador.
@@ -1244,8 +1246,8 @@ A área autenticada **Minha Conta** deve reunir:
 
 ### 37.1 Acesso e integridade dos relatórios
 
-- Somente proprietárias e perfis explicitamente autorizados podem visualizar valores financeiros, taxas, reembolsos e exportar relatórios financeiros.
-- Perfil de check-in pode visualizar apenas indicadores operacionais necessários ao evento, sem valores financeiros ou dados pessoais além dos necessários à validação.
+- Somente proprietárias podem visualizar valores financeiros, taxas e reembolsos e exportar relatórios financeiros no lançamento.
+- As ferramentas de check-in ficam na mesma área Administrativo das proprietárias; não há login de check-in separado nesta fase.
 - Exportações devem respeitar as mesmas permissões da interface, registrar usuário, data/hora, filtros e tipo de relatório e evitar inclusão de dados pessoais desnecessários.
 - Cálculos devem ser documentados e consistentes entre painel, detalhes do evento e exportações.
 

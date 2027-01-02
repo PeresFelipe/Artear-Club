@@ -67,15 +67,17 @@ export function ExplorarExperiencias() {
 
         {lista.length > 0 ? (
           <div className="grade-experiencias grade-experiencias--explorar">
-            {lista.map((experiencia, indice) => (
+            {lista.map((experiencia) => (
               <article className="cartao-experiencia" key={experiencia.id}>
                 <Link
                   className="cartao-experiencia__visual"
                   href={`/experiencias/${experiencia.id}`}
                 >
-                  <IlustracaoExperiencia cor={experiencia.cor} />
-                  <span className="cartao-experiencia__numero">{String(indice + 1).padStart(2, "0")}</span>
-                  <span className="cartao-experiencia__selo">{experiencia.destaque}</span>
+                  <IlustracaoExperiencia
+                    cor={experiencia.cor}
+                    experienciaId={experiencia.id}
+                    titulo={experiencia.titulo}
+                  />
                 </Link>
                 <div className="cartao-experiencia__corpo">
                   <div className="cartao-experiencia__meta">

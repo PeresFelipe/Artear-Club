@@ -12,8 +12,8 @@ export function RelatoriosAdmin() {
   const [ate, setAte] = useState("");
   const [eventoId, setEventoId] = useState("todos");
 
-  if (estado.papel !== "proprietaria" && estado.papel !== "financeiro") {
-    return <main className="demo-pagina"><CabecalhoDemo secao="Acesso restrito" titulo={<>Relatórios <em>administrativos.</em></>} descricao="Entre como proprietária ou financeiro para acessar indicadores fictícios." /></main>;
+  if (estado.papel !== "proprietaria") {
+    return <main className="demo-pagina"><CabecalhoDemo secao="Acesso restrito" titulo={<>Relatórios <em>administrativos.</em></>} descricao="Entre na área Administrativo para acessar os indicadores fictícios." /></main>;
   }
 
   const relatorio = calcularRelatorioDemo(estado, {

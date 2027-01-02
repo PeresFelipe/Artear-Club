@@ -10,8 +10,8 @@ export function CheckinAdmin() {
   const [codigo, setCodigo] = useState("");
   const [resultado, setResultado] = useState("");
 
-  if (estado.papel !== "checkin" && estado.papel !== "proprietaria") {
-    return <main className="demo-pagina"><CabecalhoDemo secao="Permissão necessária" titulo={<>Acesso de <em>check-in.</em></>} descricao="Entre como operação de check-in ou proprietária no login demonstrativo." /><Link className="demo-botao demo-botao--principal" href="/login">Trocar perfil ↗</Link></main>;
+  if (estado.papel !== "proprietaria") {
+    return <main className="demo-pagina"><CabecalhoDemo secao="Área Administrativo" titulo={<>Acesso de <em>check-in.</em></>} descricao="O check-in demonstrativo está disponível dentro do Administrativo." /><Link className="demo-botao demo-botao--principal" href="/login">Entrar no Administrativo ↗</Link></main>;
   }
 
   function validar() {

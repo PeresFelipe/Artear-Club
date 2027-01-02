@@ -35,9 +35,9 @@
 
 ## 5. Administração e permissões
 
-- Papéis fictícios: cliente, proprietária, financeiro e check-in.
-- O perfil financeiro consulta valores e conciliação, sem editor operacional.
-- O perfil de check-in não acessa relatórios ou valores.
+- A demonstração apresenta duas áreas de acesso: Cliente e Administrativo. Administrativo representa as proprietárias.
+- Gestão de eventos, financeiro, relatórios e check-in ficam disponíveis dentro do mesmo Administrativo; não há perfis de demonstração separados de financeiro ou check-in.
+- Essas permissões são somente comportamento fictício de interface. Não substituem autorização no servidor quando existir backend.
 - Após a primeira venda fictícia, data, horário, local, preço e capacidade ficam bloqueados. Correções textuais são permitidas.
 - Duplicação inicia novo rascunho e copia somente conteúdo/estrutura visual.
 
