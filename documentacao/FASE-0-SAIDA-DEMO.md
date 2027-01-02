@@ -18,6 +18,7 @@ Este documento consolida o que precisa ser aprovado ou comprovado antes de receb
 - Ajustada a demonstração para oferecer somente os acessos Cliente e Administrativo; gestão financeira, relatórios e check-in ficam dentro do acesso das proprietárias.
 - Registrada reivindicação autenticada de ingresso como fluxo de domínio a especificar antes de implementar; dados de contato não devem vincular contas automaticamente.
 - Nenhum serviço, banco, provedor ou dado real foi conectado.
+- O workflow do GitHub Actions exige `pnpm install --frozen-lockfile`, usando o lockfile versionado como fonte para a instalação de CI; a instalação passou localmente com pnpm 12.29.0.
 
 ## Bloqueios para implementação de produção
 

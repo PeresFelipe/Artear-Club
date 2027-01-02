@@ -243,7 +243,7 @@ Regras:
 
 Criar uma área de controle de cenários, visível apenas no modo demo:
 - Reiniciar dados.
-- Alternar entre cliente, proprietária, financeiro e operador de check-in.
+- Alternar somente entre Cliente e Administrativo (proprietárias); manter gestão financeira, relatórios e check-in dentro do Administrativo.
 - Acelerar/pausar relógio.
 - Definir pagamento aprovado, pendente, falho, expirado ou inconclusivo.
 - Abrir/fechar vagas.
