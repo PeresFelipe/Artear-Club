@@ -450,6 +450,25 @@ describe("correções pós-revisão: fila, capacidade e relatórios", () => {
     expect(atualizarEventoNoDominio(estado, eventoTeste.id, { capacidade: 2 }, "proprietaria", 100).valido).toBe(false);
   });
 
+  it("não duplica o valor bruto ao substituir participante/ingresso", () => {
+    const reserva = criarReservaTeste({
+      id: "reserva-substituicao",
+      experienciaId: eventoTeste.experienciaId,
+      quantidade: 1,
+      totalCentavos: 8500,
+      estado: "confirmada",
+      pagamento: "aprovado",
+    });
+    const ingressos = [
+      criarIngresso({ id: "ingresso-antigo", reservaId: reserva.id, experienciaId: eventoTeste.experienciaId, valorCentavos: 8500, estado: "substituido" }),
+      criarIngresso({ id: "ingresso-novo", reservaId: reserva.id, experienciaId: eventoTeste.experienciaId, valorCentavos: 8500, estado: "valido" }),
+    ];
+    const estado = criarEstado({ eventos: [eventoTeste], reservas: [reserva], ingressos, capacidades: { "experiencia-demo": 5 } });
+    const relatorio = calcularRelatorioDemo(estado);
+    expect(relatorio.ingressosVendidos).toBe(1);
+    expect(relatorio.valorBrutoCentavos).toBe(8500);
+  });
+
   it("calcula vendas ativas, reembolso parcial, ocupação e filtros sem confundir bruto com reembolso", () => {
     const reserva = criarReservaTeste({
       id: "relatorio-reserva",

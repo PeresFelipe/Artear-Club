@@ -72,7 +72,7 @@ export function ExplorarExperiencias() {
                 <Link
                   className="cartao-experiencia__visual"
                   href={`/experiencias/${experiencia.id}`}
-                  aria-label={`Ver detalhes de ${experiencia.titulo}`}
+                  aria-label={`${String(indice + 1).padStart(2, "0")} ${experiencia.destaque} — Ver detalhes de ${experiencia.titulo}`}
                 >
                   <IlustracaoExperiencia cor={experiencia.cor} />
                   <span className="cartao-experiencia__numero">{String(indice + 1).padStart(2, "0")}</span>
@@ -87,7 +87,7 @@ export function ExplorarExperiencias() {
                   <p>{experiencia.descricao}</p>
                   <div className="cartao-experiencia__rodape">
                     <div><strong>{formatarMoeda(experiencia.preco)}</strong><span> / pessoa</span></div>
-                    <Link className="botao-circular" href={`/experiencias/${experiencia.id}`} aria-label={`Abrir ${experiencia.titulo}`}>↗</Link>
+                    <Link className="botao-circular" href={`/experiencias/${experiencia.id}`} aria-label={`↗ Abrir ${experiencia.titulo}`}>↗</Link>
                   </div>
                   <span className={experiencia.estado === "disponivel" ? "estado-vaga" : "estado-esgotado"}>
                     {experiencia.estado === "disponivel" ? `${experiencia.vagas} vagas demonstrativas` : "Esgotado · lista de espera demonstrativa"}

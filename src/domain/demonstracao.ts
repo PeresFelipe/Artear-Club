@@ -555,10 +555,9 @@ export function calcularRelatorioDemo(estado: EstadoDemo, filtros: FiltrosRelato
       );
       return soma + Math.min(ingresso.valorCentavos, Math.max(0, reembolso));
     }, 0);
-    const valorBrutoCentavos = ingressos.reduce((soma, ingresso) => {
-      const reserva = reservas.find((item) => item.id === ingresso.reservaId);
-      return reserva?.pagamento === "aprovado" ? soma + ingresso.valorCentavos : soma;
-    }, 0);
+    const valorBrutoCentavos = reservas
+      .filter((reserva) => reserva.pagamento === "aprovado")
+      .reduce((soma, reserva) => soma + Math.max(0, reserva.totalCentavos), 0);
     const capacidade = Math.max(0, estado.capacidades[evento.experienciaId] ?? evento.capacidade);
     const reservasDoPeriodo = new Set(reservas.map((reserva) => reserva.id));
     const estadoDoPeriodo = {

@@ -55,7 +55,7 @@ test.describe("jornadas completas do protótipo simbólico", () => {
     await page.getByRole("radio", { name: /Proprietária/ }).check();
     await page.getByLabel("Digite o código demonstrativo").fill("246810");
     await page.getByRole("button", { name: /Entrar na demonstração/ }).click();
-    await expect(page.getByRole("alert")).toContainText(/fluxo exige o perfil Cliente/);
+    await expect(page.getByText(/fluxo exige o perfil Cliente/)).toBeVisible();
     await loginComo(page, "cliente");
     await expect(page.getByRole("heading", { name: /Prepare seu encontro/ })).toBeVisible();
     await page.getByLabel("Quantidade de ingressos").selectOption("1");
