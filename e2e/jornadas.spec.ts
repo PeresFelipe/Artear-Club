@@ -33,10 +33,8 @@ async function entrarComoCliente(page: Page) {
   if (await headingConta.isVisible().catch(() => false)) return;
   const linkConta = page.getByRole("link", { name: "Minha conta", exact: true });
   if (await linkConta.count()) await linkConta.click();
-  await page.waitForFunction(() => {
-    const titulo = document.querySelector(".demo-titulo h1")?.textContent ?? "";
-    return titulo.includes("Entre para") || titulo.includes("Seu espaço para");
-  });
+  const tituloLoginOuConta = page.getByRole("heading", { name: /Entre para experimentar|Seu espaço para continuar/ });
+  await expect(tituloLoginOuConta).toBeVisible();
   if (await page.getByRole("heading", { name: /Entre para experimentar/ }).isVisible().catch(() => false)) {
     await loginComo(page, "cliente");
   }
