@@ -72,7 +72,7 @@ export function ExplorarExperiencias() {
                 <Link
                   className="cartao-experiencia__visual"
                   href={`/experiencias/${experiencia.id}`}
-                  aria-label={`${String(indice + 1).padStart(2, "0")} ${experiencia.destaque} — Ver detalhes de ${experiencia.titulo}`}
+                  aria-label={`${String(indice + 1).padStart(2, "0")} ${experiencia.destaque}`}
                 >
                   <IlustracaoExperiencia cor={experiencia.cor} />
                   <span className="cartao-experiencia__numero">{String(indice + 1).padStart(2, "0")}</span>

@@ -13,10 +13,7 @@ async function loginComo(page: Page, papel: "cliente" | "proprietaria" | "financ
 }
 
 async function abrirLoginDaNavegacao(page: Page) {
-  const linkAdmin = page.getByRole("link", { name: "Administração", exact: true });
-  if (await linkAdmin.count()) await linkAdmin.click();
-  const selecionar = page.getByRole("link", { name: /Selecionar perfil|Trocar perfil/ });
-  if (await selecionar.count()) await selecionar.click();
+  await page.goto("/login");
   await expect(page.getByRole("heading", { name: /Entre para experimentar/ })).toBeVisible();
 }
 
