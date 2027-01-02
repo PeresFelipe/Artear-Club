@@ -136,7 +136,7 @@ test.describe("jornadas completas do protótipo simbólico", () => {
     await expect(cartaoDoEvento.getByText("cancelado")).toBeVisible();
     await entrarComoProprietaria(page);
     await page.getByRole("link", { name: "Cenários", exact: true }).click();
-    await page.getByLabel("Experiência", { exact: true }).selectOption({ label: "Oficina dinâmica E2E" });
+    await page.getByLabel("Experiência esgotada", { exact: true }).selectOption({ label: "Oficina dinâmica E2E" });
     await page.getByLabel("Quantidade de ofertas").fill("1");
     await page.getByRole("button", { name: /Criar ofertas por uma hora/ }).click();
     await expect(page.getByText(/1 oferta\(s\) de uma hora criada/)).toBeVisible();
