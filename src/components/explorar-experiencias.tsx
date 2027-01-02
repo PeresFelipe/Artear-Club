@@ -73,7 +73,11 @@ export function ExplorarExperiencias() {
                   className="cartao-experiencia__visual"
                   href={`/experiencias/${experiencia.id}`}
                 >
-                  <IlustracaoExperiencia cor={experiencia.cor} />
+                  <IlustracaoExperiencia
+                    cor={experiencia.cor}
+                    experienciaId={experiencia.id}
+                    titulo={experiencia.titulo}
+                  />
                   <span className="cartao-experiencia__numero">{String(indice + 1).padStart(2, "0")}</span>
                   <span className="cartao-experiencia__selo">{experiencia.destaque}</span>
                 </Link>

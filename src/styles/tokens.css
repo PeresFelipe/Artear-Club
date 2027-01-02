@@ -1,0 +1,131 @@
+/*
+ * Tokens centrais de design — Artear Club
+ * Fonte única de verdade para cores, tipografia, espaçamento, raios,
+ * elevação, movimento e camadas. Nenhum componente deve usar hex solto.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 1. Paleta primitiva da marca */
+  --cor-pink-vivo: #ff2d8e;
+  --cor-pink-escuro: #c41266;
+  --cor-pink-profundo: #9c0d52;
+  --cor-laranja-energia: #ff6a00;
+  --cor-laranja-texto: #b54500;
+  --cor-amarelo-solar: #ffd600;
+  --cor-amarelo-suave: #fff4b8;
+  --cor-verde-folha: #22c55e;
+  --cor-verde-texto: #166534;
+  --cor-verde-suave: #e3f9ec;
+  --cor-menta-fresca: #7ee7c1;
+  --cor-lilas-criativo: #8a5cf6;
+  --cor-lilas-escuro: #6432d4;
+  --cor-lilas-suave: #efe8ff;
+  --cor-azul-celeste: #00b7f5;
+  --cor-azul-escuro: #006a91;
+  --cor-azul-suave: #e0f6ff;
+  --cor-rose-claro: #ffd6e7;
+  --cor-rose-fundo: #fff0f7;
+  --cor-creme-quente: #fff3e6;
+  --cor-papel: #fffcfa;
+  --cor-tinta: #1f181b;
+  --cor-tinta-suave: #594750;
+  --cor-tinta-discreta: #6b5661;
+
+  /* 2. Aliases semânticos */
+  --fundo: var(--cor-rose-fundo);
+  --superficie-quente: var(--cor-creme-quente);
+  --superficie-papel: var(--cor-papel);
+  --superficie-destaque: var(--cor-rose-claro);
+  --texto-principal: var(--cor-tinta);
+  --texto-secundario: var(--cor-tinta-suave);
+  --texto-discreto: var(--cor-tinta-discreta);
+
+  --marca-primaria: var(--cor-pink-escuro);
+  --marca-primaria-vibrante: var(--cor-pink-vivo);
+  --marca-primaria-hover: var(--cor-pink-profundo);
+  --marca-secundaria: var(--cor-laranja-energia);
+  --marca-secundaria-texto: var(--cor-laranja-texto);
+  --marca-solar: var(--cor-amarelo-solar);
+  --marca-criativa: var(--cor-lilas-criativo);
+  --marca-criativa-texto: var(--cor-lilas-escuro);
+  --marca-celeste: var(--cor-azul-celeste);
+  --marca-celeste-texto: var(--cor-azul-escuro);
+  --marca-natureza: var(--cor-verde-folha);
+  --marca-natureza-texto: var(--cor-verde-texto);
+
+  --linha: rgba(31, 24, 27, 0.14);
+  --linha-forte: rgba(31, 24, 27, 0.28);
+  --foco: var(--cor-azul-escuro);
+  --foco-anel: rgba(0, 106, 145, 0.26);
+  --selecao-fundo: var(--cor-amarelo-solar);
+  --selecao-texto: var(--cor-tinta);
+
+  --status-ok-fundo: var(--cor-verde-suave);
+  --status-ok-texto: var(--cor-verde-texto);
+  --status-ok-borda: var(--cor-verde-folha);
+  --status-alerta-fundo: var(--cor-amarelo-suave);
+  --status-alerta-texto: #6b4e00;
+  --status-alerta-borda: var(--cor-amarelo-solar);
+  --status-erro-fundo: #ffe4ee;
+  --status-erro-texto: var(--cor-pink-profundo);
+  --status-erro-borda: var(--cor-pink-vivo);
+  --status-info-fundo: var(--cor-azul-suave);
+  --status-info-texto: var(--cor-azul-escuro);
+  --status-info-borda: var(--cor-azul-celeste);
+
+  /* 3. Tipografia */
+  --fonte-display: var(--font-fraunces), "Fraunces", "Iowan Old Style", Georgia, serif;
+  --fonte-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+
+  /* 4. Espaçamentos */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 20px;
+  --espaco-6: 24px;
+  --espaco-8: 32px;
+  --espaco-10: 40px;
+  --espaco-12: 48px;
+  --espaco-14: 56px;
+  --espaco-16: 64px;
+  --espaco-20: 80px;
+  --espaco-24: 96px;
+
+  /* 5. Container e respiro lateral */
+  --margem-pagina: clamp(20px, 6.5vw, 112px);
+  --largura-demo: 1180px;
+
+  /* 6. Raios */
+  --raio-xs: 6px;
+  --raio-sm: 10px;
+  --raio-md: 14px;
+  --raio-lg: 20px;
+  --raio-xl: 28px;
+  --raio-pill: 999px;
+
+  /* 7. Sombras e profundidade estilo sticker */
+  --sombra-suave: 0 10px 30px rgba(31, 24, 27, 0.08);
+  --sombra-card: 0 18px 42px rgba(196, 18, 102, 0.10);
+  --sombra-modal: 0 28px 80px rgba(31, 24, 27, 0.28);
+  --offset-pink: 6px 6px 0 var(--cor-pink-vivo);
+  --offset-laranja: 6px 6px 0 var(--cor-laranja-energia);
+  --offset-amarelo: 6px 6px 0 var(--cor-amarelo-solar);
+  --offset-lilas: 6px 6px 0 var(--cor-lilas-criativo);
+  --offset-celeste: 6px 6px 0 var(--cor-azul-celeste);
+  --offset-tinta: 4px 4px 0 var(--cor-tinta);
+
+  /* 8. Movimento */
+  --duracao-rapida: 160ms;
+  --duracao-media: 240ms;
+  --duracao-suave: 420ms;
+  --curva-padrao: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 9. Camadas (z-index) */
+  --camada-base: 1;
+  --camada-destaque: 2;
+  --camada-cabecalho: 10;
+  --camada-modal: 40;
+}
