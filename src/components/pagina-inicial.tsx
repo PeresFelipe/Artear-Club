@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { experiencias } from "@/data/experiencias";
+import { useDemonstracao } from "@/demo/contexto";
 import type { CategoriaExperiencia, Experiencia } from "@/domain/tipos";
 import { formatarMoeda } from "@/domain/formatacao";
 import { IlustracaoExperiencia } from "@/components/ilustracao-experiencia";
@@ -15,58 +15,8 @@ const categorias: CategoriaExperiencia[] = [
   "Bem-estar",
 ];
 
-const fotosJuntas = [
-  {
-    src: "/images/foto-donas-pintando.jpg",
-    alt: "As três fundadoras do Artear pintando juntas à beira do lago",
-    legenda: "criando ao ar livre",
-    classe: "mural-donas__foto--um",
-  },
-  {
-    src: "/images/foto-donas-abraco.jpg",
-    alt: "As três fundadoras do Artear sorrindo e abraçadas no parque",
-    legenda: "nossa energia",
-    classe: "mural-donas__foto--dois",
-  },
-  {
-    src: "/images/foto-donas-pose-1.jpg",
-    alt: "As três fundadoras do Artear em pose descontraída durante o piquenique",
-    legenda: "sempre juntas",
-    classe: "mural-donas__foto--tres",
-  },
-  {
-    src: "/images/foto-donas-pose-2.jpg",
-    alt: "As três fundadoras do Artear celebrando o projeto no fim da tarde",
-    legenda: "muito afeto",
-    classe: "mural-donas__foto--quatro",
-  },
-];
-
-const donas = [
-  {
-    nome: "Giulia (Sid)",
-    subtitulo: "Economia, números & quadrinhos",
-    src: "/images/dona-giulia.jpg",
-    alt: "Cartão de apresentação de Giulia, vulgo Sid, sobre fundo azul celeste",
-    cor: "azul",
-  },
-  {
-    nome: "Bella",
-    subtitulo: "Administração, crochê & pintura",
-    src: "/images/dona-bella.jpg",
-    alt: "Cartão de apresentação de Bella sobre fundo lilás criativo",
-    cor: "lilas",
-  },
-  {
-    nome: "Kamila",
-    subtitulo: "Criatividade, cozinha & comunidade",
-    src: "/images/dona-kamila.jpg",
-    alt: "Cartão de apresentação de Kamila sobre fundo pink vivo",
-    cor: "pink",
-  },
-];
-
 export function PaginaInicial() {
+  const experiencias = useDemonstracao().listarExperienciasPublicadas();
   const [categoriaAtiva, setCategoriaAtiva] =
     useState<CategoriaExperiencia>("Todas");
   const [experienciaSelecionada, setExperienciaSelecionada] =
@@ -116,7 +66,7 @@ export function PaginaInicial() {
       categoriaAtiva === "Todas"
         ? experiencias
         : experiencias.filter((item) => item.categoria === categoriaAtiva),
-    [categoriaAtiva],
+    [categoriaAtiva, experiencias],
   );
 
   return (
@@ -132,9 +82,7 @@ export function PaginaInicial() {
         </a>
         <nav className="navegacao" aria-label="Navegação principal">
           <Link href="/experiencias">Experiências</Link>
-          <a href="#sobre">Nosso jeito</a>
-          <a href="#quem-faz">Quem faz</a>
-          <a href="#encontro">Como funciona</a>
+          <Link href="/experiencias#nosso-jeito">Nosso jeito</Link>
           <Link href="/login">Minha conta</Link>
         </nav>
         <Link className="botao botao--escuro cabecalho__acao" href="/demonstracao">
@@ -153,7 +101,6 @@ export function PaginaInicial() {
 
       <section className="hero" id="inicio">
         <div className="hero__conteudo">
-          <div className="sobretitulo"><span /> UM CLUBE PARA FAZER COM AS MÃOS</div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/logo-artear-club.png"
@@ -169,7 +116,7 @@ export function PaginaInicial() {
             <a className="botao botao--terracota" href="#experiencias">
               Descobrir experiências <span aria-hidden="true">↗</span>
             </a>
-            <a className="link-sutil" href="#quem-faz">Conheça quem faz <span aria-hidden="true">↓</span></a>
+            <Link className="link-sutil" href="/experiencias#nosso-jeito">Conheça nosso jeito <span aria-hidden="true">↗</span></Link>
           </div>
           <div className="hero__nota">
             <div className="avatar-pilha" aria-hidden="true">
@@ -238,7 +185,7 @@ export function PaginaInicial() {
 
         {experienciasVisiveis.length > 0 ? (
         <div className="grade-experiencias" aria-live="polite">
-          {experienciasVisiveis.map((experiencia, indice) => (
+          {experienciasVisiveis.map((experiencia) => (
             <article className="cartao-experiencia" key={experiencia.id}>
               <button
                 className="cartao-experiencia__visual"
@@ -251,8 +198,6 @@ export function PaginaInicial() {
                   experienciaId={experiencia.id}
                   titulo={experiencia.titulo}
                 />
-                <span className="cartao-experiencia__numero">0{indice + 1}</span>
-                <span className="cartao-experiencia__selo">{experiencia.destaque}</span>
               </button>
               <div className="cartao-experiencia__corpo">
                 <div className="cartao-experiencia__meta">
@@ -287,56 +232,6 @@ export function PaginaInicial() {
             </button>
           </div>
         )}
-      </section>
-
-      <section className="secao-donas" id="quem-faz" aria-labelledby="titulo-donas">
-        <div className="secao-cabecalho">
-          <div>
-            <div className="sobretitulo"><span /> QUEM FAZ ACONTECER</div>
-            <h2 id="titulo-donas">As pessoas por trás<br /><em>do Artear.</em></h2>
-          </div>
-          <p>Três amigas unindo criatividade, leveza e organização para transformar encontros em memórias reais.</p>
-        </div>
-
-        <div className="mural-donas" aria-label="Fotos das fundadoras juntas">
-          {fotosJuntas.map((foto) => (
-            <figure className={`mural-donas__foto ${foto.classe}`} key={foto.src}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={foto.src} alt={foto.alt} loading="lazy" />
-              <figcaption>{foto.legenda}</figcaption>
-            </figure>
-          ))}
-        </div>
-
-        <div className="grade-donas" aria-label="Apresentação individual das fundadoras">
-          {donas.map((dona) => (
-            <article className={`cartao-dona cartao-dona--${dona.cor}`} key={dona.nome}>
-              <div className="cartao-dona__imagem">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={dona.src} alt={dona.alt} loading="lazy" />
-              </div>
-              <div className="cartao-dona__rodape">
-                <h3>{dona.nome}</h3>
-                <p>{dona.subtitulo}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="convite" id="encontro">
-        <div className="convite__grafismo" aria-hidden="true">
-          <span className="convite__circulo" />
-          <span className="convite__estrela">✦</span>
-          <span className="convite__linha" />
-        </div>
-        <div className="convite__texto">
-          <div className="sobretitulo sobretitulo--claro"><span /> UM JEITO MAIS LEVE DE SE ENCONTRAR</div>
-          <h2>Você chega.<br /><em>A criatividade acontece.</em></h2>
-          <p>Não precisa ter experiência, material ou ideia pronta. A gente prepara o espaço, os materiais e um momento para você.</p>
-          <a className="botao botao--claro" href="#experiencias">Escolher meu encontro <span aria-hidden="true">↗</span></a>
-        </div>
-        <div className="convite__nota">um passo<br />de cada vez <span>✦</span></div>
       </section>
 
       <footer className="rodape">

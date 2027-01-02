@@ -50,7 +50,6 @@ export function TelaPagamento({ reservaId }: { reservaId: string }) {
       <CabecalhoDemo secao="Etapa 2 de 2 · Pagamento demonstrativo" titulo={<>Uma etapa <em>ilustrativa.</em></>} descricao="O painel abaixo simula respostas de pagamento. Não existe Pix copiável, QR válido ou conexão com instituição financeira." />
       <div className="demo-grade demo-grade--pagamento">
         <CartaoDemo className="demo-pix">
-          <div className="demo-pix__selo">PIX · ILUSTRATIVO</div>
           <div className="demo-pix__figura" aria-hidden="true"><span /><span /><span /><span /><b>DEMO</b></div>
           <h2>Pagamento de demonstração</h2>
           <p>Este desenho não é um QR Code Pix e não pode ser lido ou pago.</p>

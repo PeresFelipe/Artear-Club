@@ -755,6 +755,60 @@ textarea:focus-visible {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--espaco-6);
 }
+.experiencias-nosso-jeito {
+  padding: clamp(64px, 8vw, 108px) var(--margem-pagina);
+  margin-top: var(--espaco-12);
+  border-top: 2px solid var(--linha);
+  background: var(--superficie-quente);
+}
+.experiencias-nosso-jeito__conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: var(--espaco-10);
+  margin-top: var(--espaco-10);
+}
+.experiencias-nosso-jeito__pessoas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espaco-5);
+}
+.experiencias-nosso-jeito__passos {
+  display: grid;
+  gap: var(--espaco-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.experiencias-nosso-jeito__passos li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: var(--espaco-4);
+  padding: var(--espaco-5);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-lg);
+  background: var(--superficie-papel);
+}
+.experiencias-nosso-jeito__passos li > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cor-pink-vivo);
+  color: var(--texto-principal);
+  font-weight: 800;
+}
+.experiencias-nosso-jeito__passos h3 {
+  margin: 0;
+  font: 700 20px/1.2 var(--fonte-display);
+}
+.experiencias-nosso-jeito__passos p {
+  margin: var(--espaco-2) 0 0;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  line-height: 1.6;
+}
 .cartao-dona {
   overflow: hidden;
   border: 2px solid var(--texto-principal);
@@ -1929,11 +1983,14 @@ textarea:focus-visible {
   .hero__rodape span:last-child { display: none; }
   .faixa-manifesto { flex-direction: column; gap: var(--espaco-4); padding: var(--espaco-10) var(--espaco-4); }
   .secao-experiencias,
-  .secao-donas { padding: var(--espaco-14) var(--espaco-4); }
+  .secao-donas,
+  .experiencias-nosso-jeito { padding: var(--espaco-14) var(--espaco-4); }
   .secao-cabecalho { flex-direction: column; align-items: flex-start; gap: var(--espaco-3); }
   .filtros__contador { width: 100%; margin-left: 0; }
   .grade-experiencias,
   .grade-experiencias--explorar,
+  .experiencias-nosso-jeito__conteudo,
+  .experiencias-nosso-jeito__pessoas,
   .mural-donas,
   .grade-donas,
   .detalhe-experiencia__secao,
@@ -1981,4 +2038,9 @@ textarea:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.sobretitulo,
+.demo-etiqueta {
+  display: none !important;
 }

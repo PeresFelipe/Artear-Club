@@ -29,8 +29,8 @@ const imagensPorExperiencia: Record<string, { src: string; alt: string }> = {
     alt: "Encontro de pintura artesanal com participantes criando juntos em volta da mesa",
   },
   "pausa-sensorial": {
-    src: "/images/foto-donas-pintando.jpg",
-    alt: "Três amigas pintando juntas ao ar livre à beira do lago",
+    src: "/images/foto-materiais-tintas.jpg",
+    alt: "Materiais de pintura preparados para uma experiência criativa",
   },
 };
 

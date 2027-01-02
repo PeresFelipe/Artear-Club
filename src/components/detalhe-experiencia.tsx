@@ -30,7 +30,6 @@ export function DetalheExperiencia({ experienciaId }: Props) {
             experienciaId={experiencia.id}
             titulo={experiencia.titulo}
           />
-          <span className="detalhe-experiencia__selo">{experiencia.destaque}</span>
         </div>
 
         <article className="detalhe-experiencia__conteudo">
