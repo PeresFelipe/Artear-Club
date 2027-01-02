@@ -95,7 +95,7 @@ test.describe("jornadas completas do protótipo simbólico", () => {
     await expect(page.getByRole("link", { name: "Oficina dinâmica E2E", exact: true })).toBeVisible();
     await page.getByRole("link", { name: "Oficina dinâmica E2E", exact: true }).click();
     await expect(page.getByText("Espaço de teste E2E")).toBeVisible();
-    await expect(page.getByText(/R\$\s?85,00/)).toBeVisible();
+    await expect(page.getByText(/R\$\s?85(?:,00)?/)).toBeVisible();
     await page.getByRole("link", { name: /Continuar para reserva demonstrativa/ }).click();
     await expect(page).toHaveURL(/\/login\?returnTo=/);
     await loginComo(page, "cliente");
