@@ -25,10 +25,18 @@ export function TelaLogin() {
       setErro("Use o código fictício exibido nesta tela: 246810.");
       return;
     }
+    const retornoInformado = new URLSearchParams(window.location.search).get("returnTo");
+    const retornoValido = Boolean(retornoInformado?.startsWith("/") && !retornoInformado.startsWith("//") && !retornoInformado.includes("\\"));
+    const retorno = retornoValido ? retornoInformado : null;
+    const fluxoCliente = Boolean(retorno && (/^\\/checkout\\//.test(retorno) || /^\\/lista-de-espera\\//.test(retorno) || /^\\/(?:minha-conta|pagamento|confirmacao)(?:\\/|$)/.test(retorno)));
+    if (fluxoCliente && papel !== "cliente") {
+      setErro("Este fluxo exige o perfil Cliente. Selecione Cliente para continuar.");
+      return;
+    }
     setErro("");
     definirPapel(papel);
     limparMensagem();
-    roteador.push(papel === "cliente" ? "/minha-conta" : papel === "checkin" ? "/admin/checkin" : "/admin");
+    roteador.replace(retorno ?? (papel === "cliente" ? "/minha-conta" : papel === "checkin" ? "/admin/checkin" : "/admin"));
   }
 
   return (

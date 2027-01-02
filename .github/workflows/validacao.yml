@@ -52,3 +52,20 @@ jobs:
 
       - name: Build de producao
         run: pnpm build
+
+      - name: Instalar Chromium para E2E
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Testes E2E e responsividade
+        run: pnpm test:e2e
+
+      - name: Publicar evidencias de QA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artear-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7

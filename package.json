@@ -15,7 +15,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -30,6 +32,8 @@
     "eslint-config-next": "16.5.3",
     "typescript": "5.9.3",
     "vite": "8.4.3",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "@playwright/test": "1.66.1",
+    "@axe-core/playwright": "4.14.1"
   }
 }

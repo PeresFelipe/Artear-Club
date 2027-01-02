@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { CLIENTE_DEMO_ID, podeClienteAcessarReserva } from "@/domain/demonstracao";
 import { useDemonstracao } from "@/demo/contexto";
 import type { EstadoPagamentoDemo } from "@/domain/demonstracao";
 import { formatarMoeda } from "@/domain/formatacao";
@@ -26,9 +28,14 @@ export function TelaPagamento({ reservaId }: { reservaId: string }) {
   const { estado, agora, definirPagamento, resolverReconciliacao, mensagem } = useDemonstracao();
   const reserva = estado.reservas.find((item) => item.id === reservaId);
   const roteador = useRouter();
+  const autorizado = podeClienteAcessarReserva(reserva, estado.papel, CLIENTE_DEMO_ID);
+  useEffect(() => {
+    if (reserva && !autorizado) roteador.replace("/login?returnTo=" + encodeURIComponent("/pagamento/" + reservaId));
+  }, [autorizado, reserva, reservaId, roteador]);
   const [selecionado, setSelecionado] = useState<EstadoPagamentoDemo>("aprovado");
 
   if (!reserva) return <main className="demo-pagina"><CabecalhoDemo secao="Pagamento" titulo="Reserva não encontrada." /><Link className="demo-link" href="/experiencias">Voltar às experiências</Link></main>;
+  if (!autorizado) return <main className="demo-pagina"><CabecalhoDemo secao="Acesso necessário" titulo="Entre na conta cliente desta reserva." /><Link className="demo-botao demo-botao--principal" href={"/login?returnTo=" + encodeURIComponent("/pagamento/" + reservaId)}>Entrar ↗</Link></main>;
 
   const restante = Math.max(0, Math.ceil((reserva.expiraEm - agora) / 1000));
   const estadoFinal = reserva.estado === "confirmada" || reserva.estado === "expirada" || reserva.estado === "cancelada";

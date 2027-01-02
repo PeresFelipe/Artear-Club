@@ -1,22 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { obterExperiencia, useDemonstracao } from "@/demo/contexto";
+import { useDemonstracao } from "@/demo/contexto";
 import { AvisoSimulado, BotaoDemo, CabecalhoDemo, CartaoDemo, MensagemDemo } from "./elementos";
 
 export function TelaListaEspera({ experienciaId }: { experienciaId: string }) {
+  const { estado, agora, obterExperiencia, entrarNaEspera, sairDaEspera, aceitarOferta, mensagem } = useDemonstracao();
   const experiencia = obterExperiencia(experienciaId);
-  const { estado, agora, entrarNaEspera, sairDaEspera, aceitarOferta, mensagem } = useDemonstracao();
-  const [selecionada, setSelecionada] = useState(false);
   const roteador = useRouter();
-  const minhaEntrada = estado.filaEspera.find((item) => item.experienciaId === experienciaId && item.estado === "ativa" && item.id.startsWith("minha-"));
+  const [selecionada, setSelecionada] = useState(false);
+  useEffect(() => {
+    if (estado.papel !== "cliente") {
+      roteador.replace("/login?returnTo=" + encodeURIComponent("/lista-de-espera/" + experienciaId));
+    }
+  }, [estado.papel, experienciaId, roteador]);
+  const minhaEntrada = estado.filaEspera.find((item) => item.experienciaId === experienciaId && item.estado === "ativa" && item.clienteId === "cliente-demo-principal");
   const minhasOfertas = estado.ofertas.filter((oferta) => {
     const entrada = estado.filaEspera.find((item) => item.id === oferta.entradaId);
     return entrada?.id === minhaEntrada?.id;
   });
 
-  if (!experiencia) return <main className="demo-pagina"><CabecalhoDemo secao="Lista de espera" titulo="Experiência não encontrada." /></main>;
+  if (estado.papel !== "cliente") return <main className="demo-pagina"><CabecalhoDemo secao="Acesso necessário" titulo="Entre como cliente para continuar." /><p>Você voltará a esta lista depois do login demonstrativo.</p><Link className="demo-botao demo-botao--principal" href={"/login?returnTo=" + encodeURIComponent("/lista-de-espera/" + experienciaId)}>Entrar como cliente ↗</Link></main>;
+  if (!experiencia) return <main className="demo-pagina"><CabecalhoDemo secao="Lista de espera" titulo="Experiência não encontrada ou não publicada." /></main>;
 
   function inscrever() {
     entrarNaEspera(experienciaId);

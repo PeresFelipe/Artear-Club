@@ -10,3 +10,8 @@ coverage/
 !.env.example
 .DS_Store
 *.tsbuildinfo
+
+# Playwright QA artifacts
+/playwright-report/
+/test-results/
+/playwright/.cache/

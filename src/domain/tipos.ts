@@ -13,6 +13,7 @@ export type Experiencia = {
   data: string;
   horario: string;
   duracao: string;
+  formato?: string;
   preco: number;
   vagas: number;
   destaque: string;

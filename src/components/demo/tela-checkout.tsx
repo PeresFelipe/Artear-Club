@@ -1,20 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { obterExperiencia, useDemonstracao } from "@/demo/contexto";
+import { useDemonstracao } from "@/demo/contexto";
 import { formatarMoeda } from "@/domain/formatacao";
 import { MAXIMO_INGRESSOS_POR_COMPRA } from "@/domain/demonstracao";
 import { AvisoSimulado, BotaoDemo, CabecalhoDemo, CartaoDemo, MensagemDemo } from "./elementos";
 
 export function TelaCheckout({ experienciaId }: { experienciaId: string }) {
+  const { estado, obterExperiencia, reservar, vagasDisponiveis, mensagem } = useDemonstracao();
   const experiencia = obterExperiencia(experienciaId);
-  const { reservar, vagasDisponiveis, mensagem } = useDemonstracao();
+  const roteador = useRouter();
   const [quantidade, setQuantidade] = useState(1);
   const [menores, setMenores] = useState<boolean[]>([false]);
-  const roteador = useRouter();
+  useEffect(() => {
+    if (estado.papel !== "cliente") {
+      roteador.replace("/login?returnTo=" + encodeURIComponent("/checkout/" + experienciaId));
+    }
+  }, [estado.papel, experienciaId, roteador]);
 
-  if (!experiencia) return <main className="demo-pagina"><CabecalhoDemo secao="Checkout" titulo="Experiência não encontrada." /></main>;
+  if (estado.papel !== "cliente") return <main className="demo-pagina"><CabecalhoDemo secao="Acesso necessário" titulo="Entre como cliente para continuar." /><p>Você voltará a esta experiência depois do login demonstrativo.</p><Link className="demo-botao demo-botao--principal" href={"/login?returnTo=" + encodeURIComponent("/checkout/" + experienciaId)}>Entrar como cliente ↗</Link></main>;
+  if (!experiencia) return <main className="demo-pagina"><CabecalhoDemo secao="Checkout" titulo="Experiência não encontrada ou não publicada." /></main>;
   const vagas = vagasDisponiveis(experienciaId);
   const total = experiencia.preco * quantidade;
 

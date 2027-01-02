@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useDemonstracao } from "@/demo/contexto";
+import { calcularRelatorioDemo } from "@/domain/demonstracao";
 import { formatarMoeda } from "@/domain/formatacao";
 import { AvisoSimulado, CabecalhoDemo, CartaoDemo, MensagemDemo } from "./elementos";
 
@@ -11,16 +12,14 @@ export function PainelAdmin() {
   const [aba, setAba] = useState<"operacao" | "financeiro">("operacao");
   const abaVisivel = estado.papel === "financeiro" ? "financeiro" : aba;
   const confirmadas = estado.reservas.filter((item) => item.estado === "confirmada");
-  const totalBruto = confirmadas.reduce((soma, reserva) => soma + reserva.totalCentavos, 0);
-  const reembolsos = estado.ingressos.filter((item) => item.estado === "cancelado").reduce((soma, item) => soma + item.valorCentavos, 0);
-  const total = Math.max(0, totalBruto - reembolsos);
+  const relatorioFinanceiro = calcularRelatorioDemo(estado);
   const ingressos = estado.ingressos.length;
 
   if (estado.papel === "checkin") {
     return <main className="demo-pagina"><CabecalhoDemo secao="Acesso limitado" titulo={<>Operação de <em>entrada.</em></>} descricao="O perfil de check-in não acessa dados financeiros ou configurações." /><CartaoDemo><Link className="demo-botao demo-botao--principal" href="/admin/checkin">Abrir leitor de check-in ↗</Link></CartaoDemo></main>;
   }
 
-  if (estado.papel === "cliente") {
+  if (estado.papel === "cliente" || estado.papel === null) {
     return <main className="demo-pagina"><CabecalhoDemo secao="Acesso restrito" titulo={<>Entre na área de <em>administração.</em></>} descricao="Escolha o perfil de proprietária ou financeiro para continuar." /><Link className="demo-botao demo-botao--principal" href="/login">Selecionar perfil ↗</Link></main>;
   }
 
@@ -34,7 +33,7 @@ export function PainelAdmin() {
       {abaVisivel === "operacao" ? (
         <>
           <div className="demo-kpis">
-            <div><strong>{estado.eventos.length}</strong><span>eventos no catálogo</span></div>
+            <div><strong>{estado.eventos.filter((evento) => evento.publicado).length}</strong><span>eventos publicados</span></div>
             <div><strong>{estado.reservas.length}</strong><span>reservas fictícias</span></div>
             <div><strong>{ingressos}</strong><span>ingressos emitidos</span></div>
             <div><strong>{estado.ofertas.filter((item) => item.estado === "ativa").length}</strong><span>ofertas ativas</span></div>
@@ -52,8 +51,8 @@ export function PainelAdmin() {
       ) : (
         <>
           <div className="demo-kpis">
-            <div><strong>{formatarMoeda(total / 100)}</strong><span>total líquido demonstrativo</span></div>
-            <div><strong>{formatarMoeda(reembolsos / 100)}</strong><span>reembolsos fictícios</span></div>
+            <div><strong>{formatarMoeda(relatorioFinanceiro.valorBrutoCentavos / 100)}</strong><span>valor bruto de ingressos</span></div>
+            <div><strong>{formatarMoeda(relatorioFinanceiro.reembolsosCentavos / 100)}</strong><span>reembolsos registrados</span></div>
             <div><strong>{confirmadas.length}</strong><span>pagamentos simulados aprovados</span></div>
             <div><strong>{estado.reservas.filter((item) => item.estado === "em_reconciliacao").length}</strong><span>em reconciliação</span></div>
           </div>

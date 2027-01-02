@@ -1,17 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { CLIENTE_DEMO_ID } from "@/domain/demonstracao";
 import { useDemonstracao } from "@/demo/contexto";
 import { AvisoSimulado, BotaoDemo, CabecalhoDemo, CartaoDemo, EstadoVazioDemo, MensagemDemo } from "./elementos";
 
 export function TelaConta() {
   const { estado, cancelarIngresso, substituirParticipante, mensagem, limparMensagem } = useDemonstracao();
+  const roteador = useRouter();
+  useEffect(() => {
+    if (estado.papel !== "cliente") roteador.replace("/login?returnTo=%2Fminha-conta");
+  }, [estado.papel, roteador]);
   const [sessoesAtivas, setSessoesAtivas] = useState(2);
   const [avisos, setAvisos] = useState(true);
   const [novidades, setNovidades] = useState(false);
-  const minhasReservas = estado.reservas;
-  const meusIngressos = estado.ingressos;
+  const minhasReservas = estado.reservas.filter((reserva) => reserva.clienteId === CLIENTE_DEMO_ID);
+  const idsDasMinhasReservas = new Set(minhasReservas.map((reserva) => reserva.id));
+  const meusIngressos = estado.ingressos.filter((ingresso) => idsDasMinhasReservas.has(ingresso.reservaId));
+  if (estado.papel !== "cliente") return <main className="demo-pagina"><CabecalhoDemo secao="Acesso necessário" titulo="Entre na conta cliente." /></main>;
 
   return (
     <main className="demo-pagina">

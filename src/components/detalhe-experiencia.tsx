@@ -1,13 +1,21 @@
+"use client";
+
 import Link from "next/link";
-import type { Experiencia } from "@/domain/tipos";
+import { useDemonstracao } from "@/demo/contexto";
 import { formatarMoeda } from "@/domain/formatacao";
 import { IlustracaoExperiencia } from "@/components/ilustracao-experiencia";
 
 type Props = {
-  experiencia: Experiencia;
+  experienciaId: string;
 };
 
-export function DetalheExperiencia({ experiencia }: Props) {
+export function DetalheExperiencia({ experienciaId }: Props) {
+  const { obterExperiencia, obterEventoPublicado } = useDemonstracao();
+  const experiencia = obterExperiencia(experienciaId);
+  const evento = obterEventoPublicado(experienciaId);
+  if (!experiencia || !evento) {
+    return <main className="detalhe-experiencia"><Link className="link-voltar" href="/experiencias">← Voltar para experiências</Link><h1>Esta experiência não está disponível publicamente.</h1></main>;
+  }
   return (
     <main className="detalhe-experiencia">
       <div className="detalhe-experiencia__topo">
@@ -29,6 +37,7 @@ export function DetalheExperiencia({ experiencia }: Props) {
           <div className="detalhe-experiencia__dados">
             <div><span>QUANDO</span><strong>{experiencia.data}</strong><small>{experiencia.horario}</small></div>
             <div><span>DURAÇÃO</span><strong>{experiencia.duracao}</strong><small>Tempo para experimentar</small></div>
+            <div><span>FORMATO</span><strong>{experiencia.formato ?? "Formato demonstrativo"}</strong><small>Condições cadastradas pela organização</small></div>
             <div><span>ONDE</span><strong>{experiencia.local}</strong><small>Local ilustrativo da demonstração</small></div>
           </div>
 
@@ -57,6 +66,7 @@ export function DetalheExperiencia({ experiencia }: Props) {
         </article>
       </div>
 
+      {evento.blocos.length > 0 && <section className="detalhe-experiencia__secao" aria-label="Conteúdo publicado pela organização"><div><div className="sobretitulo"><span /> CONTEÚDO DO EVENTO</div><h2>Detalhes desta <em>experiência.</em></h2>{evento.blocos.map((bloco) => <article key={bloco.id}><span className="sobretitulo">{bloco.tipo.toUpperCase()}</span><h3>{bloco.titulo}</h3><p>{bloco.conteudo}</p></article>)}</div></section>}
       <section className="detalhe-experiencia__secao">
         <div>
           <div className="sobretitulo"><span /> O QUE VAMOS USAR</div>

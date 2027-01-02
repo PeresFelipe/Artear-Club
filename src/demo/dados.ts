@@ -23,6 +23,14 @@ function criarEventosIniciais(): EventoAdminDemo[] {
     capacidade: experiencia.vagas,
     publicado: true,
     vendasSimuladas: false,
+    categoria: experiencia.categoria,
+    duracao: experiencia.duracao,
+    formato: experiencia.formato ?? "Oficina presencial demonstrativa",
+    cor: experiencia.cor,
+    destaque: experiencia.destaque,
+    materiais: [...experiencia.materiais],
+    inclui: [...experiencia.inclui],
+    nivel: experiencia.nivel,
     blocos: [
       { id: "bloco-texto", tipo: "texto", titulo: "Sobre a experiência", conteudo: experiencia.descricao },
       { id: "bloco-imagem", tipo: "imagem", titulo: "Imagem de capa", conteudo: "Arte demonstrativa original" },
@@ -35,7 +43,7 @@ function criarEventosIniciais(): EventoAdminDemo[] {
 
 export function criarEstadoInicial(): EstadoDemo {
   return {
-    papel: "cliente",
+    papel: null,
     reservas: [],
     ingressos: [],
     filaEspera: [
@@ -45,6 +53,7 @@ export function criarEstadoInicial(): EstadoDemo {
     ofertas: [],
     eventos: criarEventosIniciais(),
     capacidades: Object.fromEntries(experiencias.map((experiencia) => [experiencia.id, experiencia.vagas])),
+    auditoriaCorrecoes: [],
     proximoNumero: 1,
   };
 }

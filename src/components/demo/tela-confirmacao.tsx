@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { CLIENTE_DEMO_ID, podeClienteAcessarReserva } from "@/domain/demonstracao";
 import { useDemonstracao } from "@/demo/contexto";
 import { formatarMoeda } from "@/domain/formatacao";
 import { AvisoSimulado, CabecalhoDemo, CartaoDemo } from "./elementos";
@@ -21,8 +24,15 @@ function DesenhoQrDemo({ codigo }: { codigo: string }) {
 
 export function TelaConfirmacao({ reservaId }: { reservaId: string }) {
   const { estado } = useDemonstracao();
+  const roteador = useRouter();
   const reserva = estado.reservas.find((item) => item.id === reservaId);
+  const autorizado = podeClienteAcessarReserva(reserva, estado.papel, CLIENTE_DEMO_ID);
   const ingressos = estado.ingressos.filter((item) => item.reservaId === reservaId);
+  useEffect(() => {
+    if (reserva && !autorizado) roteador.replace("/login?returnTo=" + encodeURIComponent("/confirmacao/" + reservaId));
+  }, [autorizado, reserva, reservaId, roteador]);
+
+  if (reserva && !autorizado) return <main className="demo-pagina"><CabecalhoDemo secao="Acesso necessário" titulo="Entre na conta cliente desta reserva." /><Link className="demo-botao demo-botao--principal" href={"/login?returnTo=" + encodeURIComponent("/confirmacao/" + reservaId)}>Entrar ↗</Link></main>;
 
   if (!reserva || reserva.estado !== "confirmada") {
     return <main className="demo-pagina"><CabecalhoDemo secao="Confirmação" titulo="Ainda não há confirmação." descricao="Somente o cenário simulado de pagamento aprovado emite ingressos." /><Link className="demo-link" href={"/pagamento/" + reservaId}>Voltar à demonstração de pagamento</Link></main>;

@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { experiencias } from "@/data/experiencias";
+import { useDemonstracao } from "@/demo/contexto";
 import { IlustracaoExperiencia } from "@/components/ilustracao-experiencia";
 import { formatarMoeda } from "@/domain/formatacao";
 import type { CategoriaExperiencia } from "@/domain/tipos";
@@ -16,20 +16,15 @@ const categorias: CategoriaExperiencia[] = [
 ];
 
 export function ExplorarExperiencias() {
+  const experiencias = useDemonstracao().listarExperienciasPublicadas();
   const [categoria, setCategoria] = useState<CategoriaExperiencia>("Todas");
   const [somenteDisponiveis, setSomenteDisponiveis] = useState(false);
 
-  const lista = useMemo(
-    () =>
-      experiencias.filter((experiencia) => {
-        const combinaCategoria =
-          categoria === "Todas" || experiencia.categoria === categoria;
-        const combinaDisponibilidade =
-          !somenteDisponiveis || experiencia.estado === "disponivel";
-        return combinaCategoria && combinaDisponibilidade;
-      }),
-    [categoria, somenteDisponiveis],
-  );
+  const lista = experiencias.filter((experiencia) => {
+    const combinaCategoria = categoria === "Todas" || experiencia.categoria === categoria;
+    const combinaDisponibilidade = !somenteDisponiveis || experiencia.estado === "disponivel";
+    return combinaCategoria && combinaDisponibilidade;
+  });
 
   return (
     <main className="explorar">
