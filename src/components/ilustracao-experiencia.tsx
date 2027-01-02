@@ -7,10 +7,8 @@ type Props = {
 
 export function IlustracaoExperiencia({ cor, compacta = false }: Props) {
   return (
-    <div
-      aria-hidden="true"
-      className={`arte arte--${cor}${compacta ? " arte--compacta" : ""}`}
-    >
+    <div className={`arte arte--${cor}${compacta ? " arte--compacta" : ""}`}>
+      <div aria-hidden="true">
       <span className="arte__sol" />
       <span className="arte__forma arte__forma--um" />
       <span className="arte__forma arte__forma--dois" />
@@ -56,6 +54,7 @@ export function IlustracaoExperiencia({ cor, compacta = false }: Props) {
           </>
         )}
       </svg>
+      </div>
       <span className="arte__assinatura">feito à mão, com calma</span>
     </div>
   );

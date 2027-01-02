@@ -69,7 +69,9 @@ test.describe("jornadas completas do protótipo simbólico", () => {
     await formularioCriacao.getByLabel("Título").fill("Oficina dinâmica E2E");
     await formularioCriacao.getByLabel("Descrição").fill("Experiência de teste para validar a jornada completa.");
     await formularioCriacao.getByRole("button", { name: /Criar rascunho/ }).click();
-    const seletorEvento = page.getByLabel("Evento", { exact: true });
+    await expect(page.getByRole("heading", { name: "Editar evento" })).toBeVisible();
+    const seletorEvento = page.locator(".demo-cartao").filter({ hasText: "SELECIONAR EVENTO" }).locator("select");
+    await expect(seletorEvento).toBeVisible();
     await seletorEvento.selectOption({ label: "Oficina dinâmica E2E · rascunho" });
     await page.getByLabel("Data").fill("2027-03-14");
     await page.getByLabel("Horário").fill("14h");
@@ -79,7 +81,7 @@ test.describe("jornadas completas do protótipo simbólico", () => {
     await page.getByRole("link", { name: "Experiências", exact: true }).click();
     await expect(page.getByRole("link", { name: "Oficina dinâmica E2E", exact: true })).toHaveCount(0);
     await page.goBack();
-    await page.getByLabel("Evento", { exact: true }).selectOption({ label: "Oficina dinâmica E2E · rascunho" });
+    await page.locator(".demo-cartao").filter({ hasText: "SELECIONAR EVENTO" }).locator("select").selectOption({ label: "Oficina dinâmica E2E · rascunho" });
     await expect(page.getByRole("button", { name: /Publicar no catálogo demo/ })).toBeVisible();
     await page.getByRole("button", { name: /Publicar no catálogo demo/ }).click();
     await page.getByRole("link", { name: "Experiências", exact: true }).click();
@@ -98,7 +100,7 @@ test.describe("jornadas completas do protótipo simbólico", () => {
 
     await entrarComoProprietaria(page);
     await page.getByRole("link", { name: /Abrir editor visual/ }).click();
-    await page.getByLabel("Evento", { exact: true }).selectOption({ label: "Oficina dinâmica E2E · publicado" });
+    await page.locator(".demo-cartao").filter({ hasText: "SELECIONAR EVENTO" }).locator("select").selectOption({ label: "Oficina dinâmica E2E · publicado" });
     await expect(page.getByLabel("Data")).toBeDisabled();
     await expect(page.getByLabel("Horário")).toBeDisabled();
     await expect(page.getByLabel("Local")).toBeDisabled();
