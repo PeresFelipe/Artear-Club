@@ -11,7 +11,7 @@ export function CabecalhoDemo({ secao, titulo, descricao }: CabecalhoProps) {
   return (
     <>
       <header className="demo-cabecalho">
-        <Link className="demo-marca" href="/" aria-label="Artear Club, página inicial">
+        <Link className="demo-marca" href="/">
           <span className="demo-marca__selo">a.</span>
           <span>artear<em>club</em></span>
         </Link>
