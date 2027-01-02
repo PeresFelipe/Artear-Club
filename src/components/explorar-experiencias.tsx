@@ -15,21 +15,6 @@ const categorias: CategoriaExperiencia[] = [
   "Bem-estar",
 ];
 
-const pessoas = [
-  {
-    nome: "Bella",
-    descricao: "Administração, crochê e pintura",
-    imagem: "/images/dona-bella.jpg",
-    cor: "lilas",
-  },
-  {
-    nome: "Kamila",
-    descricao: "Criatividade, cozinha e comunidade",
-    imagem: "/images/dona-kamila.jpg",
-    cor: "pink",
-  },
-];
-
 export function ExplorarExperiencias() {
   const experiencias = useDemonstracao().listarExperienciasPublicadas();
   const [categoria, setCategoria] = useState<CategoriaExperiencia>("Todas");
@@ -129,35 +114,6 @@ export function ExplorarExperiencias() {
             </button>
           </div>
         )}
-      </section>
-
-      <section className="experiencias-nosso-jeito" id="nosso-jeito" aria-labelledby="titulo-nosso-jeito">
-        <header className="secao-cabecalho">
-          <div>
-            <div className="sobretitulo"><span /> NOSSO JEITO</div>
-            <h2 id="titulo-nosso-jeito">Criar junto,<br /><em>sem complicar.</em></h2>
-          </div>
-          <p>Encontros leves, guiados por gente que gosta de criar e receber. Você não precisa chegar sabendo: a gente prepara o espaço e os materiais.</p>
-        </header>
-
-        <div className="experiencias-nosso-jeito__conteudo">
-          <div className="experiencias-nosso-jeito__pessoas" aria-label="Quem faz o Artear">
-            {pessoas.map((pessoa) => (
-              <article className={`cartao-dona cartao-dona--${pessoa.cor}`} key={pessoa.nome}>
-                <div className="cartao-dona__imagem">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={pessoa.imagem} alt={`Retrato ilustrado de ${pessoa.nome}`} loading="lazy" />
-                </div>
-                <div className="cartao-dona__rodape"><h3>{pessoa.nome}</h3><p>{pessoa.descricao}</p></div>
-              </article>
-            ))}
-          </div>
-          <ol className="experiencias-nosso-jeito__passos" aria-label="Como funciona uma experiência">
-            <li><span>01</span><div><h3>Escolha seu encontro</h3><p>Veja a agenda, a proposta, a data e o valor de cada experiência.</p></div></li>
-            <li><span>02</span><div><h3>Venha como você é</h3><p>Os materiais e a orientação estão preparados para você experimentar no seu ritmo.</p></div></li>
-            <li><span>03</span><div><h3>Faça algo seu</h3><p>Crie, compartilhe o momento e leve consigo o que fez.</p></div></li>
-          </ol>
-        </div>
       </section>
     </main>
   );
