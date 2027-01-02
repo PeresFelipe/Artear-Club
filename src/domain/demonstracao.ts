@@ -591,7 +591,7 @@ export function calcularRelatorioDemo(estado: EstadoDemo, filtros: FiltrosRelato
   });
   const capacidadeTotal = eventos.reduce((soma, evento) => soma + Math.max(0, estado.capacidades[evento.experienciaId] ?? evento.capacidade), 0);
   const ocupacaoPercentual = capacidadeTotal > 0
-    ? Math.min(100, linhas.reduce((soma, linha, indice) => {
+    ? Math.min(100, linhas.reduce((soma, linha) => {
       const evento = eventos.find((item) => item.id === linha.eventoId);
       const capacidade = evento ? Math.max(0, estado.capacidades[evento.experienciaId] ?? evento.capacidade) : 0;
       return soma + (linha.ocupacaoPercentual / 100) * capacidade;

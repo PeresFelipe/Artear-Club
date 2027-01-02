@@ -28,7 +28,7 @@ export function TelaLogin() {
     const retornoInformado = new URLSearchParams(window.location.search).get("returnTo");
     const retornoValido = Boolean(retornoInformado?.startsWith("/") && !retornoInformado.startsWith("//") && !retornoInformado.includes("\\"));
     const retorno = retornoValido ? retornoInformado : null;
-    const fluxoCliente = Boolean(retorno && (/^\\/checkout\\//.test(retorno) || /^\\/lista-de-espera\\//.test(retorno) || /^\\/(?:minha-conta|pagamento|confirmacao)(?:\\/|$)/.test(retorno)));
+    const fluxoCliente = Boolean(retorno && (/^\/checkout\//.test(retorno) || /^\/lista-de-espera\//.test(retorno) || /^\/(?:minha-conta|pagamento|confirmacao)(?:\/|$)/.test(retorno)));
     if (fluxoCliente && papel !== "cliente") {
       setErro("Este fluxo exige o perfil Cliente. Selecione Cliente para continuar.");
       return;
