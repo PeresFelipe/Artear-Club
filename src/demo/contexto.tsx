@@ -190,6 +190,13 @@ export function DemonstracaoProvider({ children }: { children: ReactNode }) {
   }
 
   function definirPagamento(reservaId: string, pagamento: EstadoPagamentoDemo) {
+    const reservaAtual = estado.reservas.find((reserva) => reserva.id === reservaId);
+    const clienteResponsavel = estado.papel === "cliente" && reservaAtual?.clienteId === CLIENTE_DEMO_ID;
+    const reconciliaçãoAutorizada = (estado.papel === "proprietaria" || estado.papel === "financeiro") && reservaAtual?.estado === "em_reconciliacao";
+    if (!reservaAtual || (!clienteResponsavel && !reconciliaçãoAutorizada)) {
+      setMensagem("Acesso negado a esta reserva.");
+      return;
+    }
     setEstado((anterior) => {
       const reservas = anterior.reservas.map((reserva) => reserva.id === reservaId ? aplicarEstadoPagamento(reserva, pagamento) : reserva);
       const atualizada = reservas.find((reserva) => reserva.id === reservaId);
@@ -225,12 +232,25 @@ export function DemonstracaoProvider({ children }: { children: ReactNode }) {
   }
 
   function resolverReconciliacao(reservaId: string, pago: boolean) {
+    if (estado.papel !== "proprietaria" && estado.papel !== "financeiro") {
+      setMensagem("Somente proprietária ou financeiro pode reconciliar uma reserva.");
+      return;
+    }
+    const reserva = estado.reservas.find((item) => item.id === reservaId);
+    if (reserva?.estado !== "em_reconciliacao") {
+      setMensagem("Somente reservas em reconciliação podem receber este ajuste.");
+      return;
+    }
     definirPagamento(reservaId, pago ? "aprovado" : "falhou");
   }
 
   function cancelarIngresso(ingressoId: string) {
     const ingressoAtual = estado.ingressos.find((item) => item.id === ingressoId);
     const reservaAtual = ingressoAtual ? estado.reservas.find((item) => item.id === ingressoAtual.reservaId) : undefined;
+    if (estado.papel !== "cliente" || reservaAtual?.clienteId !== CLIENTE_DEMO_ID) {
+      setMensagem("Acesso negado. Apenas o cliente responsável pode cancelar este ingresso.");
+      return;
+    }
     if (!ingressoAtual || !reservaAtual) {
       setMensagem("Ingresso ou reserva não encontrado neste cenário.");
       return;
@@ -254,6 +274,10 @@ export function DemonstracaoProvider({ children }: { children: ReactNode }) {
   function substituirParticipante(ingressoId: string, menor: boolean) {
     const ingressoAtual = estado.ingressos.find((item) => item.id === ingressoId);
     const reservaAtual = ingressoAtual ? estado.reservas.find((item) => item.id === ingressoAtual.reservaId) : undefined;
+    if (estado.papel !== "cliente" || reservaAtual?.clienteId !== CLIENTE_DEMO_ID) {
+      setMensagem("Acesso negado. Apenas o cliente responsável pode substituir este participante.");
+      return;
+    }
     if (!ingressoAtual || !reservaAtual) {
       setMensagem("Ingresso ou reserva não encontrado neste cenário.");
       return;

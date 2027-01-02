@@ -353,6 +353,17 @@ describe("correções pós-revisão: eventos e proteção da oferta", () => {
     expect(alterarBlocosEventoNoDominio(estadoComImagem, evento.id, [{ ...blocoImagem, conteudo: "imagem-b" }], "proprietaria", 98766).valido).toBe(false);
   });
 
+  it("aceita acentuação e pontuação como correção ortográfica, sem permitir troca de palavra", () => {
+    const evento = { ...eventoTeste, titulo: "Ceramica para iniciantes", vendasSimuladas: true };
+    const estado = criarEstado({ eventos: [evento] });
+    const resultado = atualizarEventoNoDominio(estado, evento.id, { titulo: "Cerâmica para iniciantes!" }, "proprietaria", 777);
+    expect(resultado.valido).toBe(true);
+    if (resultado.valido) expect(resultado.estado.auditoriaCorrecoes[0]).toEqual(expect.objectContaining({
+      anterior: "Ceramica para iniciantes",
+      novo: "Cerâmica para iniciantes!",
+    }));
+  });
+
   it("audita correções textuais permitidas e rejeita mudança de promessa", () => {
     const evento = { ...eventoTeste, vendasSimuladas: true };
     const estado = criarEstado({ eventos: [evento] });

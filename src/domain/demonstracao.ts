@@ -446,6 +446,12 @@ export function alterarBlocosEventoNoDominio(
   };
 }
 
+export function ordenarFila(entradas: EntradaEsperaDemo[], experienciaId: string): EntradaEsperaDemo[] {
+  return entradas
+    .filter((entrada) => entrada.experienciaId === experienciaId && entrada.estado === "ativa")
+    .sort((a, b) => a.entrouEm - b.entrouEm || a.id.localeCompare(b.id));
+}
+
 export function selecionarEntradasParaOferta(
   estado: EstadoDemo,
   experienciaId: string,
